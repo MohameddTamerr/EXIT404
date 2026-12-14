@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# EXIT404 Datasets
+data/raw/
+data/processed/
+data/evaluation/
+
+# Vector Databases
+vector_store/
+chroma_db/
+
+# Environment and Secrets
+.env
+.venv/
+
+# Frontend
+node_modules/
+dist/
+
+# Generated Files
+logs/
+outputs/
