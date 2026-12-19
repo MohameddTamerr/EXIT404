@@ -228,24 +228,24 @@ const SFX = (() => {
       burst(c, t, 0.55, 900, 0.6, 0.05);
       burst(c, t + 0.1, 0.30, 300, 0.7, 0.07);
     },
-    /* the horror room: thunder, close */
+    /* The storm is heard from inside the room. */
     thunder(c, t) {
       const src = c.createBufferSource();
       src.buffer = noise(c, 3);
       const lp = c.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(1800, t);
+      lp.frequency.setValueAtTime(1000, t);
       lp.frequency.exponentialRampToValueAtTime(140, t + 2.4);
       const g = c.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.40, t + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.10, t + 0.75);
+      g.gain.exponentialRampToValueAtTime(0.19, t + 0.12);
+      g.gain.exponentialRampToValueAtTime(0.07, t + 0.75);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 2.9);
       src.connect(lp).connect(g).connect(master);
       src.start(t); src.stop(t + 3);
-      burst(c, t, 0.11, 3000, 1.1, 0.18, 'highpass');
-      tone(c, t + 0.04, 2.2, 62, 36, 0.15, 'sine');
-      burst(c, t + 1.5, 0.5, 240, 0.6, 0.06);
+      burst(c, t, 0.11, 920, 1.1, 0.055);
+      tone(c, t + 0.04, 2.2, 62, 36, 0.075, 'sine');
+      burst(c, t + 1.5, 0.5, 240, 0.6, 0.035);
     },
     /* industrial lockdown: shutter and bar */
     heavy(c, t) {
@@ -271,6 +271,7 @@ const SFX = (() => {
   };
 
   function play(name) {
+    if (muted) return;
     const c = ac();
     if (!c) return;
     const fn = RECIPES[name] || RECIPES.creak;
@@ -288,11 +289,11 @@ const SFX = (() => {
     const src = c.createBufferSource();
     src.buffer = noise(c, 4);
     src.loop = true;
-    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 850;
-    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5400;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 480;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, c.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.05, c.currentTime + 1.8);
+    g.gain.exponentialRampToValueAtTime(0.014, c.currentTime + 1.8);
     src.connect(hp).connect(lp).connect(g).connect(master);
     src.start();
     ambSrc = src; ambGain = g;
@@ -541,13 +542,14 @@ function renderScenes() {
     }
     if (st.window) {
       const w = st.window;
-      const wb = w.y + w.h;
-      const wx = Math.max(0, w.x - 5);
+      const sill = w.y + w.h;
+      const spillWidth = Math.min(100, w.w + 26);
+      const spillLeft = Math.min(100 - spillWidth, Math.max(0, w.x + (w.w - spillWidth) / 2));
       stage.insertAdjacentHTML('beforeend',
         `<div class="win" style="left:${w.x}%;top:${w.y}%;width:${w.w}%;height:${w.h}%">
            <i class="glass"></i><i class="rain${w.rain ? ' wet' : ''}"></i><i class="bars"></i>
          </div>
-         <div class="wlight" style="left:${wx}%;top:${wb - 1}%;width:${Math.min(100 - wx, w.w + 26)}%;height:${Math.max(6, 100 - wb + 1)}%"></div>`);
+         <div class="wlight" style="left:${spillLeft}%;top:${sill - 1}%;width:${spillWidth}%;height:${Math.max(6, 100 - sill + 1)}%"></div>`);
     }
     (r.dressing || []).forEach(d => { const fn = DRESSING[d.kind]; if (fn) stage.insertAdjacentHTML('beforeend', fn(d)); });
     (r.objects || []).forEach(o => {
@@ -1358,25 +1360,6 @@ function bootSeq() {
   setTimeout(end, short ? 4200 : 6500);   /* never hold a demo hostage */
 }
 
-/* parallax: wall, props and foreground at three rates, a few pixels each.
-   Pointer-fine devices only, so touch gets a still frame. */
-function parallax() {
-  if (!window.matchMedia('(pointer:fine)').matches) return;
-  let raf = null, tx = 0, ty = 0;
-  window.addEventListener('mousemove', e => {
-    tx = (e.clientX / window.innerWidth - 0.5) * 2;
-    ty = (e.clientY / window.innerHeight - 0.5) * 2;
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = null;
-      const sc = document.querySelector('#scenes .scene.sc-on');
-      if (!sc) return;
-      sc.style.setProperty('--mx', (tx * 7).toFixed(2));
-      sc.style.setProperty('--my', (ty * 4).toFixed(2));
-    });
-  }, { passive: true });
-}
-
 /* solve moment: a short tape tear, then the corridor */
 function vhs(done) {
   const g = $('#glitch');
@@ -1391,7 +1374,6 @@ function vhs(done) {
 /* ---------------- boot ---------------- */
 async function boot() {
   bootSeq();
-  parallax();
   try {
     const res = await fetch('rooms.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status);
@@ -1462,7 +1444,10 @@ async function boot() {
   /* tabs: TRACE is the default; PIPELINE is the architecture view */
   $$('.ptab').forEach(t => t.addEventListener('click', () => {
     const name = t.dataset.tab;
-    $$('.ptab').forEach(x => x.classList.toggle('on', x === t));
+    $$('.ptab').forEach(x => {
+      x.classList.toggle('on', x === t);
+      x.setAttribute('aria-selected', String(x === t));
+    });
     $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
     if (name === 'pipe') renderPipe();
   }));

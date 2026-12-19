@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EXIT404 — The Analog Archive</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="ext.css">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="ext.css?v=3">
 </head>
 <body>
 <div class="app" id="app">
@@ -120,6 +120,7 @@
       <div class="ptabs" id="ptabs" role="tablist">
         <button class="ptab on" data-tab="trace" role="tab">Trace</button>
         <button class="ptab" data-tab="pipe" role="tab">Pipeline</button>
+        <button class="ptab" data-tab="data" role="tab" aria-controls="pane-data" aria-selected="false">Notebook data</button>
       </div>
       <div class="pane on" id="pane-trace">
         <div id="trace"></div>
@@ -132,6 +133,22 @@
       <div class="pane" id="pane-pipe">
         <div class="pipe" id="pipe"></div>
         <p class="pipe-foot">One pass through the six stages, for the clues open right now. The lit stage is where the run currently sits; it moves as you open evidence.</p>
+      </div>
+      <div class="pane" id="pane-data" role="tabpanel" aria-label="Notebook data">
+        <p class="rule">Search the processed datasets from the notebooks. These sources are separate from this room’s puzzle clues.</p>
+        <form id="notebookSearch" class="notebook-search">
+          <label for="notebookDataset">Dataset</label>
+          <select id="notebookDataset" required disabled></select>
+          <label for="notebookScopeFilter">Find a question or scenario</label>
+          <input id="notebookScopeFilter" type="search" maxlength="160" disabled>
+          <label for="notebookScope">Question or scenario</label>
+          <select id="notebookScope" required disabled></select>
+          <label for="notebookQuestion">Query</label>
+          <input id="notebookQuestion" type="text" maxlength="400" required disabled>
+          <button class="btn primary" type="submit" disabled>Find evidence</button>
+        </form>
+        <p id="notebookStatus" class="rule" role="status"></p>
+        <ol id="notebookEvidence" class="notebook-evidence"></ol>
       </div>
       <p class="honesty">The trace is a fixed run recorded for this sample room, and the room text is demo copy. The ask box composes its answers from the clues you have opened; if a local model proxy is running it answers there instead, told to refuse anything outside that set. With no proxy, nothing leaves this page.</p>
     </div>
@@ -173,8 +190,8 @@
 
 <!-- solve moment: a short VHS tear between the room and the corridor -->
 <div class="glitch" id="glitch"></div>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="ext.js"></script>
+<script src="ext.js?v=3"></script>
 </body>
 </html>

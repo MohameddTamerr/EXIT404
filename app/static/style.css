@@ -989,32 +989,44 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 /* ---- window: frame, glass, rain on the outside ---- */
 .scene .win{position:absolute;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,#26333B 0%,#16232A 52%,#0C141A 100%);
-  box-shadow:inset 0 0 0 6px rgba(0,0,0,.55), inset 0 0 0 7px var(--ink),
-    0 0 0 2px rgba(0,0,0,.45), 0 18px 40px -10px rgba(0,0,0,.85);
+  background:#171914;
+  box-shadow:inset 0 1px 1px rgba(220,205,168,.45), inset 0 -2px 2px rgba(0,0,0,.7),
+    0 0 0 1px rgba(0,0,0,.65), 0 12px 22px -7px rgba(0,0,0,.8);
   overflow:hidden}
-.scene .win .glass{position:absolute;inset:0;
+.scene .win .glass{position:absolute;inset:5px;
   background:
-    radial-gradient(120% 80% at 30% 12%, rgba(200,230,245,.20), transparent 62%),
-    linear-gradient(180deg, rgba(190,220,240,.10), transparent 46%)}
-.scene .win .bars{position:absolute;inset:0;
+    radial-gradient(ellipse at 27% 5%, rgba(177,204,218,.22), transparent 67%),
+    linear-gradient(180deg,#2A3840 0%,#19262F 55%,#0C141A 100%);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.55)}
+.scene .win .bars{position:absolute;inset:5px;
   background:
-    linear-gradient(90deg, transparent calc(50% - 3px), rgba(0,0,0,.75) calc(50% - 3px), rgba(0,0,0,.75) calc(50% + 3px), transparent calc(50% + 3px)),
-    linear-gradient(0deg, transparent calc(42% - 3px), rgba(0,0,0,.7) calc(42% - 3px), rgba(0,0,0,.7) calc(42% + 3px), transparent calc(42% + 3px))}
-.scene .win .rain{position:absolute;inset:-6%;overflow:hidden;opacity:0}
-.scene .win .rain.wet{opacity:1}
-.scene .win .rain::before,.scene .win .rain::after{content:'';position:absolute;left:-30%;right:-30%;top:-45%;height:190%;
-  background-image:repeating-linear-gradient(96deg, rgba(216,240,255,.30) 0 1px, transparent 1px 9px);
-  animation:rainfall 2.6s linear infinite}
-.scene .win .rain::after{background-image:repeating-linear-gradient(91deg, rgba(196,226,246,.20) 0 1px, transparent 1px 5px);
-  animation-duration:1.7s;animation-direction:reverse}
-@keyframes rainfall{from{transform:translateY(-9%)}to{transform:translateY(9%)}}
+    linear-gradient(90deg, transparent calc(50% - 3px), #667176 calc(50% - 3px), #1b2223 calc(50% - 1px), #0d1213 calc(50% + 3px), transparent calc(50% + 3px)),
+    linear-gradient(180deg, transparent calc(58% - 3px), #566369 calc(58% - 3px), #171d1e calc(58% - 1px), #0d1213 calc(58% + 3px), transparent calc(58% + 3px))}
+.scene .win .rain.wet{position:absolute;inset:5px;overflow:hidden}
+.scene .win .rain.wet::before,.scene .win .rain.wet::after{
+  content:'';position:absolute;inset:-100px -30px;
+  --rain-travel:64px;
+  background-image:
+    radial-gradient(ellipse .8px 8px at 23% 24%, rgba(185,218,236,.44), transparent),
+    radial-gradient(ellipse .65px 5px at 76% 72%, rgba(185,218,236,.29), transparent);
+  background-size:31px var(--rain-travel);
+  animation:rainfall 1.2s linear infinite}
+.scene .win .rain.wet::after{
+  --rain-travel:83px;
+  background-size:47px var(--rain-travel);
+  opacity:.52;animation-duration:1.9s;animation-delay:-.6s}
+@keyframes rainfall{
+  from{transform:rotate(10deg) translateY(0)}
+  to{transform:rotate(10deg) translateY(var(--rain-travel))}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene .win .rain.wet::before,.scene .win .rain.wet::after{animation:none;transform:rotate(10deg)}
+}
 
 /* the window throws its light into the room */
-.scene .wlight{position:absolute;pointer-events:none;z-index:3;mix-blend-mode:screen;opacity:.5;
-  clip-path:polygon(34% 0, 66% 0, 100% 100%, 0 100%);
-  filter:blur(7px);opacity:.34;
-  background:linear-gradient(180deg, var(--lhot) 0%, var(--lcol) 34%, transparent 88%)}
+.scene .wlight{position:absolute;pointer-events:none;z-index:3;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 52% 70% at 50% 1%, rgba(150,183,202,.19), rgba(117,151,172,.08) 42%, transparent 100%);
+  mask-image:linear-gradient(transparent, #000 8%)}
 
 /* ---- the shelf the engine draws under a prop, so it never floats ---- */
 .obj .ledge{position:absolute;left:-14%;right:-14%;bottom:-11px;height:11px;pointer-events:none;z-index:-1;
@@ -1036,9 +1048,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 /* ---- mute: one control for music, ambience and door sounds ---- */
 .mutebtn{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);background:transparent;
-  padding:5px 8px;box-shadow:inset 0 0 0 1px rgba(166,180,119,.22);transition:.2s;margin-right:4px}
+  min-height:32px;padding:5px 8px;box-shadow:inset 0 0 0 1px rgba(166,180,119,.22);transition:.2s;margin-right:4px}
 .mutebtn:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
 .mutebtn.off{color:#C97B5E;box-shadow:inset 0 0 0 1px rgba(201,123,94,.55)}
+.mutebtn:focus-visible,.scene :is(.obj,.term):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* skirting board: the wall stops on a board before it meets the floor, which is
    the cue that says the two planes are different surfaces */
@@ -1121,21 +1134,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   background:var(--accent);animation:caret .8s steps(1,end) infinite}
 @keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-/* ---- 3. parallax: wall, props and foreground move at different rates ---- */
-.scene.sc-on .obj{transform:translate3d(calc(var(--mx,0) * 1.1px), calc(var(--my,0) * 1.1px), 0);
-  transition:transform .18s ease-out}
-.scene.sc-on .bokeh{transform:translate3d(calc(var(--mx,0) * 2.4px), calc(var(--my,0) * 2.4px), 0);
-  transition:transform .22s ease-out}
-.scene.sc-on .tex,.scene.sc-on .win{transform:translate3d(calc(var(--mx,0) * .4px), calc(var(--my,0) * .4px), 0);
-  transition:transform .24s ease-out}
-.scene.sc-on .skirt{transform:translate3d(calc(var(--mx,0) * .4px), calc(calc(var(--my,0) * .4px) - 11px), 0);
-  transition:transform .24s ease-out}
-@media (hover:none),(prefers-reduced-motion:reduce){
-  .scene.sc-on .obj,.scene.sc-on .bokeh,.scene.sc-on .tex,.scene.sc-on .win,.scene.sc-on .skirt{transform:none}
-  .scene.sc-on .skirt{transform:translateY(-11px)}
-}
-
-/* ---- 4. solve moment: a VHS tear between room and corridor ---- */
+/* ---- 3. solve moment: a VHS tear between room and corridor ---- */
 .glitch{position:fixed;inset:0;z-index:75;pointer-events:none;opacity:0;mix-blend-mode:screen;
   background:
     repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),

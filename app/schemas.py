@@ -92,6 +92,13 @@ class GameAskRequest(BaseModel):
     session_id: str = Field(default="anon", max_length=64)
 
 
+class NotebookSearchRequest(BaseModel):
+    dataset: Literal["escape_bench", "agent_escape_bench", "musique"]
+    scope_id: str = Field(min_length=1, max_length=160)
+    query: str = Field(min_length=1, max_length=400)
+    top_k: int = Field(default=5, ge=1, le=10)
+
+
 class GameActRequest(BaseModel):
     session_id: str = Field(default="anon", max_length=64)
     room_id: str = Field(max_length=20)

@@ -25,11 +25,12 @@ try:  # load .env if python-dotenv is installed (optional)
 except ImportError:
     pass
 
+from backend.retrieval.notebook_retriever import NotebookRetriever
 from benchmark.run_benchmark import RESULTS_DIR, run_benchmark
 
 from .rooms_service import RoomsService
 from .schemas import (APIResponse, BenchmarkRunRequest, CreateSessionRequest, DecisionRequest, GameActRequest,
-                      GameAskRequest, QueryRequest)
+                      GameAskRequest, NotebookSearchRequest, QueryRequest)
 from .service import AppService, SessionNotFound
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -42,6 +43,7 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 service = AppService()
 rooms = RoomsService(service.c)
+notebook_retriever = NotebookRetriever()
 _bench = {"status": "idle", "progress": 0, "total": 0, "error": None}
 
 
@@ -73,6 +75,38 @@ async def api_ask(body: GameAskRequest):
 @app.post("/api/act")
 def api_act(body: GameActRequest):
     return rooms.act(body.session_id, body.room_id, body.object_id, body.action, body.value, body.decision)
+
+
+@app.get("/api/notebooks/collections")
+def notebook_collections():
+    return {"collections": notebook_retriever.collections()}
+
+
+@app.get("/api/notebooks/scopes")
+def notebook_scopes(dataset: str, q: str = ""):
+    if len(q) > 160:
+        raise HTTPException(422, "Scope filter must be 160 characters or fewer.")
+    try:
+        scopes = notebook_retriever.scopes(dataset, query=q, limit=20)
+    except FileNotFoundError:
+        raise HTTPException(503, "Run notebooks 05 and 06 to generate the required data.") from None
+    except ValueError:
+        raise HTTPException(422, "Unknown notebook dataset.") from None
+    return {"dataset": dataset, "scopes": scopes}
+
+
+@app.post("/api/notebooks/search")
+def notebook_search(body: NotebookSearchRequest):
+    try:
+        documents = notebook_retriever.search(dataset=body.dataset, scope_id=body.scope_id,
+                                             query=body.query, top_k=body.top_k)
+    except FileNotFoundError:
+        raise HTTPException(503, "Run notebooks 05 and 06 to generate the required data.") from None
+    except LookupError:
+        raise HTTPException(404, "Scope not found in this dataset.") from None
+    except ValueError:
+        raise HTTPException(422, "Use a valid dataset, scope and question.") from None
+    return {"dataset": body.dataset, "scope_id": body.scope_id, "ranker": "bm25", "documents": documents}
 
 
 @app.get("/api/stats")

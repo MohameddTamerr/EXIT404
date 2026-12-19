@@ -58,6 +58,18 @@ uvicorn app.main:app --reload --port 8000     # game: http://localhost:8000  con
 
 ## API
 
+Open **Agent → Notebook data** in a room to search the generated datasets. Run
+notebook 05 to generate the processed data and notebook 06 to generate MuSiQue’s
+SQLite lookup. The app looks in `data/processed` by default. Set
+`EXIT404_DATA_DIR` to use a different local directory. Restart the server after
+rebuilding the data to refresh the cached scope lists.
+
+Notebook Data returns ranked evidence from the selected real scope with BM25.
+EscapeBench shows scene descriptions, AgentEscapeBench shows visible nodes,
+and MuSiQue shows question-scoped paragraphs. The game’s regular Ask panel
+continues to use the authored room’s opened clues. The benchmark of retrieval
+quality is in notebook 13 and its interpretation is in notebook 14.
+
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/` | the game |
@@ -65,6 +77,9 @@ uvicorn app.main:app --reload --port 8000     # game: http://localhost:8000  con
 | POST | `/api/ask` `{question, room, opened[], session_id}` | agent run on the OPENED clues only → answer + execution_trace + evaluation + latency + tokens |
 | POST | `/api/act` `{room_id, object_id, action, value, decision}` | HITL / keypad: server checks the code, logs approve/reject |
 | GET | `/api/stats` | live usage: runs, p50/p95 latency, tokens, HITL approval rate, code attempts |
+| GET | `/api/notebooks/collections` | dataset availability |
+| GET | `/api/notebooks/scopes?dataset=musique&q=...` | find questions or scenarios |
+| POST | `/api/notebooks/search` | ranked evidence for `{dataset, scope_id, query, top_k}` |
 | GET | `/health` | status + which components are mock/real |
 | POST | `/sessions` `{room_id}` | start a game → `session_id`, `game_state` |
 | GET | `/sessions/{id}/state` | current Game State |

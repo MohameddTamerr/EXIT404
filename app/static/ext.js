@@ -435,6 +435,110 @@ function paintLiveChip() {
   c.title = EX.live ? `FastAPI backend · ${(EX.health && EX.health.model) || ''}` : 'No backend: recorded answers, codes checked by hash';
 }
 
+function mountNotebookSearch(tabs) {
+  const form = document.getElementById('notebookSearch');
+  const dataset = document.getElementById('notebookDataset');
+  const filter = document.getElementById('notebookScopeFilter');
+  const scope = document.getElementById('notebookScope');
+  const question = document.getElementById('notebookQuestion');
+  const submit = form.querySelector('button');
+  const status = document.getElementById('notebookStatus');
+  const evidence = document.getElementById('notebookEvidence');
+  let scopes = [], scopeRequest = 0, searchRequest = 0, timer, loading = false;
+
+  function selectScope() {
+    searchRequest++;
+    evidence.replaceChildren();
+    const selected = scopes.find(item => item.id === scope.value);
+    question.value = selected?.query || '';
+    question.disabled = !selected;
+    submit.disabled = !selected;
+    status.textContent = selected ? '' : 'No matching questions or scenarios.';
+  }
+
+  function loadScopes() {
+    const request = ++scopeRequest;
+    clearTimeout(timer);
+    scopes = [];
+    scope.replaceChildren();
+    scope.disabled = true;
+    selectScope();
+    status.textContent = 'Finding questions and scenarios…';
+    timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ dataset: dataset.value, q: filter.value.trim() });
+        const result = await exFetch('/api/notebooks/scopes?' + params);
+        if (request !== scopeRequest) return;
+        scopes = result.scopes;
+        scopes.forEach(item => scope.add(new Option(item.query || item.label, item.id)));
+        scope.disabled = !scopes.length;
+        selectScope();
+      } catch {
+        if (request === scopeRequest) status.textContent = 'Could not load scopes. Try a different filter or dataset.';
+      }
+    }, 220);
+  }
+
+  tabs.addEventListener('click', async event => {
+    if (event.target.dataset.tab !== 'data' || loading || !dataset.disabled) return;
+    loading = true;
+    status.textContent = 'Checking local notebook data…';
+    try {
+      const { collections } = await exFetch('/api/notebooks/collections');
+      dataset.replaceChildren();
+      for (const item of collections) {
+        const option = new Option(item.available ? item.label : item.label + ' (missing)', item.id);
+        option.disabled = !item.available;
+        dataset.add(option);
+      }
+      const available = collections.filter(item => item.available);
+      if (!available.length) {
+        status.textContent = 'Run notebooks 05 and 06 to generate the processed data.';
+        return;
+      }
+      dataset.value = available.find(item => item.id === 'musique')?.id || available[0].id;
+      dataset.disabled = filter.disabled = false;
+      loadScopes();
+    } catch {
+      status.textContent = 'Notebook data requires the local FastAPI server. Select this tab to retry.';
+    } finally { loading = false; }
+  });
+  dataset.addEventListener('change', () => { filter.value = ''; loadScopes(); });
+  filter.addEventListener('input', loadScopes);
+  scope.addEventListener('change', selectScope);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const query = question.value.trim();
+    if (!query || !scope.value) return;
+    const request = ++searchRequest;
+    submit.disabled = true;
+    evidence.replaceChildren();
+    status.textContent = 'Searching this scope…';
+    try {
+      const result = await exFetch('/api/notebooks/search', {
+        dataset: dataset.value, scope_id: scope.value, query, top_k: 5
+      }, 30000);
+      if (request !== searchRequest) return;
+      status.textContent = result.documents.length
+        ? `${result.documents.length} evidence results · BM25`
+        : 'No evidence matched this query.';
+      for (const doc of result.documents) {
+        const item = document.createElement('li');
+        const source = document.createElement('code');
+        const passage = document.createElement('p');
+        source.textContent = doc.document_id;
+        passage.textContent = doc.text;
+        item.append(source, passage);
+        evidence.append(item);
+      }
+    } catch {
+      if (request === searchRequest) status.textContent = 'Search failed. Check that the dataset is available and try again.';
+    } finally {
+      if (request === searchRequest) submit.disabled = false;
+    }
+  });
+}
+
 (function mountUI() {
   const hudR = document.querySelector('.hud-r');
   hudR.insertAdjacentHTML('afterbegin', `
@@ -470,6 +574,7 @@ function paintLiveChip() {
     if (b) decide(b.closest('.ex-hitl').dataset.act, b.dataset.d);
   });
   tabs.addEventListener('click', e => { if (e.target.dataset && e.target.dataset.tab === 'board') renderBoard(); });
+  mountNotebookSearch(tabs);
 
   /* review deep links for the new parts: ?report=1  ?qr=1  (with ?room=0 etc.) */
   const q = new URLSearchParams(location.search);
@@ -477,6 +582,7 @@ function paintLiveChip() {
     if (q.get('report')) openReport();
     if (q.get('qr')) openQR();
     if (q.get('tab') === 'board') { const t = document.querySelector('.ptab[data-tab="board"]'); if (t) t.click(); }
+    if (q.get('tab') === 'data') document.querySelector('.ptab[data-tab="data"]').click();
     paintBest();
   }, 400));
 })();
