@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EXIT404 — The Analog Archive</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ext.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="hud">
+    <div class="hud-l">
+      <span class="micro">An interactive mystery</span>
+      <span class="wm">EXIT<i>404</i></span>
+    </div>
+    <div class="hud-r">
+      <button class="mutebtn" id="muteBtn" aria-pressed="false" title="Mute all sound">Sound on</button>
+      <span class="rec"><i></i>Rec</span>
+      <span class="tc" id="tc">00:00:00</span>
+      <span class="hud-slug" id="slug">Cam 03 · corridor</span>
+    </div>
+  </header>
+
+  <!-- ================= CORRIDOR ================= -->
+  <main class="view on" id="v-corridor">
+    <div class="corr">
+      <button class="nav" id="prev" aria-label="Previous room">&#8249;</button>
+      <div class="trackwrap"><div class="track" id="doors"></div></div>
+      <button class="nav" id="next" aria-label="Next room">&#8250;</button>
+    </div>
+    <div class="dossier">
+      <div class="d-num" id="dNum">001</div>
+      <div class="d-body">
+        <div class="d-name" id="dName">The Analog Archive</div>
+        <div class="d-bench" id="dBench">Same room schema as EscapeBench</div>
+        <p class="d-desc" id="dDesc">Recovered tape, 1987. The owner catalogued everything. The exit is in the catalogue.</p>
+        <div class="d-meta">
+          <div><span>Status</span><b id="dStatus">Sealed</b></div>
+          <div><span>Evidence</span><b id="dEv">4 items</b></div>
+          <div><span>Opened</span><b id="dOp">0 / 4</b></div>
+        </div>
+      </div>
+      <button class="btn primary" id="enter">Enter the room</button>
+    </div>
+  </main>
+
+  <!-- ================= DOORWAY ================= -->
+  <section class="view" id="v-door">
+    <div class="doorway">
+      <div class="frame">
+        <div class="roombehind">
+          <div class="bulb"></div>
+          <div class="shelf" style="top:34%"><div class="objs"><i style="width:15px;height:31px"></i><i style="width:8px;height:37px"></i><i style="width:21px;height:25px"></i><i style="width:11px;height:33px"></i><i style="width:7px;height:28px"></i><i style="width:18px;height:31px"></i><i style="width:9px;height:24px"></i><i style="width:14px;height:35px"></i></div></div>
+          <div class="shelf" style="top:56%"><div class="objs"><i style="width:23px;height:27px"></i><i style="width:9px;height:32px"></i><i style="width:13px;height:24px"></i><i style="width:19px;height:30px"></i><i style="width:8px;height:26px"></i><i style="width:16px;height:33px"></i><i style="width:10px;height:25px"></i></div></div>
+          <div class="chair"><i class="back"></i><i class="seat"></i><i class="leg l1"></i><i class="leg l2"></i></div>
+          <div class="fl"></div>
+          <div class="flline"></div>
+          <div class="pool"></div>
+        </div>
+        <div class="door3d"><div class="panel" id="swing">
+          <div class="face"></div>
+          <div class="grain2"></div>
+          <div class="stencil" id="doorStencil">01</div>
+          <div class="plate"></div>
+          <div class="knob"></div>
+          <div class="thick"></div>
+          <div class="glow"></div>
+          <div class="edge"></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="flash" id="flash"></div>
+    <div class="unseal">
+      <div class="kicker"><i></i><span>Room <b id="doorSlug">001</b> · door</span></div>
+      <h2>UNSEALING</h2>
+      <p id="doorLine">The seal is breaking. Four items are logged inside; none of them are readable until you open them.</p>
+      <div class="bar"><span>Door travel</span><b id="pct">0%</b></div>
+      <div class="line"><i id="fill"></i></div>
+    </div>
+  </section>
+
+  <!-- ================= ROOM ================= -->
+  <section class="view" id="v-room">
+    <div class="rhead">
+      <button class="backbtn" id="backBtn" aria-label="Back to the corridor">Back</button>
+      <div class="rtimer" id="timer"><span>Time</span><b>15:00</b></div>
+    </div>
+    <div id="scenes"></div>
+
+    <div class="inv">
+      <div class="inv-l"><span class="micro">Inventory</span><b id="invCount">Carrying 0</b></div>
+      <div class="slots" id="slots"></div>
+      <div class="inv-r"><span class="micro">Evidence opened</span><b id="evCount">0 / 4</b></div>
+    </div>
+
+    <button class="agentbtn" id="agentBtn">Agent <span id="agentBadge">2</span></button>
+  </section>
+
+  <!-- ================= AGENT PANEL ================= -->
+  <aside class="panel" id="panel" aria-hidden="true">
+    <div class="p-head">
+      <div>
+        <div class="p-title"><i></i>Agent · RAG-404</div>
+        <div class="p-sub" id="pRoom">Room 001 / retriever hybrid · clue index</div>
+      </div>
+      <button class="close" id="panelClose">Close</button>
+    </div>
+    <div class="p-flags">
+      <span class="flag">Recorded trace</span>
+      <span class="flag dim" id="modeFlag">No model · recorded answers</span>
+    </div>
+    <div class="p-body">
+      <div class="gate">
+        <div class="gate-top"><span>Evidence gate</span><b id="gateCount">readable 0 / 4</b></div>
+        <div id="gateRows"></div>
+        <p class="rule">Sealed items are not in the index. The agent can only cite what you have opened, so it cannot leak an answer you have not earned.</p>
+      </div>
+      <div class="ptabs" id="ptabs" role="tablist">
+        <button class="ptab on" data-tab="trace" role="tab">Trace</button>
+        <button class="ptab" data-tab="pipe" role="tab">Pipeline</button>
+      </div>
+      <div class="pane on" id="pane-trace">
+        <div id="trace"></div>
+        <div class="hintbox">
+          <div class="hint-top"><span>Hint · level <b id="hintLvl">0</b> of 3</span><button class="mini" id="hintBtn">Ask for a hint</button></div>
+          <div class="bars" id="hintBars"><i></i><i></i><i></i></div>
+          <p id="hintText">No hint issued. Ask when you are stuck; the hint never states the answer.</p>
+        </div>
+      </div>
+      <div class="pane" id="pane-pipe">
+        <div class="pipe" id="pipe"></div>
+        <p class="pipe-foot">One pass through the six stages, for the clues open right now. The lit stage is where the run currently sits; it moves as you open evidence.</p>
+      </div>
+      <p class="honesty">The trace is a fixed run recorded for this sample room, and the room text is demo copy. The ask box composes its answers from the clues you have opened; if a local model proxy is running it answers there instead, told to refuse anything outside that set. With no proxy, nothing leaves this page.</p>
+    </div>
+
+    <form class="ask" id="askForm" autocomplete="off">
+      <div class="ask-top"><span>Ask the agent</span><b id="askMode">Recorded answers · from the clues you opened</b></div>
+      <div class="ask-log" id="askLog" aria-live="polite"></div>
+      <div class="ask-row">
+        <input id="askIn" type="text" maxlength="400" placeholder="Ask about this room" aria-label="Ask the agent about this room">
+        <button type="submit" id="askGo">Ask</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ================= MODAL ================= -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="card" id="card">
+      <div class="card-h"><span id="cardKicker">Evidence</span><button class="close" id="cardClose">Close</button></div>
+      <div id="cardBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- boot: tape static, the mark assembles, then START. Skipped on deep links. -->
+<div class="boot" id="boot">
+  <div class="boot-static"></div>
+  <div class="boot-scan"></div>
+  <div class="boot-in">
+    <div class="boot-wm"><span>E</span><span>X</span><span>I</span><span>T</span><em>404</em></div>
+    <div class="boot-line"><i id="bootBar"></i></div>
+    <div class="boot-sub" id="bootSub">Reading tape · building the room index</div>
+    <button class="boot-go" id="bootGo">Start</button>
+  </div>
+</div>
+
+<!-- solve moment: a short VHS tear between the room and the corridor -->
+<div class="glitch" id="glitch"></div>
+<script src="app.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="ext.js"></script>
+</body>
+</html>

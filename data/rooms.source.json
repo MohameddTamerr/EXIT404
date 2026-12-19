@@ -1,0 +1,1019 @@
+{
+ "version": 1,
+ "note": "Every room carries its own palette, set dressing, sound identity and key light. All room content lives here; app.js holds only the component library and the engine.",
+ "benchmark": "Same room schema as EscapeBench",
+ "chat": {
+  "placeholder": "Ask about this room",
+  "send": "Ask",
+  "modes": {
+   "trace": "Recorded answers · from the clues you opened",
+   "live": "Local model · proxy running",
+   "offline": "Model unreachable · recorded answers"
+  },
+  "intent": {
+   "hint": [
+    "hint",
+    "stuck",
+    "nudge",
+    "help me",
+    "what next",
+    "what now",
+    "where do i start",
+    "give me a clue"
+   ],
+   "code": [
+    "code",
+    "combination",
+    "pin",
+    "password",
+    "digits",
+    "unlock",
+    "open the safe",
+    "open the locker",
+    "get out",
+    "exit code"
+   ],
+   "list": [
+    "what have you",
+    "what do you have",
+    "what is open",
+    "what's open",
+    "inventory",
+    "cite",
+    "which clues"
+   ]
+  },
+  "say": {
+   "empty": "Nothing is in the index yet. Open something in the room first: the agent only reasons over what you have opened.",
+   "sealed": "<b>{label}</b> is sealed. It is not in the index, so it cannot be cited and the agent will not describe it. Open it in the room, then ask again.",
+   "hint": "{hint}",
+   "hintLast": "{hint} No further hint is staged for this room.",
+   "codeReady": "The chain closes: {chain}. That is everything the code is made of — work it out and enter it on the keypad, or tell me <b>enter ####</b> and I will ask you before I try it.",
+   "codeMissing": "Not yet. {missing} {have} A code stated now would be a guess, and the agent does not state guesses.",
+   "codeNone": "This room carries no puzzle in this build, so there is no code to state.",
+   "clue": "<b>{label}</b> is open and in the index. It gives you <b>{finding}</b>.",
+   "clueThin": "<b>{label}</b> is open and in the index, but it carries no readable value on its own.",
+   "list": "Open right now: <b>{list}</b>. Nothing else is citable.",
+   "listEmpty": "Nothing is open yet, so there is nothing to cite.",
+   "unknown": "That is not in the opened set, so the agent will not answer it. It can cite <b>{list}</b>. Ask about one of those, or ask for a hint.",
+   "missingOne": "<b>{labels}</b> is still sealed.",
+   "missingMany": "<b>{labels}</b> are still sealed.",
+   "haveOne": "You have {labels}.",
+   "haveMany": "You have {labels}.",
+   "liveFail": "The local model did not answer, so this reply comes from the recorded set."
+  }
+ },
+ "rooms": [
+  {
+   "id": "001",
+   "name": "The Analog Archive",
+   "year": 1987,
+   "cam": "Cam 01 · interior · rec 1987",
+   "desc": "Recovered tape, 1987. The owner catalogued everything. The exit is in the catalogue.",
+   "theme": "archive",
+   "playable": true,
+   "timer": 900,
+   "sound": "creak",
+   "music": "hum",
+   "light": {
+    "x": 40,
+    "y": 20,
+    "color": "#aeae72"
+   },
+   "tokens": {
+    "bg": "#181C15",
+    "bg2": "#0A0C08",
+    "surface": "#2C3326",
+    "accent": "#6a7058",
+    "hot": "#aeae72",
+    "muted": "#6E775E",
+    "text": "#D6DBC2"
+   },
+   "dressing": [
+    {
+     "kind": "glow",
+     "style": "left:38%;top:4%;width:520px;height:420px"
+    },
+    {
+     "kind": "board",
+     "style": "left:31%;top:16%;width:196px;height:230px"
+    }
+   ],
+   "objects": [
+    {
+     "id": "e1",
+     "kind": "note",
+     "short": "Note",
+     "label": "Pinned note · date of birth",
+     "style": "left:34%;top:22%;width:132px;height:158px",
+     "aria": "Pinned paper note",
+     "onPaper": "<span>Archive note</span><b>08 · 01</b><b>1987</b>date of birth,<br>the archivist.",
+     "title": "Archive note",
+     "lead": "Pinned to the wall above the safe, in the archivist's hand.",
+     "big": "08 · 01 · 1987",
+     "note": "date of birth, the archivist",
+     "find": "08·01·1987",
+     "rest": "wall"
+    },
+    {
+     "id": "e2",
+     "kind": "box",
+     "short": "Tape 07",
+     "label": "Archive box · tape 07",
+     "style": "left:44%;bottom:26%;width:150px;height:96px",
+     "aria": "Archive tape box",
+     "onBox": [
+      "Tape 07",
+      "1987 · reel 2"
+     ],
+     "title": "Tape 07",
+     "lead": "The lid lifts. A single reel, labelled by hand.",
+     "big": "1987 · REEL 2",
+     "note": "catalogue entry 07 · reel 2",
+     "find": "tape 07, 1987",
+     "rest": "shelf"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Index card",
+     "label": "Safe interior",
+     "style": "left:7%;top:26%;width:180px;height:196px",
+     "aria": "Safe, needs a four digit code",
+     "stencil": "SL-87",
+     "tag": "A1 · safe — 4-digit code",
+     "code": "0801",
+     "title": "The safe is open",
+     "lead": "The bolts retract. Inside there is one thing: an index card, typed on the same machine as the rest of the archive.",
+     "big": "EXIT NOT FILED",
+     "note": "ROOM 001 · catalogue entry 07",
+     "find": "index card",
+     "rest": "wall"
+    },
+    {
+     "id": "e4",
+     "kind": "drawer",
+     "cls": "cab",
+     "short": "Brass key",
+     "label": "Drawer contents",
+     "style": "right:9%;bottom:20%;width:196px;height:238px",
+     "aria": "Filing cabinet with a drawer",
+     "title": "Filing cabinet",
+     "lead": "The drawer pulls out on a dry runner. One thing inside: a brass key, tagged in the archivist's hand.",
+     "big": "BRASS KEY",
+     "note": "tag reads: exit latch · room 001",
+     "find": "brass key",
+     "rest": "floor"
+    }
+   ],
+   "code": {
+    "value": "0801",
+    "from": [
+     "e1",
+     "e2"
+    ],
+    "label": "code candidate"
+   },
+   "hints": [
+    "No hint issued. Ask when you are stuck; the hint never states the answer.",
+    "The note is not decoration. Something on it is a number.",
+    "Four digits, in the order they are written. The tape box only confirms the year.",
+    "The safe wants the first four digits on the note, then nothing else. Type them and press enter."
+   ],
+   "stage": {
+    "floor": 56,
+    "window": {
+     "x": 60,
+     "y": 13,
+     "w": 15,
+     "h": 21,
+     "rain": true
+    },
+    "term": {
+     "x": 62,
+     "y": 44,
+     "desk": true
+    }
+   }
+  },
+  {
+   "id": "002",
+   "name": "Cold Storage",
+   "year": 1991,
+   "cam": "Cam 04 · interior · rec 1991",
+   "desc": "Silt and standing water, 1991. The store was sealed with the water still rising.",
+   "theme": "cold",
+   "playable": true,
+   "timer": 600,
+   "sound": "metal",
+   "music": "water",
+   "light": {
+    "x": 62,
+    "y": 16,
+    "color": "#729696"
+   },
+   "tokens": {
+    "bg": "#0D1D23",
+    "bg2": "#050C10",
+    "surface": "#23414B",
+    "accent": "#5b7273",
+    "hot": "#729696",
+    "muted": "#6A99A0",
+    "text": "#E5E0E6"
+   },
+   "dressing": [
+    {
+     "kind": "water",
+     "style": "top:58%"
+    },
+    {
+     "kind": "glow",
+     "style": "left:60%;top:0;width:460px;height:420px"
+    },
+    {
+     "kind": "pipe",
+     "style": "left:8%;top:0;width:11px;height:58%"
+    },
+    {
+     "kind": "pipe",
+     "style": "left:74%;top:0;width:8px;height:58%;opacity:.6"
+    },
+    {
+     "kind": "hatch",
+     "style": "right:9%;top:20%;width:230px;height:180px"
+    },
+    {
+     "kind": "wheel",
+     "style": "right:16%;top:26%;width:74px;height:74px"
+    },
+    {
+     "kind": "lamp",
+     "style": "left:62%;top:0"
+    },
+    {
+     "kind": "shelf",
+     "style": "left:2.5%;top:33%;width:150px;height:250px"
+    },
+    {
+     "kind": "crate",
+     "style": "left:46%;bottom:22%;width:150px;height:104px"
+    },
+    {
+     "kind": "crate",
+     "style": "left:60%;bottom:20%;width:120px;height:88px;opacity:.7"
+    },
+    {
+     "kind": "debris",
+     "style": "left:34%;top:22%;width:26px;height:14px;--r:-8deg"
+    },
+    {
+     "kind": "debris",
+     "style": "left:52%;top:38%;width:16px;height:20px;--r:12deg"
+    },
+    {
+     "kind": "debris",
+     "style": "left:70%;top:14%;width:34px;height:10px;--r:-3deg"
+    },
+    {
+     "kind": "debris",
+     "style": "left:24%;top:44%;width:12px;height:12px;--r:24deg"
+    },
+    {
+     "kind": "debris",
+     "style": "left:64%;top:48%;width:22px;height:9px;--r:6deg"
+    },
+    {
+     "kind": "label",
+     "style": "right:24px;top:74px;text-align:right",
+     "text": "Water line · 1.4 m · room sealed 1991"
+    }
+   ],
+   "objects": [
+    {
+     "id": "e1",
+     "kind": "note",
+     "short": "Pump log",
+     "label": "Pump log · water line",
+     "style": "left:38%;top:16%;width:132px;height:158px",
+     "aria": "Pump log pinned to the wall",
+     "onPaper": "<span>Pump log · cold store 02</span><b>03:41</b><b>1.4 m</b>pump stopped,<br>water still rising.",
+     "title": "Pump log",
+     "lead": "Pinned beside the pipes, in the store keeper's hand. The last line was written standing in water.",
+     "big": "03:41 · WATER 1.4 m",
+     "note": "pump stopped at 03:41, water at 1.4 m",
+     "find": "03:41, pump stopped",
+     "rest": "wall"
+    },
+    {
+     "id": "e2",
+     "kind": "crate",
+     "short": "Silted crate",
+     "label": "Silted crate · docket",
+     "style": "left:24%;bottom:20%;width:170px;height:120px",
+     "aria": "Silted crate",
+     "stencil": "COLD · 02",
+     "title": "Silted crate",
+     "lead": "The lid comes up with a wet crack. Inside, wrapped in oilcloth, the store's sealing docket.",
+     "big": "SEALED 11 NOV 1991 · 03:41",
+     "note": "docket · lot 14 · sealed at the same minute the pump stopped",
+     "find": "sealed 03:41, 11 Nov 1991",
+     "rest": "floor"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Drain key",
+     "label": "Locker",
+     "style": "left:52%;top:34%;width:170px;height:190px",
+     "aria": "Locker, needs a four digit code",
+     "stencil": "CS-02",
+     "tag": "B2 · locker — 4-digit code",
+     "code": "0341",
+     "title": "The locker is open",
+     "lead": "The bolt drops and the door swings on a stiff hinge. Inside there is one thing: a drain key on a wire.",
+     "big": "DRAIN KEY",
+     "note": "tag reads: hatch · room 002",
+     "find": "drain key",
+     "rest": "wall"
+    }
+   ],
+   "code": {
+    "value": "0341",
+    "from": [
+     "e1",
+     "e2"
+    ],
+    "label": "code candidate"
+   },
+   "hints": [
+    "No hint issued. Ask when you are stuck; the hint never states the answer.",
+    "The log is the important one. The store keeper wrote a time on it.",
+    "Four digits, in the order the log writes them: hour, then minute.",
+    "The docket only confirms the minute. Type the time the pump stopped into the locker and press enter."
+   ],
+   "stage": {
+    "floor": 62,
+    "window": {
+     "x": 14,
+     "y": 10,
+     "w": 13,
+     "h": 19,
+     "rain": true
+    },
+    "term": {
+     "x": 78,
+     "y": 50,
+     "desk": true
+    }
+   }
+  },
+  {
+   "id": "003",
+   "name": "The Reading Room",
+   "year": 1994,
+   "cam": "Cam 05 · interior · rec 1994",
+   "desc": "Crimson velvet and brass, 1994. Somebody was reading in here when the door was locked.",
+   "theme": "crimson",
+   "playable": true,
+   "timer": 480,
+   "sound": "paper",
+   "music": "string",
+   "light": {
+    "x": 30,
+    "y": 20,
+    "color": "#961e36"
+   },
+   "tokens": {
+    "bg": "#1F191B",
+    "bg2": "#0B0708",
+    "surface": "#2B262B",
+    "accent": "#6a4c51",
+    "hot": "#961e36",
+    "muted": "#6B5B58",
+    "text": "#F5EAE8"
+   },
+   "dressing": [
+    {
+     "kind": "tile",
+     "style": "opacity:.16"
+    },
+    {
+     "kind": "glow",
+     "style": "left:20%;top:24%;width:260px;height:260px"
+    },
+    {
+     "kind": "spill",
+     "style": "left:26%;bottom:5%;width:46%;height:130px"
+    },
+    {
+     "kind": "frame",
+     "style": "left:66%;top:15%;width:140px;height:104px"
+    },
+    {
+     "kind": "books",
+     "style": "left:2.5%;bottom:22%;width:190px;height:330px"
+    },
+    {
+     "kind": "chair",
+     "style": "right:14%;bottom:20%;width:210px;height:230px"
+    },
+    {
+     "kind": "chair",
+     "style": "left:44%;bottom:23%;width:170px;height:190px;opacity:.85"
+    },
+    {
+     "kind": "rug",
+     "style": "left:13%;bottom:2.5%;width:56%"
+    },
+    {
+     "kind": "desk",
+     "style": "left:18%;bottom:24%;width:190px"
+    },
+    {
+     "kind": "tlamp",
+     "style": "left:34%;bottom:25.5%"
+    }
+   ],
+   "objects": [
+    {
+     "id": "e1",
+     "kind": "book",
+     "short": "Book",
+     "label": "Closed book on the table",
+     "style": "left:22%;bottom:25.5%;width:118px;height:32px",
+     "aria": "Closed book on the reading table",
+     "title": "The book on the table",
+     "lead": "A closed book left open to nothing, a brass bookmark still in it. On the flyleaf, in pencil: she left at twenty past eleven.",
+     "big": "PAGE 94",
+     "note": "bookmark at page 94 · pencil note: she left at twenty past eleven",
+     "find": "page 94, left at twenty past eleven",
+     "rest": "desk"
+    },
+    {
+     "id": "e2",
+     "kind": "note",
+     "short": "Card",
+     "label": "Borrower's card · returned",
+     "style": "left:24%;top:14%;width:120px;height:140px",
+     "aria": "Borrower's card pinned to the wall",
+     "onPaper": "<span>Borrower's card</span><b>11:20</b><b>12 · 05</b>returned, 1994.",
+     "title": "Borrower's card",
+     "lead": "The last card in the drawer, filled in by hand and never filed.",
+     "big": "11:20 · 12 MAY 1994",
+     "note": "returned at 11:20, the same minute the book was left",
+     "find": "11:20, 12 May 1994",
+     "rest": "wall"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Door key",
+     "label": "Brass lock box",
+     "style": "left:6%;top:24%;width:130px;height:140px",
+     "aria": "Brass lock box, needs a four digit code",
+     "stencil": "RR-94",
+     "tag": "C1 · brass box — 4-digit code",
+     "code": "1120",
+     "title": "The brass box is open",
+     "lead": "The lid lifts on a hinge. Inside: the bookmark's twin, and the door key beneath it.",
+     "big": "DOOR KEY",
+     "note": "room 003 · brass box",
+     "find": "door key",
+     "rest": "wall"
+    }
+   ],
+   "code": {
+    "value": "1120",
+    "from": [
+     "e1",
+     "e2"
+    ],
+    "label": "code candidate"
+   },
+   "hints": [
+    "No hint issued. Ask when you are stuck; the hint never states the answer.",
+    "The book was left open in a hurry. Something in it marks the time.",
+    "Four digits: the hour, then the minutes, as the card writes them.",
+    "Twenty past eleven is 11:20. Type it into the brass box and press enter."
+   ],
+   "stage": {
+    "floor": 64,
+    "window": {
+     "x": 39,
+     "y": 11,
+     "w": 10.4,
+     "h": 29.8,
+     "rain": true
+    },
+    "term": {
+     "x": 58,
+     "y": 52,
+     "desk": true
+    }
+   }
+  },
+  {
+   "id": "004",
+   "name": "The Silent Archive",
+   "year": 1983,
+   "cam": "Cam 06 · interior · rec 1983",
+   "desc": "Paper, dust and daylight, 1983. The catalogue room nobody was allowed to touch.",
+   "theme": "silent",
+   "playable": false,
+   "timer": 420,
+   "sound": "creak",
+   "music": "drone",
+   "light": {
+    "x": 50,
+    "y": 10,
+    "color": "#a23636"
+   },
+   "tokens": {
+    "bg": "#E9E5D9",
+    "bg2": "#C4BCA9",
+    "surface": "#D5CFC0",
+    "accent": "#745e55",
+    "hot": "#a23636",
+    "muted": "#8B7D68",
+    "text": "#2E2B22"
+   },
+   "dressing": [
+    {
+     "kind": "tile",
+     "style": "opacity:.22"
+    },
+    {
+     "kind": "glow",
+     "style": "left:52%;top:0;width:560px;height:480px"
+    },
+    {
+     "kind": "cab",
+     "style": "left:2%;bottom:20%;width:170px;height:320px"
+    },
+    {
+     "kind": "cab",
+     "style": "left:15%;bottom:20%;width:140px;height:250px"
+    },
+    {
+     "kind": "cab",
+     "style": "right:6%;bottom:20%;width:190px;height:290px"
+    },
+    {
+     "kind": "frame",
+     "style": "left:46%;top:12%"
+    },
+    {
+     "kind": "frame",
+     "style": "left:63%;top:20%;width:100px;height:74px"
+    },
+    {
+     "kind": "desk",
+     "style": "left:28%;bottom:26%;width:38%"
+    },
+    {
+     "kind": "stack",
+     "style": "left:32%;bottom:29%;width:90px;height:14px"
+    },
+    {
+     "kind": "stack",
+     "style": "left:33%;bottom:31.5%;width:78px;height:12px"
+    }
+   ],
+   "objects": [
+    {
+     "id": "x1",
+     "kind": "prop",
+     "short": "Box file",
+     "label": "Box file on the desk",
+     "style": "left:58%;bottom:27.5%;width:112px;height:44px",
+     "aria": "Box file on the desk",
+     "sealed": true,
+     "title": "The Silent Archive",
+     "lead": "A box file tied with green tape, sitting on the desk where the cataloguer left it.",
+     "big": "SEALED",
+     "note": "Room 004 · one object logged · no puzzle in this build",
+     "rest": "desk"
+    }
+   ],
+   "hints": [
+    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+   ],
+   "stage": {
+    "floor": 64,
+    "term": {
+     "x": 36,
+     "y": 58,
+     "desk": false
+    }
+   }
+  },
+  {
+   "id": "005",
+   "name": "Obsidian & Ivory",
+   "year": 2003,
+   "cam": "Cam 07 · interior · rec 2003",
+   "desc": "Black stone and ivory, 2003. A room built to look like nothing was ever stored here.",
+   "theme": "obsidian",
+   "playable": false,
+   "timer": 420,
+   "sound": "chime",
+   "music": "string",
+   "light": {
+    "x": 60,
+    "y": 14,
+    "color": "#aea28a"
+   },
+   "tokens": {
+    "bg": "#1A1A1A",
+    "bg2": "#0A0A0A",
+    "surface": "#2A2A2A",
+    "accent": "#6d6964",
+    "hot": "#aea28a",
+    "muted": "#5B5B5B",
+    "text": "#F0EDE6"
+   },
+   "dressing": [
+    {
+     "kind": "tile",
+     "style": "opacity:.18"
+    },
+    {
+     "kind": "glow",
+     "style": "left:44%;top:0;width:460px;height:400px"
+    },
+    {
+     "kind": "cab",
+     "style": "left:4%;bottom:18%;width:150px;height:340px"
+    },
+    {
+     "kind": "cab",
+     "style": "right:5%;bottom:18%;width:150px;height:340px"
+    },
+    {
+     "kind": "frame",
+     "style": "left:44%;top:14%"
+    },
+    {
+     "kind": "lamp",
+     "style": "left:22%;top:6%"
+    },
+    {
+     "kind": "crate",
+     "style": "left:33%;bottom:18%;width:320px;height:52px;opacity:.9"
+    },
+    {
+     "kind": "lamp",
+     "style": "right:22%;top:6%"
+    },
+    {
+     "kind": "rug",
+     "style": "left:34%;bottom:5%;width:32%"
+    },
+    {
+     "kind": "crate",
+     "style": "left:43%;bottom:23%;width:170px;height:74px"
+    }
+   ],
+   "objects": [
+    {
+     "id": "x1",
+     "kind": "prop",
+     "short": "Plinth object",
+     "label": "Object on the plinth",
+     "style": "left:44%;bottom:32.5%;width:120px;height:70px",
+     "aria": "Object on the plinth",
+     "sealed": true,
+     "title": "Obsidian & Ivory",
+     "lead": "A single object on a stone plinth, lit from both sides. Nothing else in the room is allowed to be noticed.",
+     "big": "SEALED",
+     "note": "Room 005 · one object logged · no puzzle in this build",
+     "rest": "desk"
+    }
+   ],
+   "hints": [
+    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+   ],
+   "stage": {
+    "floor": 62,
+    "term": {
+     "x": 20,
+     "y": 48,
+     "desk": true
+    }
+   }
+  },
+  {
+   "id": "006",
+   "name": "The Forgotten Room",
+   "year": 1979,
+   "cam": "Cam 08 · interior · rec 1979",
+   "desc": "Dust and a bare bulb, 1979. The key was lost, then the room, then the reason for the room.",
+   "theme": "forgot",
+   "playable": false,
+   "timer": 480,
+   "sound": "thunder",
+   "music": "uneasy",
+   "flash": true,
+   "light": {
+    "x": 52,
+    "y": 10,
+    "color": "#ba8a4e"
+   },
+   "tokens": {
+    "bg": "#2A1A13",
+    "bg2": "#120A07",
+    "surface": "#3B2B22",
+    "accent": "#7b6953",
+    "hot": "#ba8a4e",
+    "muted": "#6E5764",
+    "text": "#F1E6C8"
+   },
+   "dressing": [
+    {
+     "kind": "tile",
+     "style": "opacity:.18"
+    },
+    {
+     "kind": "glow",
+     "style": "left:44%;top:0;width:420px;height:400px"
+    },
+    {
+     "kind": "lamp",
+     "style": "left:51%;top:3%"
+    },
+    {
+     "kind": "crate",
+     "style": "left:6%;bottom:22%;width:190px;height:110px"
+    },
+    {
+     "kind": "crate",
+     "style": "left:24%;bottom:22%;width:150px;height:88px"
+    },
+    {
+     "kind": "cab",
+     "style": "right:7%;bottom:20%;width:130px;height:260px"
+    },
+    {
+     "kind": "rug",
+     "style": "left:22%;bottom:5%;width:46%"
+    },
+    {
+     "kind": "frame",
+     "style": "right:22%;top:16%;width:110px;height:84px"
+    }
+   ],
+   "objects": [
+    {
+     "id": "x1",
+     "kind": "crate",
+     "short": "Trunk",
+     "label": "Stacked trunk",
+     "style": "left:10%;bottom:36%;width:120px;height:78px",
+     "aria": "Stacked trunk",
+     "sealed": true,
+     "stencil": "PROP · 06",
+     "title": "The Forgotten Room",
+     "lead": "A trunk on top of a trunk, strapped and dusted over. The strap is still buckled.",
+     "big": "SEALED",
+     "note": "Room 006 · one object logged · no puzzle in this build",
+     "rest": "desk"
+    }
+   ],
+   "hints": [
+    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+   ],
+   "stage": {
+    "floor": 60,
+    "window": {
+     "x": 31,
+     "y": 11,
+     "w": 13,
+     "h": 19,
+     "rain": true
+    },
+    "term": {
+     "x": 40,
+     "y": 46,
+     "desk": true
+    }
+   }
+  },
+  {
+   "id": "007",
+   "name": "Industrial Lockdown",
+   "year": 1998,
+   "cam": "Cam 09 · interior · rec 1998",
+   "desc": "Concrete and hazard paint, 1998. The lockdown was called and never lifted.",
+   "theme": "industrial",
+   "playable": false,
+   "timer": 360,
+   "sound": "heavy",
+   "music": "drone",
+   "light": {
+    "x": 44,
+    "y": 12,
+    "color": "#efead8"
+   },
+   "tokens": {
+    "bg": "#F2F2EF",
+    "bg2": "#C9C9C4",
+    "surface": "#292929",
+    "accent": "#d8d3c4",
+    "hot": "#efead8",
+    "muted": "#777777",
+    "text": "#2F2D09"
+   },
+   "dressing": [
+    {
+     "kind": "tile",
+     "style": "opacity:.25"
+    },
+    {
+     "kind": "glow",
+     "style": "left:60%;top:0;width:480px;height:440px"
+    },
+    {
+     "kind": "lamp",
+     "style": "left:68%;top:2%"
+    },
+    {
+     "kind": "cab",
+     "style": "left:4%;bottom:20%;width:210px;height:330px"
+    },
+    {
+     "kind": "crate",
+     "style": "left:30%;bottom:22%;width:180px;height:92px"
+    },
+    {
+     "kind": "stack",
+     "style": "left:60%;bottom:21%;width:180px;height:12px"
+    },
+    {
+     "kind": "frame",
+     "style": "left:50%;top:14%;width:150px;height:110px"
+    },
+    {
+     "kind": "hazard",
+     "style": "left:0;bottom:15%;width:100%;height:10px"
+    },
+    {
+     "kind": "hazard",
+     "style": "left:0;top:0;width:100%;height:8px;opacity:.5"
+    }
+   ],
+   "objects": [
+    {
+     "id": "x1",
+     "kind": "crate",
+     "short": "Tool crate",
+     "label": "Tool crate on the floor",
+     "style": "left:62%;bottom:22.5%;width:150px;height:104px",
+     "aria": "Tool crate",
+     "sealed": true,
+     "stencil": "LOCK · 07",
+     "title": "Industrial Lockdown",
+     "lead": "A steel tool crate under the hazard line. The latch is padlocked and the padlock is not in the room.",
+     "big": "SEALED",
+     "note": "Room 007 · one object logged · no puzzle in this build",
+     "rest": "desk"
+    }
+   ],
+   "hints": [
+    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+   ],
+   "stage": {
+    "floor": 58,
+    "term": {
+     "x": 46,
+     "y": 44,
+     "desk": true
+    }
+   }
+  },
+  {
+   "id": "008",
+   "name": "The Case File",
+   "year": 2011,
+   "cam": "Cam 10 · interior · rec 2011",
+   "desc": "Cork board and red string, 2011. Somebody was building a case and got as far as the door.",
+   "theme": "casefile",
+   "playable": false,
+   "timer": 360,
+   "sound": "lock",
+   "music": "hum",
+   "light": {
+    "x": 58,
+    "y": 14,
+    "color": "#eaba36"
+   },
+   "tokens": {
+    "bg": "#171815",
+    "bg2": "#080907",
+    "surface": "#292B26",
+    "accent": "#7d7252",
+    "hot": "#eaba36",
+    "muted": "#8E8A80",
+    "text": "#E4E4D5"
+   },
+   "dressing": [
+    {
+     "kind": "tile",
+     "style": "opacity:.16"
+    },
+    {
+     "kind": "glow",
+     "style": "left:52%;top:30%;width:380px;height:340px"
+    },
+    {
+     "kind": "board",
+     "style": "left:36%;top:10%;width:340px;height:200px"
+    },
+    {
+     "kind": "cab",
+     "style": "left:2%;bottom:20%;width:150px;height:300px"
+    },
+    {
+     "kind": "desk",
+     "style": "left:38%;bottom:24%;width:36%"
+    },
+    {
+     "kind": "rug",
+     "style": "left:24%;bottom:4%;width:46%"
+    },
+    {
+     "kind": "stack",
+     "style": "left:40%;bottom:27%;width:70px;height:10px"
+    },
+    {
+     "kind": "stack",
+     "style": "left:41%;bottom:29%;width:62px;height:9px"
+    }
+   ],
+   "objects": [
+    {
+     "id": "x1",
+     "kind": "prop",
+     "short": "Folder",
+     "label": "Case folder on the desk",
+     "style": "left:54%;bottom:25.5%;width:104px;height:38px",
+     "aria": "Case folder on the desk",
+     "sealed": true,
+     "title": "The Case File",
+     "lead": "A case folder, closed, on the desk under the board. Every photograph on the board points at it.",
+     "big": "SEALED",
+     "note": "Room 008 · one object logged · no puzzle in this build",
+     "rest": "desk"
+    }
+   ],
+   "hints": [
+    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+   ],
+   "stage": {
+    "floor": 62,
+    "term": {
+     "x": 42,
+     "y": 60,
+     "desk": false
+    }
+   }
+  }
+ ],
+ "pipeline": [
+  {
+   "id": "retrieve",
+   "n": "01",
+   "name": "Retrieval",
+   "note": "hybrid index · opened clues only"
+  },
+  {
+   "id": "evaluate",
+   "n": "02",
+   "name": "Evidence evaluation",
+   "note": "sufficiency check against the gate"
+  },
+  {
+   "id": "selfcorrect",
+   "n": "03",
+   "name": "Self-correction",
+   "note": "re-query for the missing slot"
+  },
+  {
+   "id": "multihop",
+   "n": "04",
+   "name": "Multi-hop reasoning",
+   "note": "clues chained into a candidate"
+  },
+  {
+   "id": "plan",
+   "n": "05",
+   "name": "Agent planning",
+   "note": "next action from the evidence set"
+  },
+  {
+   "id": "hint",
+   "n": "06",
+   "name": "Adaptive hint",
+   "note": "staged, never states the answer"
+  }
+ ]
+}
