@@ -1,7 +1,3 @@
-
-# EXIT404 - Multi-Hop Reasoning
-# Backend version of Notebook 10
-
 MAX_HOPS = 3
 
 
@@ -26,7 +22,7 @@ def run_reasoning(query, documents):
         evidence.append(clue)
         text = clue["content"]
 
-        # Follow the next clue
+        ##Follow the next clue
         if "year of the " in text:
             query = text.split("year of the ", 1)[1].rstrip(".")
         elif "was called " in text:
@@ -45,7 +41,7 @@ def run_reasoning(query, documents):
     }
 
 
-# Give hints without revealing the final answer
+##Give hints without revealing the final answer
 def get_hint(result, attempt):
     clues = result["evidence"]
 
@@ -62,7 +58,7 @@ def get_hint(result, attempt):
     return hints[level]
 
 
-# Check if evidence supports the answer
+##Check if evidence supports the answer
 def validate_answer(answer, evidence):
     if not answer or not evidence:
         return False
