@@ -1,0 +1,38 @@
+{
+  "selected": "cross5",
+  "rule": "At least 90% completion and baseline chain EM. Rank by final EM, chain EM, then median time. Keep baseline on a tie in both accuracy measures.",
+  "reviewed": [
+    "agreement",
+    "base",
+    "baseline",
+    "beam",
+    "bm25",
+    "cross10",
+    "cross5",
+    "cross_extract",
+    "e5",
+    "entity",
+    "extract_rewrite",
+    "extractive",
+    "focused",
+    "hybrid",
+    "k10",
+    "k15",
+    "k3",
+    "retry",
+    "rewrite",
+    "sentence"
+  ],
+  "eligible": [
+    "baseline",
+    "bm25",
+    "cross10",
+    "cross5",
+    "e5",
+    "hybrid",
+    "k10",
+    "k15",
+    "k3",
+    "rewrite"
+  ]
+}

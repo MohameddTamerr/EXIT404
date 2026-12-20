@@ -1,0 +1,5316 @@
+{
+  "configuration": {
+    "method": "typed",
+    "group": "dev",
+    "k": 5,
+    "seed": 2404,
+    "reader": "google/flan-t5-small",
+    "additional_model": null,
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "prompt": "Answer the question using only the context. Give a short, direct answer. If unknown, say unknown.\nContext: {content}\nQuestion: {question}\nAnswer:",
+    "joint_prompt": null,
+    "shared_development_cache": true,
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 40
+    },
+    "options": {
+      "retrieval": "cross",
+      "reader": "typed"
+    },
+    "utc": "2026-12-18T23:42:07.291910+00:00",
+    "repo_head": "a60b99bd7920912b06fce4834ac1f2618f7b813e",
+    "experimental_source_sha256": "affdd47d16d9f29d89673a09355ca584377021355603f4ce1f3e545b2af91d95"
+  },
+  "summary": {
+    "total": 40,
+    "counts": {
+      "hop_1_em": 17,
+      "hop_2_em": 13,
+      "final_em": 16,
+      "legacy_final_em": 12,
+      "correct_chain": 8,
+      "hop_1_evidence": 34,
+      "hop_2_evidence": 29,
+      "complete_evidence": 27,
+      "completion": 40
+    },
+    "answered_correct": 16,
+    "token_f1": 0.5049,
+    "mean_seconds": 0.473,
+    "median_seconds": 0.403,
+    "mean_retrieval_calls": 2,
+    "support_mrr": 0.7067,
+    "sampled_peak_rss_mib": 1867,
+    "support_ndcg": 0.7267,
+    "profile_mean_seconds": {
+      "retrieval": 0.473,
+      "generation": 0.0,
+      "verification": 0.0
+    },
+    "candidate_cache_hits": 80,
+    "median_seconds_with_reused_cost": 2.476
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__60229_38663",
+      "question": "What was the percentage the Dow Jones fell during the time the first cake mix come out?",
+      "answer": "54.7%",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__60229_38663/19"
+      ],
+      "hops": [
+        {
+          "question": "when did the first cake mix come out",
+          "answer": "December 6, 1956",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__60229_38663/7",
+            "musique/dev/2hop__60229_38663/11",
+            "musique/dev/2hop__60229_38663/8",
+            "musique/dev/2hop__60229_38663/2",
+            "musique/dev/2hop__60229_38663/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__60229_38663/8"
+          ],
+          "confidence": -0.05914367139339448,
+          "candidates": [
+            {
+              "answer": "December 6, 1956",
+              "document": "musique/dev/2hop__60229_38663/8",
+              "score": -0.05914367139339448,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What was the percentage the Dow Jones fell in December 6, 1956 ?",
+          "answer": "54.7%",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__60229_38663/19",
+            "musique/dev/2hop__60229_38663/9",
+            "musique/dev/2hop__60229_38663/16",
+            "musique/dev/2hop__60229_38663/10_chunk_0",
+            "musique/dev/2hop__60229_38663/10_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__60229_38663/19"
+          ],
+          "confidence": -0.14737836718559266,
+          "candidates": [
+            {
+              "answer": "54.7%",
+              "document": "musique/dev/2hop__60229_38663/19",
+              "score": -0.14737836718559266,
+              "entailment": null
+            },
+            {
+              "answer": "15.34%",
+              "document": "musique/dev/2hop__60229_38663/10_chunk_0",
+              "score": -0.5607590556144715,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.7359,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.7258,
+      "profile": {
+        "retrieval": 0.7354,
+        "generation": 0.0,
+        "verification": 0.0004
+      },
+      "expected_answer": "54.7%",
+      "expected_hops": [
+        "During the Great Depression",
+        "54.7%"
+      ],
+      "expected_paragraphs": [
+        7,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__390055_82341",
+      "question": "Where in florida did Rosalie King die?",
+      "answer": "Northern Florida",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__390055_82341/5"
+      ],
+      "hops": [
+        {
+          "question": "Rosalie King >> place of death",
+          "answer": "Ocala, Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390055_82341/1",
+            "musique/dev/2hop__390055_82341/16",
+            "musique/dev/2hop__390055_82341/0",
+            "musique/dev/2hop__390055_82341/12",
+            "musique/dev/2hop__390055_82341/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__390055_82341/1"
+          ],
+          "confidence": 0.15987809300422667,
+          "candidates": [
+            {
+              "answer": "Ocala, Florida",
+              "document": "musique/dev/2hop__390055_82341/1",
+              "score": 0.15987809300422667,
+              "entailment": null
+            },
+            {
+              "answer": "Nevele",
+              "document": "musique/dev/2hop__390055_82341/16",
+              "score": 0.07844466865062713,
+              "entailment": null
+            },
+            {
+              "answer": "Celebration",
+              "document": "musique/dev/2hop__390055_82341/18",
+              "score": -0.010531412959098818,
+              "entailment": null
+            },
+            {
+              "answer": "Ontario",
+              "document": "musique/dev/2hop__390055_82341/12",
+              "score": -2.192040729522705,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "where is Ocala, Florida in the state of florida",
+          "answer": "Northern Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390055_82341/5",
+            "musique/dev/2hop__390055_82341/11",
+            "musique/dev/2hop__390055_82341/10",
+            "musique/dev/2hop__390055_82341/15",
+            "musique/dev/2hop__390055_82341/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__390055_82341/5"
+          ],
+          "confidence": 0.1529822677373886,
+          "candidates": [
+            {
+              "answer": "Northern Florida",
+              "document": "musique/dev/2hop__390055_82341/5",
+              "score": 0.1529822677373886,
+              "entailment": null
+            },
+            {
+              "answer": "United States",
+              "document": "musique/dev/2hop__390055_82341/11",
+              "score": -0.013630038499832159,
+              "entailment": null
+            },
+            {
+              "answer": "Miami-Dade County",
+              "document": "musique/dev/2hop__390055_82341/10",
+              "score": -0.0646973341703415,
+              "entailment": null
+            },
+            {
+              "answer": "Pinellas County, Florida",
+              "document": "musique/dev/2hop__390055_82341/15",
+              "score": -0.15930502414703368,
+              "entailment": null
+            },
+            {
+              "answer": "Pasco County",
+              "document": "musique/dev/2hop__390055_82341/13",
+              "score": -0.4570685648918152,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.301,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 0.738,
+      "profile": {
+        "retrieval": 0.3009,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "in Northern Florida",
+      "expected_hops": [
+        "Ocala",
+        "in Northern Florida"
+      ],
+      "expected_paragraphs": [
+        1,
+        5
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__108336_772156",
+      "question": "Where did the creator of the Allegory of Isabella d'Este's Coronation die?",
+      "answer": "Mantua",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__108336_772156/16"
+      ],
+      "hops": [
+        {
+          "question": "Which was the creator of Allegory of Isabella d'Este's Coronation?",
+          "answer": "Lorenzo Costa the Elder",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__108336_772156/0",
+            "musique/dev/2hop__108336_772156/18",
+            "musique/dev/2hop__108336_772156/8",
+            "musique/dev/2hop__108336_772156/9",
+            "musique/dev/2hop__108336_772156/3_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__108336_772156/0"
+          ],
+          "confidence": 0.2360663667321205,
+          "candidates": [
+            {
+              "answer": "Lorenzo Costa the Elder",
+              "document": "musique/dev/2hop__108336_772156/0",
+              "score": 0.2360663667321205,
+              "entailment": null
+            },
+            {
+              "answer": "Giovanni Bellini",
+              "document": "musique/dev/2hop__108336_772156/18",
+              "score": 0.12555573284626007,
+              "entailment": null
+            },
+            {
+              "answer": "Francisco de Goya",
+              "document": "musique/dev/2hop__108336_772156/8",
+              "score": 0.08337839916348457,
+              "entailment": null
+            },
+            {
+              "answer": "Nicholas Vincent",
+              "document": "musique/dev/2hop__108336_772156/3_chunk_0",
+              "score": -0.09771476924419403,
+              "entailment": null
+            },
+            {
+              "answer": "Charles of Valois",
+              "document": "musique/dev/2hop__108336_772156/9",
+              "score": -0.14924229979515075,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Lorenzo Costa the Elder >> place of death",
+          "answer": "Mantua",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__108336_772156/16",
+            "musique/dev/2hop__108336_772156/0",
+            "musique/dev/2hop__108336_772156/19",
+            "musique/dev/2hop__108336_772156/12",
+            "musique/dev/2hop__108336_772156/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__108336_772156/16"
+          ],
+          "confidence": 0.20144583582878112,
+          "candidates": [
+            {
+              "answer": "Mantua",
+              "document": "musique/dev/2hop__108336_772156/16",
+              "score": 0.20144583582878112,
+              "entailment": null
+            },
+            {
+              "answer": "Isabella d'Este's Coronation",
+              "document": "musique/dev/2hop__108336_772156/0",
+              "score": 0.027791851758956904,
+              "entailment": null
+            },
+            {
+              "answer": "Brescia",
+              "document": "musique/dev/2hop__108336_772156/19",
+              "score": -0.04328818023204804,
+              "entailment": null
+            },
+            {
+              "answer": "Museo del Prado",
+              "document": "musique/dev/2hop__108336_772156/8",
+              "score": -0.15454299986362457,
+              "entailment": null
+            },
+            {
+              "answer": "County Galway",
+              "document": "musique/dev/2hop__108336_772156/12",
+              "score": -0.38240094780921935,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.6034,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.8872,
+      "profile": {
+        "retrieval": 0.6033,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Mantua",
+      "expected_hops": [
+        "Lorenzo Costa",
+        "Mantua"
+      ],
+      "expected_paragraphs": [
+        0,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__159903_154896",
+      "question": "In what year did the insurgency start in the part of the country it is about?",
+      "answer": "1968",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__159903_154896/9_chunk_1"
+      ],
+      "hops": [
+        {
+          "question": "What part of the country is it about?",
+          "answer": "Paraguay",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__159903_154896/19",
+            "musique/dev/2hop__159903_154896/11",
+            "musique/dev/2hop__159903_154896/5_chunk_0",
+            "musique/dev/2hop__159903_154896/5_chunk_1",
+            "musique/dev/2hop__159903_154896/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__159903_154896/19"
+          ],
+          "confidence": 0.18844429701566695,
+          "candidates": [
+            {
+              "answer": "Paraguay",
+              "document": "musique/dev/2hop__159903_154896/19",
+              "score": 0.18844429701566695,
+              "entailment": null
+            },
+            {
+              "answer": "North America",
+              "document": "musique/dev/2hop__159903_154896/16",
+              "score": -0.08545875787734986,
+              "entailment": null
+            },
+            {
+              "answer": "southern",
+              "document": "musique/dev/2hop__159903_154896/5_chunk_0",
+              "score": -0.42311193943023684,
+              "entailment": null
+            },
+            {
+              "answer": "American",
+              "document": "musique/dev/2hop__159903_154896/11",
+              "score": -1.3353389263153077,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What year did Paraguay insurgency start?",
+          "answer": "1968",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__159903_154896/9_chunk_1",
+            "musique/dev/2hop__159903_154896/9_chunk_0",
+            "musique/dev/2hop__159903_154896/0",
+            "musique/dev/2hop__159903_154896/17",
+            "musique/dev/2hop__159903_154896/5_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__159903_154896/9_chunk_1"
+          ],
+          "confidence": 0.156616735458374,
+          "candidates": [
+            {
+              "answer": "1968",
+              "document": "musique/dev/2hop__159903_154896/9_chunk_1",
+              "score": 0.156616735458374,
+              "entailment": null
+            },
+            {
+              "answer": "1967",
+              "document": "musique/dev/2hop__159903_154896/9_chunk_0",
+              "score": -0.03708229064941407,
+              "entailment": null
+            },
+            {
+              "answer": "2009",
+              "document": "musique/dev/2hop__159903_154896/5_chunk_0",
+              "score": -0.3450309956073761,
+              "entailment": null
+            },
+            {
+              "answer": "1832",
+              "document": "musique/dev/2hop__159903_154896/17",
+              "score": -0.4396120190620422,
+              "entailment": null
+            },
+            {
+              "answer": "1979",
+              "document": "musique/dev/2hop__159903_154896/0",
+              "score": -1.0248211860656737,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.7793,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.3003,
+      "profile": {
+        "retrieval": 0.7791,
+        "generation": 0.0,
+        "verification": 0.0001
+      },
+      "expected_answer": "27 April 2009",
+      "expected_hops": [
+        "South Yemen",
+        "27 April 2009"
+      ],
+      "expected_paragraphs": [
+        4,
+        5
+      ],
+      "support_rank": [
+        null,
+        5
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__423874_128023",
+      "question": "In which league was Ilsinho's team?",
+      "answer": "United Soccer Leagues W-League",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__423874_128023/11"
+      ],
+      "hops": [
+        {
+          "question": "Ilsinho >> member of sports team",
+          "answer": "Vermont Lady Voltage",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__423874_128023/12",
+            "musique/dev/2hop__423874_128023/11",
+            "musique/dev/2hop__423874_128023/17",
+            "musique/dev/2hop__423874_128023/18",
+            "musique/dev/2hop__423874_128023/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__423874_128023/11"
+          ],
+          "confidence": 0.08813802674412727,
+          "candidates": [
+            {
+              "answer": "Vermont Lady Voltage",
+              "document": "musique/dev/2hop__423874_128023/11",
+              "score": 0.08813802674412727,
+              "entailment": null
+            },
+            {
+              "answer": "Jiangsu Sainty",
+              "document": "musique/dev/2hop__423874_128023/18",
+              "score": -0.08196750581264496,
+              "entailment": null
+            },
+            {
+              "answer": "Philadelphia Union",
+              "document": "musique/dev/2hop__423874_128023/17",
+              "score": -0.30106722712516787,
+              "entailment": null
+            },
+            {
+              "answer": "Barber",
+              "document": "musique/dev/2hop__423874_128023/5",
+              "score": -0.8935672664642333,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What league was Vermont Lady Voltage ?",
+          "answer": "United Soccer Leagues W-League",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__423874_128023/11",
+            "musique/dev/2hop__423874_128023/2",
+            "musique/dev/2hop__423874_128023/13",
+            "musique/dev/2hop__423874_128023/8",
+            "musique/dev/2hop__423874_128023/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__423874_128023/11"
+          ],
+          "confidence": 0.21743750125169753,
+          "candidates": [
+            {
+              "answer": "United Soccer Leagues W-League",
+              "document": "musique/dev/2hop__423874_128023/11",
+              "score": 0.21743750125169753,
+              "entailment": null
+            },
+            {
+              "answer": "World Cricket League",
+              "document": "musique/dev/2hop__423874_128023/8",
+              "score": -0.02733476758003235,
+              "entailment": null
+            },
+            {
+              "answer": "Rugby League",
+              "document": "musique/dev/2hop__423874_128023/2",
+              "score": -0.06764576435089112,
+              "entailment": null
+            },
+            {
+              "answer": "Balmain Junior Rugby League",
+              "document": "musique/dev/2hop__423874_128023/13",
+              "score": -0.15066864490509035,
+              "entailment": null
+            },
+            {
+              "answer": "China volleyball league",
+              "document": "musique/dev/2hop__423874_128023/18",
+              "score": -0.4250252866744995,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.4309,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.2835,
+      "profile": {
+        "retrieval": 0.4308,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Major League Soccer",
+      "expected_hops": [
+        "Philadelphia Union",
+        "Major League Soccer"
+      ],
+      "expected_paragraphs": [
+        12,
+        17
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.2857142857142857
+    },
+    {
+      "question_id": "2hop__84103_345851",
+      "question": "The actor who plays the girl in Spiderman Homecoming is signed to which record label?",
+      "answer": "The Amazing Spider - Man",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__84103_345851/0"
+      ],
+      "hops": [
+        {
+          "question": "who plays the girl in spider man homecoming",
+          "answer": "Peter Parker",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__84103_345851/7",
+            "musique/dev/2hop__84103_345851/6",
+            "musique/dev/2hop__84103_345851/9",
+            "musique/dev/2hop__84103_345851/3",
+            "musique/dev/2hop__84103_345851/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__84103_345851/7"
+          ],
+          "confidence": -0.6175603985786438,
+          "candidates": [
+            {
+              "answer": "Peter Parker",
+              "document": "musique/dev/2hop__84103_345851/7",
+              "score": -0.6175603985786438,
+              "entailment": null
+            },
+            {
+              "answer": "Jon Watts",
+              "document": "musique/dev/2hop__84103_345851/9",
+              "score": -1.02833833694458,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Peter Parker >> record label",
+          "answer": "The Amazing Spider - Man",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__84103_345851/0",
+            "musique/dev/2hop__84103_345851/2",
+            "musique/dev/2hop__84103_345851/8",
+            "musique/dev/2hop__84103_345851/13",
+            "musique/dev/2hop__84103_345851/1_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__84103_345851/0"
+          ],
+          "confidence": 0.036248403787612904,
+          "candidates": [
+            {
+              "answer": "The Amazing Spider - Man",
+              "document": "musique/dev/2hop__84103_345851/0",
+              "score": 0.036248403787612904,
+              "entailment": null
+            },
+            {
+              "answer": "Asian Man Records",
+              "document": "musique/dev/2hop__84103_345851/2",
+              "score": -0.12174371480941773,
+              "entailment": null
+            },
+            {
+              "answer": "Spider - Man",
+              "document": "musique/dev/2hop__84103_345851/13",
+              "score": -0.38333781361579894,
+              "entailment": null
+            },
+            {
+              "answer": "Goodman",
+              "document": "musique/dev/2hop__84103_345851/1_chunk_0",
+              "score": -0.559342029094696,
+              "entailment": null
+            },
+            {
+              "answer": "Sun Records",
+              "document": "musique/dev/2hop__84103_345851/8",
+              "score": -0.7482152223587036,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.7089,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.97,
+      "profile": {
+        "retrieval": 0.7087,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Hollywood Records",
+      "expected_hops": [
+        "Zendaya",
+        "Hollywood Records"
+      ],
+      "expected_paragraphs": [
+        12,
+        16
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__59274_461854",
+      "question": "Who was the spouse of the actor who played Scarlett in Gone With the Wind?",
+      "answer": "Olivier",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__59274_461854/13"
+      ],
+      "hops": [
+        {
+          "question": "who played scarlett in gone with the wind",
+          "answer": "Vivien Leigh",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__59274_461854/8_chunk_0",
+            "musique/dev/2hop__59274_461854/7",
+            "musique/dev/2hop__59274_461854/15",
+            "musique/dev/2hop__59274_461854/13",
+            "musique/dev/2hop__59274_461854/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__59274_461854/7"
+          ],
+          "confidence": 0.1176317237317562,
+          "candidates": [
+            {
+              "answer": "Vivien Leigh",
+              "document": "musique/dev/2hop__59274_461854/7",
+              "score": 0.1176317237317562,
+              "entailment": null
+            },
+            {
+              "answer": "Margaret Mitchell",
+              "document": "musique/dev/2hop__59274_461854/8_chunk_0",
+              "score": -0.19167540669441224,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Vivien Leigh >> spouse",
+          "answer": "Olivier",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__59274_461854/13",
+            "musique/dev/2hop__59274_461854/8_chunk_0",
+            "musique/dev/2hop__59274_461854/4",
+            "musique/dev/2hop__59274_461854/6",
+            "musique/dev/2hop__59274_461854/8_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__59274_461854/13"
+          ],
+          "confidence": -0.2038697123527527,
+          "candidates": [
+            {
+              "answer": "Olivier",
+              "document": "musique/dev/2hop__59274_461854/13",
+              "score": -0.2038697123527527,
+              "entailment": null
+            },
+            {
+              "answer": "Scarlett O'Hara",
+              "document": "musique/dev/2hop__59274_461854/6",
+              "score": -0.20476435422897338,
+              "entailment": null
+            },
+            {
+              "answer": "Vivien Leigh",
+              "document": "musique/dev/2hop__59274_461854/4",
+              "score": -0.3574686586856842,
+              "entailment": null
+            },
+            {
+              "answer": "Margaret Mitchell",
+              "document": "musique/dev/2hop__59274_461854/8_chunk_0",
+              "score": -1.2403154134750367,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.8689,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 3.054,
+      "profile": {
+        "retrieval": 0.8688,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Laurence Olivier",
+      "expected_hops": [
+        "Vivien Leigh",
+        "Laurence Olivier"
+      ],
+      "expected_paragraphs": [
+        13,
+        5
+      ],
+      "support_rank": [
+        4,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "question_id": "2hop__2683_577502",
+      "question": "Who married the governor who passed a law in honor of Donda West?",
+      "answer": "Maria Shriver",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__2683_577502/18"
+      ],
+      "hops": [
+        {
+          "question": "What governor passed a law in honor of Donda West?",
+          "answer": "Arnold Schwarzenegger",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__2683_577502/1",
+            "musique/dev/2hop__2683_577502/5",
+            "musique/dev/2hop__2683_577502/12",
+            "musique/dev/2hop__2683_577502/8",
+            "musique/dev/2hop__2683_577502/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__2683_577502/1"
+          ],
+          "confidence": 0.29071353394538163,
+          "candidates": [
+            {
+              "answer": "Arnold Schwarzenegger",
+              "document": "musique/dev/2hop__2683_577502/1",
+              "score": 0.29071353394538163,
+              "entailment": null
+            },
+            {
+              "answer": "Mushtaq Ahmed Gurmani",
+              "document": "musique/dev/2hop__2683_577502/5",
+              "score": 0.13922445625066757,
+              "entailment": null
+            },
+            {
+              "answer": "Ella Tambussi Grasso",
+              "document": "musique/dev/2hop__2683_577502/12",
+              "score": 0.06656204387545585,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Arnold Schwarzenegger >> spouse",
+          "answer": "Maria Shriver",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__2683_577502/18",
+            "musique/dev/2hop__2683_577502/1",
+            "musique/dev/2hop__2683_577502/11",
+            "musique/dev/2hop__2683_577502/0",
+            "musique/dev/2hop__2683_577502/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__2683_577502/18"
+          ],
+          "confidence": 0.2919503256678581,
+          "candidates": [
+            {
+              "answer": "Maria Shriver",
+              "document": "musique/dev/2hop__2683_577502/18",
+              "score": 0.2919503256678581,
+              "entailment": null
+            },
+            {
+              "answer": "Shahen Nikolay Petrosyan",
+              "document": "musique/dev/2hop__2683_577502/15",
+              "score": -0.26963889837265015,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3474,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.6591,
+      "profile": {
+        "retrieval": 0.3472,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Maria Shriver",
+      "expected_hops": [
+        "Arnold Schwarzenegger",
+        "Maria Shriver"
+      ],
+      "expected_paragraphs": [
+        1,
+        18
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__215898_67465",
+      "question": "When did the performer of I Love Life, Thank You release Best Day Ever?",
+      "answer": "March 11, 2011",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__215898_67465/10"
+      ],
+      "hops": [
+        {
+          "question": "I Love Life, Thank You >> performer",
+          "answer": "Mac Miller",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__215898_67465/9",
+            "musique/dev/2hop__215898_67465/13",
+            "musique/dev/2hop__215898_67465/3",
+            "musique/dev/2hop__215898_67465/0",
+            "musique/dev/2hop__215898_67465/18_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__215898_67465/9"
+          ],
+          "confidence": 0.2745632782578468,
+          "candidates": [
+            {
+              "answer": "Mac Miller",
+              "document": "musique/dev/2hop__215898_67465/9",
+              "score": 0.2745632782578468,
+              "entailment": null
+            },
+            {
+              "answer": "Shirley Bassey",
+              "document": "musique/dev/2hop__215898_67465/13",
+              "score": 0.08906599283218383,
+              "entailment": null
+            },
+            {
+              "answer": "Aaron Accetta",
+              "document": "musique/dev/2hop__215898_67465/0",
+              "score": -0.003763984143733981,
+              "entailment": null
+            },
+            {
+              "answer": "Luther Vandross",
+              "document": "musique/dev/2hop__215898_67465/18_chunk_1",
+              "score": -0.09215826034545899,
+              "entailment": null
+            },
+            {
+              "answer": "The Detroit Cobras",
+              "document": "musique/dev/2hop__215898_67465/3",
+              "score": -0.21732770800590517,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "when did Mac Miller release best day ever",
+          "answer": "March 11, 2011",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__215898_67465/10",
+            "musique/dev/2hop__215898_67465/8",
+            "musique/dev/2hop__215898_67465/9",
+            "musique/dev/2hop__215898_67465/0",
+            "musique/dev/2hop__215898_67465/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__215898_67465/10"
+          ],
+          "confidence": 0.16316941678524016,
+          "candidates": [
+            {
+              "answer": "March 11, 2011",
+              "document": "musique/dev/2hop__215898_67465/10",
+              "score": 0.16316941678524016,
+              "entailment": null
+            },
+            {
+              "answer": "December 1, 2008",
+              "document": "musique/dev/2hop__215898_67465/7",
+              "score": 0.005877123624086378,
+              "entailment": null
+            },
+            {
+              "answer": "March 19, 2013",
+              "document": "musique/dev/2hop__215898_67465/0",
+              "score": -0.09454843699932099,
+              "entailment": null
+            },
+            {
+              "answer": "October 14, 2011",
+              "document": "musique/dev/2hop__215898_67465/9",
+              "score": -0.17063080668449404,
+              "entailment": null
+            },
+            {
+              "answer": "2011",
+              "document": "musique/dev/2hop__215898_67465/8",
+              "score": -0.2695917546749115,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3973,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.4918,
+      "profile": {
+        "retrieval": 0.3971,
+        "generation": 0.0,
+        "verification": 0.0001
+      },
+      "expected_answer": "March 11, 2011",
+      "expected_hops": [
+        "Mac Miller",
+        "March 11, 2011"
+      ],
+      "expected_paragraphs": [
+        9,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__16844_20510",
+      "question": "When was the entity that was dissolved after the Indian Rebellion in 1857 chartered?",
+      "answer": "24 October 1775",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__16844_20510/3"
+      ],
+      "hops": [
+        {
+          "question": "What ruler was dissolved after the Indian Rebellion in 1857?",
+          "answer": "Bahadur Shah Zafar",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__16844_20510/13_chunk_1",
+            "musique/dev/2hop__16844_20510/2_chunk_0",
+            "musique/dev/2hop__16844_20510/11_chunk_0",
+            "musique/dev/2hop__16844_20510/10",
+            "musique/dev/2hop__16844_20510/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__16844_20510/2_chunk_0"
+          ],
+          "confidence": 0.033570306003093714,
+          "candidates": [
+            {
+              "answer": "Bahadur Shah Zafar",
+              "document": "musique/dev/2hop__16844_20510/2_chunk_0",
+              "score": 0.033570306003093714,
+              "entailment": null
+            },
+            {
+              "answer": "Lord Palmerston",
+              "document": "musique/dev/2hop__16844_20510/10",
+              "score": -0.11378169357776642,
+              "entailment": null
+            },
+            {
+              "answer": "Nader",
+              "document": "musique/dev/2hop__16844_20510/13_chunk_1",
+              "score": -0.2702844858169556,
+              "entailment": null
+            },
+            {
+              "answer": "British",
+              "document": "musique/dev/2hop__16844_20510/18",
+              "score": -1.373690309524536,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was Bahadur Shah Zafar chartered?",
+          "answer": "24 October 1775",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__16844_20510/3",
+            "musique/dev/2hop__16844_20510/11_chunk_0",
+            "musique/dev/2hop__16844_20510/2_chunk_0",
+            "musique/dev/2hop__16844_20510/9",
+            "musique/dev/2hop__16844_20510/13_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__16844_20510/3"
+          ],
+          "confidence": 0.24176942482590674,
+          "candidates": [
+            {
+              "answer": "24 October 1775",
+              "document": "musique/dev/2hop__16844_20510/3",
+              "score": 0.24176942482590674,
+              "entailment": null
+            },
+            {
+              "answer": "1858",
+              "document": "musique/dev/2hop__16844_20510/9",
+              "score": -0.14401531517505645,
+              "entailment": null
+            },
+            {
+              "answer": "1739",
+              "document": "musique/dev/2hop__16844_20510/13_chunk_0",
+              "score": -0.34908467769622803,
+              "entailment": null
+            },
+            {
+              "answer": "81",
+              "document": "musique/dev/2hop__16844_20510/11_chunk_0",
+              "score": -0.40317795276641843,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.8296,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.8542,
+      "profile": {
+        "retrieval": 0.8294,
+        "generation": 0.0,
+        "verification": 0.0001
+      },
+      "expected_answer": "1600",
+      "expected_hops": [
+        "British East India Company",
+        "1600"
+      ],
+      "expected_paragraphs": [
+        8,
+        0
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__859431_18803",
+      "question": "In April 2010, what did the company owned by MV Macoma announce it was in the process of doing?",
+      "answer": "trying to find a potential buyer for all of its operations in Finland",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__859431_18803/7"
+      ],
+      "hops": [
+        {
+          "question": "MV Macoma >> owned by",
+          "answer": "Putney Hill Steamships Co Ltd",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__859431_18803/12",
+            "musique/dev/2hop__859431_18803/18",
+            "musique/dev/2hop__859431_18803/7",
+            "musique/dev/2hop__859431_18803/8",
+            "musique/dev/2hop__859431_18803/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__859431_18803/18"
+          ],
+          "confidence": 0.05594715625047683,
+          "candidates": [
+            {
+              "answer": "Putney Hill Steamships Co Ltd",
+              "document": "musique/dev/2hop__859431_18803/18",
+              "score": 0.05594715625047683,
+              "entailment": null
+            },
+            {
+              "answer": "Reitan Group",
+              "document": "musique/dev/2hop__859431_18803/7",
+              "score": -0.380326920747757,
+              "entailment": null
+            },
+            {
+              "answer": "Robert Carl Galambos",
+              "document": "musique/dev/2hop__859431_18803/0",
+              "score": -0.504574122428894,
+              "entailment": null
+            },
+            {
+              "answer": "MAC",
+              "document": "musique/dev/2hop__859431_18803/12",
+              "score": -0.968559455871582,
+              "entailment": null
+            },
+            {
+              "answer": "Nigeria",
+              "document": "musique/dev/2hop__859431_18803/8",
+              "score": -1.5421232461929322,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Putney Hill Steamships Co Ltd announced it was in the process of doing what in April 2010?",
+          "answer": "trying to find a potential buyer for all of its operations in Finland",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__859431_18803/18",
+            "musique/dev/2hop__859431_18803/7",
+            "musique/dev/2hop__859431_18803/13",
+            "musique/dev/2hop__859431_18803/8",
+            "musique/dev/2hop__859431_18803/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__859431_18803/7"
+          ],
+          "confidence": 0.09357445463538169,
+          "candidates": [
+            {
+              "answer": "trying to find a potential buyer for all of its operations in Finland",
+              "document": "musique/dev/2hop__859431_18803/7",
+              "score": 0.09357445463538169,
+              "entailment": null
+            },
+            {
+              "answer": "appointed Minister of Special Duties",
+              "document": "musique/dev/2hop__859431_18803/8",
+              "score": -0.3909299552440643,
+              "entailment": null
+            },
+            {
+              "answer": "completed",
+              "document": "musique/dev/2hop__859431_18803/18",
+              "score": -2.1346671104431154,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.6759,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.3382,
+      "profile": {
+        "retrieval": 0.6758,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "trying to find a potential buyer for all of its operations in Finland",
+      "expected_hops": [
+        "Shell",
+        "trying to find a potential buyer for all of its operations in Finland"
+      ],
+      "expected_paragraphs": [
+        12,
+        7
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__132472_684936",
+      "question": "The company making ALARM follows which company?",
+      "answer": "Hirox",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__132472_684936/5"
+      ],
+      "hops": [
+        {
+          "question": "What company makes ALARM?",
+          "answer": "Mutual Film Corporation",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__132472_684936/2",
+            "musique/dev/2hop__132472_684936/6",
+            "musique/dev/2hop__132472_684936/16",
+            "musique/dev/2hop__132472_684936/17",
+            "musique/dev/2hop__132472_684936/14_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__132472_684936/2"
+          ],
+          "confidence": 0.06455767452716826,
+          "candidates": [
+            {
+              "answer": "Mutual Film Corporation",
+              "document": "musique/dev/2hop__132472_684936/2",
+              "score": 0.06455767452716826,
+              "entailment": null
+            },
+            {
+              "answer": "British Aerospace Dynamics",
+              "document": "musique/dev/2hop__132472_684936/6",
+              "score": -0.0005083888769149836,
+              "entailment": null
+            },
+            {
+              "answer": "Spencer Gordon Bennet",
+              "document": "musique/dev/2hop__132472_684936/17",
+              "score": -0.4009409427642822,
+              "entailment": null
+            },
+            {
+              "answer": "NFPA",
+              "document": "musique/dev/2hop__132472_684936/14_chunk_0",
+              "score": -1.4192693853378295,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Mutual Film Corporation >> follows",
+          "answer": "Hirox",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__132472_684936/9",
+            "musique/dev/2hop__132472_684936/15",
+            "musique/dev/2hop__132472_684936/5",
+            "musique/dev/2hop__132472_684936/1",
+            "musique/dev/2hop__132472_684936/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__132472_684936/5"
+          ],
+          "confidence": 0.08384590074419974,
+          "candidates": [
+            {
+              "answer": "Hirox",
+              "document": "musique/dev/2hop__132472_684936/5",
+              "score": 0.08384590074419974,
+              "entailment": null
+            },
+            {
+              "answer": "Amblimation",
+              "document": "musique/dev/2hop__132472_684936/9",
+              "score": -0.029587727785110485,
+              "entailment": null
+            },
+            {
+              "answer": "Tianjin Port Authority",
+              "document": "musique/dev/2hop__132472_684936/1",
+              "score": -0.11766235828399658,
+              "entailment": null
+            },
+            {
+              "answer": "Currensee",
+              "document": "musique/dev/2hop__132472_684936/15",
+              "score": -0.2519123017787933,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.6449,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.1123,
+      "profile": {
+        "retrieval": 0.6448,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "BAC",
+      "expected_hops": [
+        "British Aerospace",
+        "BAC"
+      ],
+      "expected_paragraphs": [
+        6,
+        3
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__149862_108549",
+      "question": "Who created the work that features the appearance of Cosmic Boy?",
+      "answer": "Todd Replogle",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__149862_108549/18"
+      ],
+      "hops": [
+        {
+          "question": "The appearance of Cosmic Boy is seen in what work?",
+          "answer": "The Adventures of Zonk",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__149862_108549/2",
+            "musique/dev/2hop__149862_108549/18",
+            "musique/dev/2hop__149862_108549/9",
+            "musique/dev/2hop__149862_108549/7",
+            "musique/dev/2hop__149862_108549/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__149862_108549/18"
+          ],
+          "confidence": 0.05190736204385757,
+          "candidates": [
+            {
+              "answer": "The Adventures of Zonk",
+              "document": "musique/dev/2hop__149862_108549/18",
+              "score": 0.05190736204385757,
+              "entailment": null
+            },
+            {
+              "answer": "cosmic ray physics",
+              "document": "musique/dev/2hop__149862_108549/7",
+              "score": -0.02956734895706177,
+              "entailment": null
+            },
+            {
+              "answer": "X-Men Evolution",
+              "document": "musique/dev/2hop__149862_108549/9",
+              "score": -0.05349312126636506,
+              "entailment": null
+            },
+            {
+              "answer": "The Big Bang Theory",
+              "document": "musique/dev/2hop__149862_108549/2",
+              "score": -0.3244162917137146,
+              "entailment": null
+            },
+            {
+              "answer": "Big Bang",
+              "document": "musique/dev/2hop__149862_108549/19",
+              "score": -0.5151320719718933,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Who is The Adventures of Zonk by?",
+          "answer": "Todd Replogle",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__149862_108549/18",
+            "musique/dev/2hop__149862_108549/2",
+            "musique/dev/2hop__149862_108549/14",
+            "musique/dev/2hop__149862_108549/12_chunk_0",
+            "musique/dev/2hop__149862_108549/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__149862_108549/18"
+          ],
+          "confidence": 0.25818879082798957,
+          "candidates": [
+            {
+              "answer": "Todd Replogle",
+              "document": "musique/dev/2hop__149862_108549/18",
+              "score": 0.25818879082798957,
+              "entailment": null
+            },
+            {
+              "answer": "Rokk",
+              "document": "musique/dev/2hop__149862_108549/12_chunk_0",
+              "score": -0.6019501566886902,
+              "entailment": null
+            },
+            {
+              "answer": "William Hogarth",
+              "document": "musique/dev/2hop__149862_108549/11",
+              "score": -0.7413426661491394,
+              "entailment": null
+            },
+            {
+              "answer": "The WB",
+              "document": "musique/dev/2hop__149862_108549/14",
+              "score": -0.8844779968261719,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.649,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.4323,
+      "profile": {
+        "retrieval": 0.6489,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Alfred Gough",
+      "expected_hops": [
+        "Smallville",
+        "Alfred Gough"
+      ],
+      "expected_paragraphs": [
+        12,
+        14
+      ],
+      "support_rank": [
+        null,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__269659_722575",
+      "question": "What company owns the owner of National Observer?",
+      "answer": "News Corp.",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__269659_722575/15"
+      ],
+      "hops": [
+        {
+          "question": "National Observer >> owned by",
+          "answer": "Dow Jones & Company",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__269659_722575/17",
+            "musique/dev/2hop__269659_722575/16",
+            "musique/dev/2hop__269659_722575/12",
+            "musique/dev/2hop__269659_722575/15",
+            "musique/dev/2hop__269659_722575/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__269659_722575/17"
+          ],
+          "confidence": 0.19244978129863738,
+          "candidates": [
+            {
+              "answer": "Dow Jones & Company",
+              "document": "musique/dev/2hop__269659_722575/17",
+              "score": 0.19244978129863738,
+              "entailment": null
+            },
+            {
+              "answer": "Eyeworks Holding",
+              "document": "musique/dev/2hop__269659_722575/12",
+              "score": 0.047822976857423774,
+              "entailment": null
+            },
+            {
+              "answer": "Windhoek Observer",
+              "document": "musique/dev/2hop__269659_722575/16",
+              "score": 0.021429085731506342,
+              "entailment": null
+            },
+            {
+              "answer": "China National Petroleum Corp",
+              "document": "musique/dev/2hop__269659_722575/8",
+              "score": -0.10101270914077759,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Dow Jones & Company >> owned by",
+          "answer": "News Corp.",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__269659_722575/15",
+            "musique/dev/2hop__269659_722575/17",
+            "musique/dev/2hop__269659_722575/14",
+            "musique/dev/2hop__269659_722575/8",
+            "musique/dev/2hop__269659_722575/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__269659_722575/15"
+          ],
+          "confidence": 0.2616931267082691,
+          "candidates": [
+            {
+              "answer": "News Corp.",
+              "document": "musique/dev/2hop__269659_722575/15",
+              "score": 0.2616931267082691,
+              "entailment": null
+            },
+            {
+              "answer": "The National Observer",
+              "document": "musique/dev/2hop__269659_722575/17",
+              "score": -0.04512736797332764,
+              "entailment": null
+            },
+            {
+              "answer": "China National Petroleum Corp and Sinopec",
+              "document": "musique/dev/2hop__269659_722575/8",
+              "score": -0.09558742046356201,
+              "entailment": null
+            },
+            {
+              "answer": "Ameristar Casino Resort Spa Black Hawk",
+              "document": "musique/dev/2hop__269659_722575/14",
+              "score": -0.16640868186950686,
+              "entailment": null
+            },
+            {
+              "answer": "National Trust",
+              "document": "musique/dev/2hop__269659_722575/5",
+              "score": -0.20362287998199463,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3915,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.7213,
+      "profile": {
+        "retrieval": 0.3914,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "News Corp",
+      "expected_hops": [
+        "Dow Jones & Company",
+        "News Corp"
+      ],
+      "expected_paragraphs": [
+        17,
+        15
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__256778_131879",
+      "question": "Which is the body of water by the birthplace of Christopher Harris?",
+      "answer": "Golfo San José",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__256778_131879/4"
+      ],
+      "hops": [
+        {
+          "question": "Christopher Harris >> place of birth",
+          "answer": "Golfo Nuevo",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__256778_131879/8",
+            "musique/dev/2hop__256778_131879/15",
+            "musique/dev/2hop__256778_131879/4",
+            "musique/dev/2hop__256778_131879/11",
+            "musique/dev/2hop__256778_131879/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__256778_131879/4"
+          ],
+          "confidence": 0.009107662737369529,
+          "candidates": [
+            {
+              "answer": "Golfo Nuevo",
+              "document": "musique/dev/2hop__256778_131879/4",
+              "score": 0.009107662737369529,
+              "entailment": null
+            },
+            {
+              "answer": "Buckinghamshire",
+              "document": "musique/dev/2hop__256778_131879/8",
+              "score": -0.14011500477790834,
+              "entailment": null
+            },
+            {
+              "answer": "Sturbridge, Massachusetts",
+              "document": "musique/dev/2hop__256778_131879/0",
+              "score": -0.33894622564315796,
+              "entailment": null
+            },
+            {
+              "answer": "New York City",
+              "document": "musique/dev/2hop__256778_131879/11",
+              "score": -0.52752845287323,
+              "entailment": null
+            },
+            {
+              "answer": "Los Angeles",
+              "document": "musique/dev/2hop__256778_131879/15",
+              "score": -0.6110622644424438,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Which is the body of water by Golfo Nuevo ?",
+          "answer": "Golfo San José",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__256778_131879/4",
+            "musique/dev/2hop__256778_131879/14",
+            "musique/dev/2hop__256778_131879/1",
+            "musique/dev/2hop__256778_131879/6",
+            "musique/dev/2hop__256778_131879/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__256778_131879/4"
+          ],
+          "confidence": 0.2584539756178856,
+          "candidates": [
+            {
+              "answer": "Golfo San José",
+              "document": "musique/dev/2hop__256778_131879/4",
+              "score": 0.2584539756178856,
+              "entailment": null
+            },
+            {
+              "answer": "Wapizagonke Lake",
+              "document": "musique/dev/2hop__256778_131879/14",
+              "score": 0.04318747073411941,
+              "entailment": null
+            },
+            {
+              "answer": "Dead Horse Bay",
+              "document": "musique/dev/2hop__256778_131879/11",
+              "score": 0.0397937199473381,
+              "entailment": null
+            },
+            {
+              "answer": "The Sea of Sardinia",
+              "document": "musique/dev/2hop__256778_131879/1",
+              "score": 0.017845018208026878,
+              "entailment": null
+            },
+            {
+              "answer": "River Ekulu",
+              "document": "musique/dev/2hop__256778_131879/6",
+              "score": -0.11449033319950104,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.4354,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.5245,
+      "profile": {
+        "retrieval": 0.4353,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "River Great Ouse",
+      "expected_hops": [
+        "Buckingham",
+        "River Great Ouse"
+      ],
+      "expected_paragraphs": [
+        8,
+        13
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__524623_82341",
+      "question": "Where is Chris Meffert's birth place in the state of Florida?",
+      "answer": "Northern Florida",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__524623_82341/6"
+      ],
+      "hops": [
+        {
+          "question": "Chris Meffert >> place of birth",
+          "answer": "Ocala, Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__524623_82341/14",
+            "musique/dev/2hop__524623_82341/10",
+            "musique/dev/2hop__524623_82341/17",
+            "musique/dev/2hop__524623_82341/18",
+            "musique/dev/2hop__524623_82341/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__524623_82341/14"
+          ],
+          "confidence": 0.2036930650472641,
+          "candidates": [
+            {
+              "answer": "Ocala, Florida",
+              "document": "musique/dev/2hop__524623_82341/14",
+              "score": 0.2036930650472641,
+              "entailment": null
+            },
+            {
+              "answer": "Carver Ranches",
+              "document": "musique/dev/2hop__524623_82341/17",
+              "score": 0.0489973485469818,
+              "entailment": null
+            },
+            {
+              "answer": "West DeLand",
+              "document": "musique/dev/2hop__524623_82341/7",
+              "score": -0.13392085075378418,
+              "entailment": null
+            },
+            {
+              "answer": "Kendall Green",
+              "document": "musique/dev/2hop__524623_82341/18",
+              "score": -0.408492910861969,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "where is Ocala, Florida in the state of florida",
+          "answer": "Northern Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__524623_82341/6",
+            "musique/dev/2hop__524623_82341/14",
+            "musique/dev/2hop__524623_82341/2",
+            "musique/dev/2hop__524623_82341/19",
+            "musique/dev/2hop__524623_82341/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__524623_82341/6"
+          ],
+          "confidence": 0.15298268496990203,
+          "candidates": [
+            {
+              "answer": "Northern Florida",
+              "document": "musique/dev/2hop__524623_82341/6",
+              "score": 0.15298268496990203,
+              "entailment": null
+            },
+            {
+              "answer": "Ocala, Florida",
+              "document": "musique/dev/2hop__524623_82341/14",
+              "score": -0.058068609237670904,
+              "entailment": null
+            },
+            {
+              "answer": "Miami-Dade County",
+              "document": "musique/dev/2hop__524623_82341/2",
+              "score": -0.06469715535640717,
+              "entailment": null
+            },
+            {
+              "answer": "Pinellas County, Florida",
+              "document": "musique/dev/2hop__524623_82341/19",
+              "score": -0.15930489003658294,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.5645,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.7055,
+      "profile": {
+        "retrieval": 0.5644,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "in Northern Florida",
+      "expected_hops": [
+        "Ocala",
+        "in Northern Florida"
+      ],
+      "expected_paragraphs": [
+        14,
+        6
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__30032_46621",
+      "question": "When was the celestial body that transforms nuclear potential energy to other forms of energy discovered to be the center of the solar system?",
+      "answer": "3rd century BC",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__30032_46621/7"
+      ],
+      "hops": [
+        {
+          "question": "What transforms nuclear potential energy to other forms of energy?",
+          "answer": "Sun",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__30032_46621/18",
+            "musique/dev/2hop__30032_46621/15",
+            "musique/dev/2hop__30032_46621/2",
+            "musique/dev/2hop__30032_46621/17",
+            "musique/dev/2hop__30032_46621/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__30032_46621/18"
+          ],
+          "confidence": 0.05525124371051787,
+          "candidates": [
+            {
+              "answer": "Sun",
+              "document": "musique/dev/2hop__30032_46621/18",
+              "score": 0.05525124371051787,
+              "entailment": null
+            },
+            {
+              "answer": "Gibbs free energy",
+              "document": "musique/dev/2hop__30032_46621/4",
+              "score": -0.07444748520851135,
+              "entailment": null
+            },
+            {
+              "answer": "magnetic energy",
+              "document": "musique/dev/2hop__30032_46621/17",
+              "score": -0.5267962098121644,
+              "entailment": null
+            },
+            {
+              "answer": "beta decay",
+              "document": "musique/dev/2hop__30032_46621/2",
+              "score": -0.628768527507782,
+              "entailment": null
+            },
+            {
+              "answer": "energy",
+              "document": "musique/dev/2hop__30032_46621/15",
+              "score": -2.02486834526062,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "when was the Sun discovered to be the center of the solar system",
+          "answer": "3rd century BC",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__30032_46621/7",
+            "musique/dev/2hop__30032_46621/0",
+            "musique/dev/2hop__30032_46621/8",
+            "musique/dev/2hop__30032_46621/14",
+            "musique/dev/2hop__30032_46621/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__30032_46621/7"
+          ],
+          "confidence": 0.14771962463855742,
+          "candidates": [
+            {
+              "answer": "3rd century BC",
+              "document": "musique/dev/2hop__30032_46621/7",
+              "score": 0.14771962463855742,
+              "entailment": null
+            },
+            {
+              "answer": "1912",
+              "document": "musique/dev/2hop__30032_46621/0",
+              "score": -0.3372142672538757,
+              "entailment": null
+            },
+            {
+              "answer": "2000",
+              "document": "musique/dev/2hop__30032_46621/8",
+              "score": -0.9415151119232178,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.659,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.2373,
+      "profile": {
+        "retrieval": 0.6589,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "as early as the 3rd century BC",
+      "expected_hops": [
+        "Sun",
+        "as early as the 3rd century BC"
+      ],
+      "expected_paragraphs": [
+        18,
+        7
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "question_id": "2hop__726892_131968",
+      "question": "Which is the body of water by Leo Bennett's place of death?",
+      "answer": "Walker Pond",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__726892_131968/15"
+      ],
+      "hops": [
+        {
+          "question": "Leo Bennett >> place of death",
+          "answer": "Thames Ditton, Surrey",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__726892_131968/3",
+            "musique/dev/2hop__726892_131968/4",
+            "musique/dev/2hop__726892_131968/14",
+            "musique/dev/2hop__726892_131968/7",
+            "musique/dev/2hop__726892_131968/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__726892_131968/3"
+          ],
+          "confidence": 0.16964236199855803,
+          "candidates": [
+            {
+              "answer": "Thames Ditton, Surrey",
+              "document": "musique/dev/2hop__726892_131968/3",
+              "score": 0.16964236199855803,
+              "entailment": null
+            },
+            {
+              "answer": "No Place for Jennifer",
+              "document": "musique/dev/2hop__726892_131968/12",
+              "score": -0.13900059700012207,
+              "entailment": null
+            },
+            {
+              "answer": "Louisiana House of Representatives",
+              "document": "musique/dev/2hop__726892_131968/14",
+              "score": -0.27292259931564333,
+              "entailment": null
+            },
+            {
+              "answer": "London",
+              "document": "musique/dev/2hop__726892_131968/4",
+              "score": -0.3351543009281158,
+              "entailment": null
+            },
+            {
+              "answer": "Paul Leo",
+              "document": "musique/dev/2hop__726892_131968/7",
+              "score": -0.9534215211868287,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Which is the body of water by Thames Ditton, Surrey ?",
+          "answer": "Walker Pond",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__726892_131968/5",
+            "musique/dev/2hop__726892_131968/15",
+            "musique/dev/2hop__726892_131968/16",
+            "musique/dev/2hop__726892_131968/18",
+            "musique/dev/2hop__726892_131968/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__726892_131968/15"
+          ],
+          "confidence": 0.10538487285375595,
+          "candidates": [
+            {
+              "answer": "Walker Pond",
+              "document": "musique/dev/2hop__726892_131968/15",
+              "score": 0.10538487285375595,
+              "entailment": null
+            },
+            {
+              "answer": "Dead Horse Bay",
+              "document": "musique/dev/2hop__726892_131968/18",
+              "score": 0.06581228300929069,
+              "entailment": null
+            },
+            {
+              "answer": "Silver Lake",
+              "document": "musique/dev/2hop__726892_131968/16",
+              "score": 0.032784929871559135,
+              "entailment": null
+            },
+            {
+              "answer": "River Thames",
+              "document": "musique/dev/2hop__726892_131968/5",
+              "score": -0.008926552534103405,
+              "entailment": null
+            },
+            {
+              "answer": "The Sea of Sardinia",
+              "document": "musique/dev/2hop__726892_131968/9",
+              "score": -0.00980814039707184,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3959,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.5669,
+      "profile": {
+        "retrieval": 0.3958,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "River Thames",
+      "expected_hops": [
+        "Thames Ditton",
+        "River Thames"
+      ],
+      "expected_paragraphs": [
+        3,
+        5
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__486392_35739",
+      "question": "When was the version of Windows 8 from the company that Iceweasel was based on made accessible?",
+      "answer": "2009",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__486392_35739/4"
+      ],
+      "hops": [
+        {
+          "question": "Iceweasel >> based on",
+          "answer": "GNU/Linux, Windows, Android and macOS.",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__486392_35739/10",
+            "musique/dev/2hop__486392_35739/2",
+            "musique/dev/2hop__486392_35739/12",
+            "musique/dev/2hop__486392_35739/9",
+            "musique/dev/2hop__486392_35739/11_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__486392_35739/10"
+          ],
+          "confidence": 0.01117800474166869,
+          "candidates": [
+            {
+              "answer": "GNU/Linux, Windows, Android and macOS.",
+              "document": "musique/dev/2hop__486392_35739/10",
+              "score": 0.01117800474166869,
+              "entailment": null
+            },
+            {
+              "answer": "Microsoft Safety Scanner",
+              "document": "musique/dev/2hop__486392_35739/11_chunk_1",
+              "score": -0.24124345421791077,
+              "entailment": null
+            },
+            {
+              "answer": "Cryo Interactive",
+              "document": "musique/dev/2hop__486392_35739/12",
+              "score": -0.702818775177002,
+              "entailment": null
+            },
+            {
+              "answer": "Microsoft Windows",
+              "document": "musique/dev/2hop__486392_35739/2",
+              "score": -1.02972469329834,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was GNU/Linux, Windows, Android and macOS. 's version of Windows 8 made accesible?",
+          "answer": "2009",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__486392_35739/3",
+            "musique/dev/2hop__486392_35739/4",
+            "musique/dev/2hop__486392_35739/15",
+            "musique/dev/2hop__486392_35739/18",
+            "musique/dev/2hop__486392_35739/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__486392_35739/4"
+          ],
+          "confidence": -0.33065093159675596,
+          "candidates": [
+            {
+              "answer": "2009",
+              "document": "musique/dev/2hop__486392_35739/4",
+              "score": -0.33065093159675596,
+              "entailment": null
+            },
+            {
+              "answer": "August 16, 2012",
+              "document": "musique/dev/2hop__486392_35739/3",
+              "score": -0.3954266428947449,
+              "entailment": null
+            },
+            {
+              "answer": "July 2013",
+              "document": "musique/dev/2hop__486392_35739/18",
+              "score": -0.41074888706207274,
+              "entailment": null
+            },
+            {
+              "answer": "Windows 95",
+              "document": "musique/dev/2hop__486392_35739/15",
+              "score": -0.7685444593429566,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.5119,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.022,
+      "profile": {
+        "retrieval": 0.5118,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "September 2013",
+      "expected_hops": [
+        "Firefox",
+        "September 2013"
+      ],
+      "expected_paragraphs": [
+        10,
+        5
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__39954_65371",
+      "question": "Who is the permanent representative to the united nations of the country where it is estimated that a hunter spends fifty to one hundred times that of the average ecotourist?",
+      "answer": "Saint Vincent and the Grenadines",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__39954_65371/2"
+      ],
+      "hops": [
+        {
+          "question": "Where is it estimated that a hunter spends fifty to one hundred times that of the average ecotourist?",
+          "answer": "Tanzania",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__39954_65371/15",
+            "musique/dev/2hop__39954_65371/17",
+            "musique/dev/2hop__39954_65371/18",
+            "musique/dev/2hop__39954_65371/8",
+            "musique/dev/2hop__39954_65371/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__39954_65371/15"
+          ],
+          "confidence": 0.2599761292338371,
+          "candidates": [
+            {
+              "answer": "Tanzania",
+              "document": "musique/dev/2hop__39954_65371/15",
+              "score": 0.2599761292338371,
+              "entailment": null
+            },
+            {
+              "answer": "Saint Vincent and the Grenadines to the United Nations",
+              "document": "musique/dev/2hop__39954_65371/2",
+              "score": -0.04363281518220902,
+              "entailment": null
+            },
+            {
+              "answer": "United States",
+              "document": "musique/dev/2hop__39954_65371/8",
+              "score": -0.301019150018692,
+              "entailment": null
+            },
+            {
+              "answer": "New York City",
+              "document": "musique/dev/2hop__39954_65371/18",
+              "score": -0.392999941110611,
+              "entailment": null
+            },
+            {
+              "answer": "UK",
+              "document": "musique/dev/2hop__39954_65371/17",
+              "score": -0.584990119934082,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "permanent representative of Tanzania to the united nations",
+          "answer": "Saint Vincent and the Grenadines",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__39954_65371/3",
+            "musique/dev/2hop__39954_65371/12",
+            "musique/dev/2hop__39954_65371/2",
+            "musique/dev/2hop__39954_65371/7",
+            "musique/dev/2hop__39954_65371/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__39954_65371/2"
+          ],
+          "confidence": 0.051254915446043006,
+          "candidates": [
+            {
+              "answer": "Saint Vincent and the Grenadines",
+              "document": "musique/dev/2hop__39954_65371/2",
+              "score": 0.051254915446043006,
+              "entailment": null
+            },
+            {
+              "answer": "Nikki Haley",
+              "document": "musique/dev/2hop__39954_65371/14",
+              "score": -0.0032437318563461326,
+              "entailment": null
+            },
+            {
+              "answer": "Jonathan Mero",
+              "document": "musique/dev/2hop__39954_65371/3",
+              "score": -0.01054288148880006,
+              "entailment": null
+            },
+            {
+              "answer": "Geneva Amandeep Gill",
+              "document": "musique/dev/2hop__39954_65371/12",
+              "score": -0.513862407207489,
+              "entailment": null
+            },
+            {
+              "answer": "Colombia",
+              "document": "musique/dev/2hop__39954_65371/7",
+              "score": -0.8614400506019593,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.367,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.8388,
+      "profile": {
+        "retrieval": 0.3669,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Modest Jonathan Mero",
+      "expected_hops": [
+        "Tanzania",
+        "Modest Jonathan Mero"
+      ],
+      "expected_paragraphs": [
+        15,
+        3
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__144150_82341",
+      "question": "In what part of Florida is Tom Denney's birthplace located?",
+      "answer": "Northern Florida",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__144150_82341/1"
+      ],
+      "hops": [
+        {
+          "question": "In what city was Tom Denney born?",
+          "answer": "Ocala, Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__144150_82341/12",
+            "musique/dev/2hop__144150_82341/14",
+            "musique/dev/2hop__144150_82341/9",
+            "musique/dev/2hop__144150_82341/19",
+            "musique/dev/2hop__144150_82341/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__144150_82341/12"
+          ],
+          "confidence": 0.18684207201004027,
+          "candidates": [
+            {
+              "answer": "Ocala, Florida",
+              "document": "musique/dev/2hop__144150_82341/12",
+              "score": 0.18684207201004027,
+              "entailment": null
+            },
+            {
+              "answer": "New Milford, Connecticut",
+              "document": "musique/dev/2hop__144150_82341/9",
+              "score": 0.01659504920244216,
+              "entailment": null
+            },
+            {
+              "answer": "Fort Walton Beach, Florida",
+              "document": "musique/dev/2hop__144150_82341/19",
+              "score": -0.03652582615613938,
+              "entailment": null
+            },
+            {
+              "answer": "Dover",
+              "document": "musique/dev/2hop__144150_82341/14",
+              "score": -0.04417430460453034,
+              "entailment": null
+            },
+            {
+              "answer": "Chipley",
+              "document": "musique/dev/2hop__144150_82341/18",
+              "score": -0.4995318078994751,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "where is Ocala, Florida in the state of florida",
+          "answer": "Northern Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__144150_82341/1",
+            "musique/dev/2hop__144150_82341/13",
+            "musique/dev/2hop__144150_82341/7",
+            "musique/dev/2hop__144150_82341/6",
+            "musique/dev/2hop__144150_82341/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__144150_82341/1"
+          ],
+          "confidence": 0.15298268496990203,
+          "candidates": [
+            {
+              "answer": "Northern Florida",
+              "document": "musique/dev/2hop__144150_82341/1",
+              "score": 0.15298268496990203,
+              "entailment": null
+            },
+            {
+              "answer": "Volusia County",
+              "document": "musique/dev/2hop__144150_82341/6",
+              "score": -0.0057822048664093045,
+              "entailment": null
+            },
+            {
+              "answer": "Tallahassee",
+              "document": "musique/dev/2hop__144150_82341/13",
+              "score": -0.059766715764999395,
+              "entailment": null
+            },
+            {
+              "answer": "Florida",
+              "document": "musique/dev/2hop__144150_82341/8",
+              "score": -0.3682096326351166,
+              "entailment": null
+            },
+            {
+              "answer": "Miami",
+              "document": "musique/dev/2hop__144150_82341/7",
+              "score": -0.9939202308654785,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3854,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.3947,
+      "profile": {
+        "retrieval": 0.3852,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "in Northern Florida",
+      "expected_hops": [
+        "Ocala",
+        "in Northern Florida"
+      ],
+      "expected_paragraphs": [
+        12,
+        1
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__84937_148696",
+      "question": "What is the position of the person impeached in England for acts committed as governor general of India?",
+      "answer": "Governor of the Presidency of Fort William",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__84937_148696/8"
+      ],
+      "hops": [
+        {
+          "question": "who was impeached in england for acts committed as governor general of india",
+          "answer": "Warren Hastings",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__84937_148696/3",
+            "musique/dev/2hop__84937_148696/8",
+            "musique/dev/2hop__84937_148696/15",
+            "musique/dev/2hop__84937_148696/16",
+            "musique/dev/2hop__84937_148696/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__84937_148696/3"
+          ],
+          "confidence": 0.27717304714024066,
+          "candidates": [
+            {
+              "answer": "Warren Hastings",
+              "document": "musique/dev/2hop__84937_148696/3",
+              "score": 0.27717304714024066,
+              "entailment": null
+            },
+            {
+              "answer": "Lord William Bentinck",
+              "document": "musique/dev/2hop__84937_148696/15",
+              "score": -0.03073347508907319,
+              "entailment": null
+            },
+            {
+              "answer": "Johnson",
+              "document": "musique/dev/2hop__84937_148696/7",
+              "score": -0.2855120921134949,
+              "entailment": null
+            },
+            {
+              "answer": "the Crown",
+              "document": "musique/dev/2hop__84937_148696/16",
+              "score": -0.7853130578994751,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What is the position of Warren Hastings ?",
+          "answer": "Governor of the Presidency of Fort William",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__84937_148696/8",
+            "musique/dev/2hop__84937_148696/3",
+            "musique/dev/2hop__84937_148696/1",
+            "musique/dev/2hop__84937_148696/18",
+            "musique/dev/2hop__84937_148696/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__84937_148696/8"
+          ],
+          "confidence": 0.0720019519329071,
+          "candidates": [
+            {
+              "answer": "Governor of the Presidency of Fort William",
+              "document": "musique/dev/2hop__84937_148696/8",
+              "score": 0.0720019519329071,
+              "entailment": null
+            },
+            {
+              "answer": "Governor General",
+              "document": "musique/dev/2hop__84937_148696/18",
+              "score": -0.24690537452697753,
+              "entailment": null
+            },
+            {
+              "answer": "Governor - General of India",
+              "document": "musique/dev/2hop__84937_148696/3",
+              "score": -0.29171127676963804,
+              "entailment": null
+            },
+            {
+              "answer": "President",
+              "document": "musique/dev/2hop__84937_148696/7",
+              "score": -0.6851905012130737,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.4987,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.1552,
+      "profile": {
+        "retrieval": 0.4986,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Governor-General of India",
+      "expected_hops": [
+        "Warren Hastings",
+        "Governor-General of India"
+      ],
+      "expected_paragraphs": [
+        3,
+        8
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.2222222222222222
+    },
+    {
+      "question_id": "2hop__35686_58556",
+      "question": "What is the food safety system of the antibiotic approval agency known as?",
+      "answer": "Food Safety Modernization Act",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__35686_58556/1"
+      ],
+      "hops": [
+        {
+          "question": "Who regulates antibiotic approval?",
+          "answer": "FDA",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__35686_58556/15_chunk_0",
+            "musique/dev/2hop__35686_58556/7",
+            "musique/dev/2hop__35686_58556/14_chunk_0",
+            "musique/dev/2hop__35686_58556/6",
+            "musique/dev/2hop__35686_58556/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__35686_58556/15_chunk_0"
+          ],
+          "confidence": 0.27619658336043357,
+          "candidates": [
+            {
+              "answer": "FDA",
+              "document": "musique/dev/2hop__35686_58556/15_chunk_0",
+              "score": 0.27619658336043357,
+              "entailment": null
+            },
+            {
+              "answer": "Japan Antibiotics Research Association",
+              "document": "musique/dev/2hop__35686_58556/5",
+              "score": -0.07209688663482666,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "the FDA 's food safety system is known as",
+          "answer": "Food Safety Modernization Act",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__35686_58556/6",
+            "musique/dev/2hop__35686_58556/1",
+            "musique/dev/2hop__35686_58556/3",
+            "musique/dev/2hop__35686_58556/4_chunk_0",
+            "musique/dev/2hop__35686_58556/15_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__35686_58556/1"
+          ],
+          "confidence": 0.002779135107994074,
+          "candidates": [
+            {
+              "answer": "Food Safety Modernization Act",
+              "document": "musique/dev/2hop__35686_58556/1",
+              "score": 0.002779135107994074,
+              "entailment": null
+            },
+            {
+              "answer": "Food Safety and Inspection Service",
+              "document": "musique/dev/2hop__35686_58556/3",
+              "score": -0.006148913502693185,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.6613,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.3308,
+      "profile": {
+        "retrieval": 0.6611,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Food Safety Modernization Act (FSMA)",
+      "expected_hops": [
+        "FDA",
+        "Food Safety Modernization Act (FSMA)"
+      ],
+      "expected_paragraphs": [
+        15,
+        1
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.8888888888888888
+    },
+    {
+      "question_id": "2hop__153573_109006",
+      "question": "Who developed the eponymous character from the series that contains Mickey's Safari in Letterland?",
+      "answer": "Wilfred Jackson",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__153573_109006/13"
+      ],
+      "hops": [
+        {
+          "question": "What series is Mickey's Safari in Letterland from?",
+          "answer": "Mickey's Revue",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__153573_109006/19",
+            "musique/dev/2hop__153573_109006/4",
+            "musique/dev/2hop__153573_109006/13",
+            "musique/dev/2hop__153573_109006/2",
+            "musique/dev/2hop__153573_109006/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__153573_109006/13"
+          ],
+          "confidence": 0.04518070295453071,
+          "candidates": [
+            {
+              "answer": "Mickey's Revue",
+              "document": "musique/dev/2hop__153573_109006/13",
+              "score": 0.04518070295453071,
+              "entailment": null
+            },
+            {
+              "answer": "Mickey's Big Game Hunt",
+              "document": "musique/dev/2hop__153573_109006/4",
+              "score": 0.02576314806938171,
+              "entailment": null
+            },
+            {
+              "answer": "Mickey Mouse",
+              "document": "musique/dev/2hop__153573_109006/19",
+              "score": -0.10851929783821107,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Who developed Mickey's Revue ?",
+          "answer": "Wilfred Jackson",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__153573_109006/13",
+            "musique/dev/2hop__153573_109006/3",
+            "musique/dev/2hop__153573_109006/18_chunk_1",
+            "musique/dev/2hop__153573_109006/9",
+            "musique/dev/2hop__153573_109006/18_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__153573_109006/13"
+          ],
+          "confidence": 0.2817887954413891,
+          "candidates": [
+            {
+              "answer": "Wilfred Jackson",
+              "document": "musique/dev/2hop__153573_109006/13",
+              "score": 0.2817887954413891,
+              "entailment": null
+            },
+            {
+              "answer": "Walt Disney and Ub Iwerks",
+              "document": "musique/dev/2hop__153573_109006/3",
+              "score": 0.12068214416503906,
+              "entailment": null
+            },
+            {
+              "answer": "Walt Disney Productions",
+              "document": "musique/dev/2hop__153573_109006/9",
+              "score": -0.009268674254417422,
+              "entailment": null
+            },
+            {
+              "answer": "Disney historian Jim Korkis",
+              "document": "musique/dev/2hop__153573_109006/18_chunk_1",
+              "score": -0.14827562272548678,
+              "entailment": null
+            },
+            {
+              "answer": "Mickey Rooney",
+              "document": "musique/dev/2hop__153573_109006/18_chunk_0",
+              "score": -0.3207016909122467,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.5746,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.1072,
+      "profile": {
+        "retrieval": 0.5745,
+        "generation": 0.0,
+        "verification": 0.0001
+      },
+      "expected_answer": "Walt Disney",
+      "expected_hops": [
+        "Mickey Mouse",
+        "Walt Disney"
+      ],
+      "expected_paragraphs": [
+        19,
+        3
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__57638_72467",
+      "question": "What team picked the highest point average holder in NBA history in the NBA draft?",
+      "answer": "University of Texas",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__57638_72467/17"
+      ],
+      "hops": [
+        {
+          "question": "who has the highest point average in nba history",
+          "answer": "Kevin Durant",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__57638_72467/10",
+            "musique/dev/2hop__57638_72467/1",
+            "musique/dev/2hop__57638_72467/2_chunk_0",
+            "musique/dev/2hop__57638_72467/15",
+            "musique/dev/2hop__57638_72467/14_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__57638_72467/10"
+          ],
+          "confidence": 0.1624874949455261,
+          "candidates": [
+            {
+              "answer": "Kevin Durant",
+              "document": "musique/dev/2hop__57638_72467/10",
+              "score": 0.1624874949455261,
+              "entailment": null
+            },
+            {
+              "answer": "Durant",
+              "document": "musique/dev/2hop__57638_72467/1",
+              "score": 0.04909813553094863,
+              "entailment": null
+            },
+            {
+              "answer": "Gasol",
+              "document": "musique/dev/2hop__57638_72467/15",
+              "score": -0.02127102315425873,
+              "entailment": null
+            },
+            {
+              "answer": "Bryant",
+              "document": "musique/dev/2hop__57638_72467/2_chunk_0",
+              "score": -0.1992791533470154,
+              "entailment": null
+            },
+            {
+              "answer": "Stephen Curry",
+              "document": "musique/dev/2hop__57638_72467/14_chunk_0",
+              "score": -0.8957429552078247,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "where did Kevin Durant go in the nba draft",
+          "answer": "University of Texas",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__57638_72467/17",
+            "musique/dev/2hop__57638_72467/19",
+            "musique/dev/2hop__57638_72467/18",
+            "musique/dev/2hop__57638_72467/12_chunk_0",
+            "musique/dev/2hop__57638_72467/14_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__57638_72467/17"
+          ],
+          "confidence": 0.19713095873594283,
+          "candidates": [
+            {
+              "answer": "University of Texas",
+              "document": "musique/dev/2hop__57638_72467/17",
+              "score": 0.19713095873594283,
+              "entailment": null
+            },
+            {
+              "answer": "Houston Rockets",
+              "document": "musique/dev/2hop__57638_72467/19",
+              "score": -0.22866592407226563,
+              "entailment": null
+            },
+            {
+              "answer": "the NBA",
+              "document": "musique/dev/2hop__57638_72467/18",
+              "score": -1.6637264728546142,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.9785,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.3301,
+      "profile": {
+        "retrieval": 0.9784,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Seattle SuperSonics",
+      "expected_hops": [
+        "Kevin Durant",
+        "Seattle SuperSonics"
+      ],
+      "expected_paragraphs": [
+        10,
+        17
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__13574_13498",
+      "question": "How many UEFA Super Cup awards have been received by the team that has won the treble competitions twice?",
+      "answer": "five",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__13574_13498/4"
+      ],
+      "hops": [
+        {
+          "question": "What team has won the treble competitions twice?",
+          "answer": "Barcelona",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__13574_13498/6",
+            "musique/dev/2hop__13574_13498/2",
+            "musique/dev/2hop__13574_13498/5",
+            "musique/dev/2hop__13574_13498/8_chunk_1",
+            "musique/dev/2hop__13574_13498/3_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__13574_13498/2"
+          ],
+          "confidence": 0.05678052604198455,
+          "candidates": [
+            {
+              "answer": "Barcelona",
+              "document": "musique/dev/2hop__13574_13498/2",
+              "score": 0.05678052604198455,
+              "entailment": null
+            },
+            {
+              "answer": "Borussia Dortmund",
+              "document": "musique/dev/2hop__13574_13498/8_chunk_1",
+              "score": -0.32666494250297545,
+              "entailment": null
+            },
+            {
+              "answer": "Milan",
+              "document": "musique/dev/2hop__13574_13498/5",
+              "score": -0.8719207882881165,
+              "entailment": null
+            },
+            {
+              "answer": "Spanish football",
+              "document": "musique/dev/2hop__13574_13498/3_chunk_1",
+              "score": -0.999359073638916,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "How many UEFA Super Cup awards does Barcelona have?",
+          "answer": "five",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__13574_13498/4",
+            "musique/dev/2hop__13574_13498/5",
+            "musique/dev/2hop__13574_13498/16",
+            "musique/dev/2hop__13574_13498/1",
+            "musique/dev/2hop__13574_13498/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__13574_13498/4"
+          ],
+          "confidence": 0.11775827705860137,
+          "candidates": [
+            {
+              "answer": "five",
+              "document": "musique/dev/2hop__13574_13498/4",
+              "score": 0.11775827705860137,
+              "entailment": null
+            },
+            {
+              "answer": "four",
+              "document": "musique/dev/2hop__13574_13498/5",
+              "score": -1.4650891780853272,
+              "entailment": null
+            },
+            {
+              "answer": "seven",
+              "document": "musique/dev/2hop__13574_13498/16",
+              "score": -1.821487808227539,
+              "entailment": null
+            },
+            {
+              "answer": "21",
+              "document": "musique/dev/2hop__13574_13498/1",
+              "score": -2.0719745635986326,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.411,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.56,
+      "profile": {
+        "retrieval": 0.4106,
+        "generation": 0.0,
+        "verification": 0.0004
+      },
+      "expected_answer": "five",
+      "expected_hops": [
+        "Barcelona",
+        "five"
+      ],
+      "expected_paragraphs": [
+        0,
+        4
+      ],
+      "support_rank": [
+        null,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__47071_162399",
+      "question": "When did the person who launched the Bardoli Satyagraha on 4th february 1928 die?",
+      "answer": "15 December 1950",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__47071_162399/5_chunk_0"
+      ],
+      "hops": [
+        {
+          "question": "who launched the bardoli satyagraha on 4th february 1928",
+          "answer": "Patel",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__47071_162399/3",
+            "musique/dev/2hop__47071_162399/18",
+            "musique/dev/2hop__47071_162399/9",
+            "musique/dev/2hop__47071_162399/5_chunk_0",
+            "musique/dev/2hop__47071_162399/5_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__47071_162399/3"
+          ],
+          "confidence": 0.046504008769989,
+          "candidates": [
+            {
+              "answer": "Patel",
+              "document": "musique/dev/2hop__47071_162399/3",
+              "score": 0.046504008769989,
+              "entailment": null
+            },
+            {
+              "answer": "Indian physicist Sir Chandrashekhara Venkata Raman",
+              "document": "musique/dev/2hop__47071_162399/18",
+              "score": 0.024886602163314814,
+              "entailment": null
+            },
+            {
+              "answer": "Medha Patkar",
+              "document": "musique/dev/2hop__47071_162399/9",
+              "score": -0.0033564582467079246,
+              "entailment": null
+            },
+            {
+              "answer": "India",
+              "document": "musique/dev/2hop__47071_162399/5_chunk_1",
+              "score": -2.607325258255005,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When did Patel die?",
+          "answer": "15 December 1950",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__47071_162399/5_chunk_0",
+            "musique/dev/2hop__47071_162399/3",
+            "musique/dev/2hop__47071_162399/5_chunk_1",
+            "musique/dev/2hop__47071_162399/11",
+            "musique/dev/2hop__47071_162399/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__47071_162399/5_chunk_0"
+          ],
+          "confidence": 0.14915973246097564,
+          "candidates": [
+            {
+              "answer": "15 December 1950",
+              "document": "musique/dev/2hop__47071_162399/5_chunk_0",
+              "score": 0.14915973246097564,
+              "entailment": null
+            },
+            {
+              "answer": "1928",
+              "document": "musique/dev/2hop__47071_162399/3",
+              "score": -0.20366570949554444,
+              "entailment": null
+            },
+            {
+              "answer": "1937",
+              "document": "musique/dev/2hop__47071_162399/5_chunk_1",
+              "score": -0.9809049606323242,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.4078,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.7028,
+      "profile": {
+        "retrieval": 0.4077,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "15 December 1950",
+      "expected_hops": [
+        "Vallabhbhai Patel",
+        "15 December 1950"
+      ],
+      "expected_paragraphs": [
+        3,
+        5
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__307719_121900",
+      "question": "What college did the 2011 Australian Open - Men's Doubles winner go to?",
+      "answer": "Australian Open",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__307719_121900/16_chunk_0"
+      ],
+      "hops": [
+        {
+          "question": "2011 Australian Open – Men's Doubles >> winner",
+          "answer": "Novak Djokovic",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__307719_121900/17",
+            "musique/dev/2hop__307719_121900/19",
+            "musique/dev/2hop__307719_121900/10",
+            "musique/dev/2hop__307719_121900/3",
+            "musique/dev/2hop__307719_121900/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__307719_121900/17"
+          ],
+          "confidence": 0.24094784930348395,
+          "candidates": [
+            {
+              "answer": "Novak Djokovic",
+              "document": "musique/dev/2hop__307719_121900/17",
+              "score": 0.24094784930348395,
+              "entailment": null
+            },
+            {
+              "answer": "Roger Federer",
+              "document": "musique/dev/2hop__307719_121900/19",
+              "score": -0.08925065994262696,
+              "entailment": null
+            },
+            {
+              "answer": "Venus Williams",
+              "document": "musique/dev/2hop__307719_121900/3",
+              "score": -0.540833580493927,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What college did Novak Djokovic go to?",
+          "answer": "Australian Open",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__307719_121900/16_chunk_0",
+            "musique/dev/2hop__307719_121900/17",
+            "musique/dev/2hop__307719_121900/1",
+            "musique/dev/2hop__307719_121900/15",
+            "musique/dev/2hop__307719_121900/8_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__307719_121900/16_chunk_0"
+          ],
+          "confidence": 0.015874969959259022,
+          "candidates": [
+            {
+              "answer": "Australian Open",
+              "document": "musique/dev/2hop__307719_121900/16_chunk_0",
+              "score": 0.015874969959259022,
+              "entailment": null
+            },
+            {
+              "answer": "Stanford University",
+              "document": "musique/dev/2hop__307719_121900/15",
+              "score": -0.2651375710964203,
+              "entailment": null
+            },
+            {
+              "answer": "Wimbledon",
+              "document": "musique/dev/2hop__307719_121900/8_chunk_0",
+              "score": -2.629385175704956,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3478,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.1858,
+      "profile": {
+        "retrieval": 0.3477,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Stanford University",
+      "expected_hops": [
+        "Mike Bryan",
+        "Stanford University"
+      ],
+      "expected_paragraphs": [
+        5,
+        15
+      ],
+      "support_rank": [
+        null,
+        4
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__691639_154896",
+      "question": "What year did the insurgency start in the area where People's Vanguard Party's headquarters locate?",
+      "answer": "1968",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__691639_154896/9_chunk_1"
+      ],
+      "hops": [
+        {
+          "question": "People's Vanguard Party >> headquarters location",
+          "answer": "Champaign, Illinois",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__691639_154896/19",
+            "musique/dev/2hop__691639_154896/14",
+            "musique/dev/2hop__691639_154896/4",
+            "musique/dev/2hop__691639_154896/17",
+            "musique/dev/2hop__691639_154896/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__691639_154896/17"
+          ],
+          "confidence": -0.0012789696455001859,
+          "candidates": [
+            {
+              "answer": "Champaign, Illinois",
+              "document": "musique/dev/2hop__691639_154896/17",
+              "score": -0.0012789696455001859,
+              "entailment": null
+            },
+            {
+              "answer": "Paris Métro",
+              "document": "musique/dev/2hop__691639_154896/14",
+              "score": -0.10257202982902527,
+              "entailment": null
+            },
+            {
+              "answer": "The National Socialist Front",
+              "document": "musique/dev/2hop__691639_154896/4",
+              "score": -0.29051300287246706,
+              "entailment": null
+            },
+            {
+              "answer": "The Village Vanguard",
+              "document": "musique/dev/2hop__691639_154896/7",
+              "score": -0.8447471284866332,
+              "entailment": null
+            },
+            {
+              "answer": "Yemen",
+              "document": "musique/dev/2hop__691639_154896/19",
+              "score": -1.0751418590545654,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What year did Champaign, Illinois insurgency start?",
+          "answer": "1968",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__691639_154896/9_chunk_1",
+            "musique/dev/2hop__691639_154896/9_chunk_0",
+            "musique/dev/2hop__691639_154896/1",
+            "musique/dev/2hop__691639_154896/0",
+            "musique/dev/2hop__691639_154896/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__691639_154896/9_chunk_1"
+          ],
+          "confidence": 0.18551394641399382,
+          "candidates": [
+            {
+              "answer": "1968",
+              "document": "musique/dev/2hop__691639_154896/9_chunk_1",
+              "score": 0.18551394641399382,
+              "entailment": null
+            },
+            {
+              "answer": "1967",
+              "document": "musique/dev/2hop__691639_154896/9_chunk_0",
+              "score": -0.040541565418243414,
+              "entailment": null
+            },
+            {
+              "answer": "1429",
+              "document": "musique/dev/2hop__691639_154896/0",
+              "score": -0.18505193591117858,
+              "entailment": null
+            },
+            {
+              "answer": "1994",
+              "document": "musique/dev/2hop__691639_154896/7",
+              "score": -0.36027929425239563,
+              "entailment": null
+            },
+            {
+              "answer": "1979",
+              "document": "musique/dev/2hop__691639_154896/1",
+              "score": -0.9709176063537598,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.2872,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.8828,
+      "profile": {
+        "retrieval": 0.2871,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "27 April 2009",
+      "expected_hops": [
+        "South Yemen",
+        "27 April 2009"
+      ],
+      "expected_paragraphs": [
+        19,
+        13
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__511176_22458",
+      "question": "What does the acronym of the organization Danish Football Union is part of stand for?",
+      "answer": "Lyngby FC",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__511176_22458/6"
+      ],
+      "hops": [
+        {
+          "question": "Danish Football Union >> member of",
+          "answer": "Lyngby Boldklub",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__511176_22458/10",
+            "musique/dev/2hop__511176_22458/19",
+            "musique/dev/2hop__511176_22458/6",
+            "musique/dev/2hop__511176_22458/1",
+            "musique/dev/2hop__511176_22458/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__511176_22458/6"
+          ],
+          "confidence": 0.02849472910165786,
+          "candidates": [
+            {
+              "answer": "Lyngby Boldklub",
+              "document": "musique/dev/2hop__511176_22458/6",
+              "score": 0.02849472910165786,
+              "entailment": null
+            },
+            {
+              "answer": "Denmark",
+              "document": "musique/dev/2hop__511176_22458/10",
+              "score": -0.11082602739334108,
+              "entailment": null
+            },
+            {
+              "answer": "Randers FC",
+              "document": "musique/dev/2hop__511176_22458/1",
+              "score": -0.24885841012001036,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What does Lyngby Boldklub stand for?",
+          "answer": "Lyngby FC",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__511176_22458/6",
+            "musique/dev/2hop__511176_22458/17",
+            "musique/dev/2hop__511176_22458/18",
+            "musique/dev/2hop__511176_22458/19",
+            "musique/dev/2hop__511176_22458/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__511176_22458/6"
+          ],
+          "confidence": 0.14035822749137877,
+          "candidates": [
+            {
+              "answer": "Lyngby FC",
+              "document": "musique/dev/2hop__511176_22458/6",
+              "score": 0.14035822749137877,
+              "entailment": null
+            },
+            {
+              "answer": "Rhyl and District Rugby Union Football Club",
+              "document": "musique/dev/2hop__511176_22458/18",
+              "score": -0.04951708912849427,
+              "entailment": null
+            },
+            {
+              "answer": "Boldklubben Frem",
+              "document": "musique/dev/2hop__511176_22458/17",
+              "score": -0.05861089229583741,
+              "entailment": null
+            },
+            {
+              "answer": "FC Nordsjaelland",
+              "document": "musique/dev/2hop__511176_22458/7",
+              "score": -0.17922145366668701,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.172,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.3755,
+      "profile": {
+        "retrieval": 0.1719,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "International Federation of Association Football",
+      "expected_hops": [
+        "FIFA",
+        "International Federation of Association Football"
+      ],
+      "expected_paragraphs": [
+        10,
+        8
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__815205_590407",
+      "question": "Where is the headquarters of the organization that the Office of Science Education is a part of?",
+      "answer": "United States National Institutes of Health",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__815205_590407/7"
+      ],
+      "hops": [
+        {
+          "question": "Office of Science Education >> part of",
+          "answer": "OSE",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__815205_590407/7",
+            "musique/dev/2hop__815205_590407/18",
+            "musique/dev/2hop__815205_590407/16",
+            "musique/dev/2hop__815205_590407/12_chunk_1",
+            "musique/dev/2hop__815205_590407/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__815205_590407/7"
+          ],
+          "confidence": -0.19980041384696962,
+          "candidates": [
+            {
+              "answer": "OSE",
+              "document": "musique/dev/2hop__815205_590407/7",
+              "score": -0.19980041384696962,
+              "entailment": null
+            },
+            {
+              "answer": "Ministry of Education",
+              "document": "musique/dev/2hop__815205_590407/18",
+              "score": -0.29514253735542295,
+              "entailment": null
+            },
+            {
+              "answer": "Science & Technology Directorate Website",
+              "document": "musique/dev/2hop__815205_590407/12_chunk_1",
+              "score": -0.37843634486198424,
+              "entailment": null
+            },
+            {
+              "answer": "Philadelphia",
+              "document": "musique/dev/2hop__815205_590407/16",
+              "score": -0.6333959937095642,
+              "entailment": null
+            },
+            {
+              "answer": "Japan",
+              "document": "musique/dev/2hop__815205_590407/11",
+              "score": -0.8303647065162658,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "OSE >> headquarters location",
+          "answer": "United States National Institutes of Health",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__815205_590407/7",
+            "musique/dev/2hop__815205_590407/14",
+            "musique/dev/2hop__815205_590407/13",
+            "musique/dev/2hop__815205_590407/19",
+            "musique/dev/2hop__815205_590407/12_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__815205_590407/7"
+          ],
+          "confidence": 0.0689380794763565,
+          "candidates": [
+            {
+              "answer": "United States National Institutes of Health",
+              "document": "musique/dev/2hop__815205_590407/7",
+              "score": 0.0689380794763565,
+              "entailment": null
+            },
+            {
+              "answer": "Hertford",
+              "document": "musique/dev/2hop__815205_590407/13",
+              "score": 0.04262009859085082,
+              "entailment": null
+            },
+            {
+              "answer": "9 Metrotech Center",
+              "document": "musique/dev/2hop__815205_590407/14",
+              "score": -0.1551983118057251,
+              "entailment": null
+            },
+            {
+              "answer": "UNESCO",
+              "document": "musique/dev/2hop__815205_590407/19",
+              "score": -0.24728967547416686,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.209,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.6013,
+      "profile": {
+        "retrieval": 0.2089,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Bethesda",
+      "expected_hops": [
+        "National Institutes of Health",
+        "Bethesda"
+      ],
+      "expected_paragraphs": [
+        7,
+        2
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__151455_120171",
+      "question": "What was the last year of the Castle of Riddles publisher?",
+      "answer": "1986",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__151455_120171/15"
+      ],
+      "hops": [
+        {
+          "question": "Who was the publisher of Castle of Riddles?",
+          "answer": "Acornsoft",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__151455_120171/16",
+            "musique/dev/2hop__151455_120171/19",
+            "musique/dev/2hop__151455_120171/0",
+            "musique/dev/2hop__151455_120171/2",
+            "musique/dev/2hop__151455_120171/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__151455_120171/16"
+          ],
+          "confidence": 0.25758576318621634,
+          "candidates": [
+            {
+              "answer": "Acornsoft",
+              "document": "musique/dev/2hop__151455_120171/16",
+              "score": 0.25758576318621634,
+              "entailment": null
+            },
+            {
+              "answer": "William Harrison Ainsworth",
+              "document": "musique/dev/2hop__151455_120171/19",
+              "score": 0.1247211504727602,
+              "entailment": null
+            },
+            {
+              "answer": "Silas Warner",
+              "document": "musique/dev/2hop__151455_120171/0",
+              "score": -0.03184300065040589,
+              "entailment": null
+            },
+            {
+              "answer": "Counts of Hanau-Lichtenberg",
+              "document": "musique/dev/2hop__151455_120171/2",
+              "score": -0.07178420126438141,
+              "entailment": null
+            },
+            {
+              "answer": "Brandis Castle",
+              "document": "musique/dev/2hop__151455_120171/12",
+              "score": -0.4320997619628906,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What year did Acornsoft end?",
+          "answer": "1986",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__151455_120171/15",
+            "musique/dev/2hop__151455_120171/16",
+            "musique/dev/2hop__151455_120171/7",
+            "musique/dev/2hop__151455_120171/18",
+            "musique/dev/2hop__151455_120171/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__151455_120171/15"
+          ],
+          "confidence": 0.2635730646550655,
+          "candidates": [
+            {
+              "answer": "1986",
+              "document": "musique/dev/2hop__151455_120171/15",
+              "score": 0.2635730646550655,
+              "entailment": null
+            },
+            {
+              "answer": "1944",
+              "document": "musique/dev/2hop__151455_120171/7",
+              "score": -0.09700339436531068,
+              "entailment": null
+            },
+            {
+              "answer": "1985",
+              "document": "musique/dev/2hop__151455_120171/16",
+              "score": -0.5078364372253418,
+              "entailment": null
+            },
+            {
+              "answer": "1891",
+              "document": "musique/dev/2hop__151455_120171/8",
+              "score": -0.595323326587677,
+              "entailment": null
+            },
+            {
+              "answer": "1978",
+              "document": "musique/dev/2hop__151455_120171/18",
+              "score": -0.6037429451942444,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3375,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.3998,
+      "profile": {
+        "retrieval": 0.3374,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "1986",
+      "expected_hops": [
+        "Acornsoft",
+        "1986"
+      ],
+      "expected_paragraphs": [
+        16,
+        15
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__89657_289940",
+      "question": "What team's player had the most league sacks?",
+      "answer": "New England Patriots",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__89657_289940/6"
+      ],
+      "hops": [
+        {
+          "question": "who led the league in sacks this year",
+          "answer": "Richard Tardits",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__89657_289940/6",
+            "musique/dev/2hop__89657_289940/3",
+            "musique/dev/2hop__89657_289940/2",
+            "musique/dev/2hop__89657_289940/4_chunk_0",
+            "musique/dev/2hop__89657_289940/4_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__89657_289940/6"
+          ],
+          "confidence": 0.17415690720081328,
+          "candidates": [
+            {
+              "answer": "Richard Tardits",
+              "document": "musique/dev/2hop__89657_289940/6",
+              "score": 0.17415690720081328,
+              "entailment": null
+            },
+            {
+              "answer": "Jon Thomas Hand",
+              "document": "musique/dev/2hop__89657_289940/3",
+              "score": -0.00034209191799164373,
+              "entailment": null
+            },
+            {
+              "answer": "Derrick Burgess",
+              "document": "musique/dev/2hop__89657_289940/4_chunk_1",
+              "score": -0.5191892409324645,
+              "entailment": null
+            },
+            {
+              "answer": "Smith",
+              "document": "musique/dev/2hop__89657_289940/2",
+              "score": -1.3895875453948974,
+              "entailment": null
+            },
+            {
+              "answer": "Michael Sinclair",
+              "document": "musique/dev/2hop__89657_289940/4_chunk_0",
+              "score": -1.4390277147293091,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Richard Tardits >> member of sports team",
+          "answer": "New England Patriots",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__89657_289940/6",
+            "musique/dev/2hop__89657_289940/13",
+            "musique/dev/2hop__89657_289940/15",
+            "musique/dev/2hop__89657_289940/4_chunk_0",
+            "musique/dev/2hop__89657_289940/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__89657_289940/6"
+          ],
+          "confidence": 0.1361123502254486,
+          "candidates": [
+            {
+              "answer": "New England Patriots",
+              "document": "musique/dev/2hop__89657_289940/6",
+              "score": 0.1361123502254486,
+              "entailment": null
+            },
+            {
+              "answer": "Max \"Slats\" Zaslofsky",
+              "document": "musique/dev/2hop__89657_289940/8",
+              "score": -0.06934581935405731,
+              "entailment": null
+            },
+            {
+              "answer": "Edward Wesley Schulmerich",
+              "document": "musique/dev/2hop__89657_289940/13",
+              "score": -0.18382344245910645,
+              "entailment": null
+            },
+            {
+              "answer": "Boston Red Sox",
+              "document": "musique/dev/2hop__89657_289940/15",
+              "score": -0.29871835708618166,
+              "entailment": null
+            },
+            {
+              "answer": "Michael Strahan",
+              "document": "musique/dev/2hop__89657_289940/4_chunk_0",
+              "score": -1.6465847969055176,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3776,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.8498,
+      "profile": {
+        "retrieval": 0.3775,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "New England Patriots",
+      "expected_hops": [
+        "Chandler Jones",
+        "New England Patriots"
+      ],
+      "expected_paragraphs": [
+        4,
+        18
+      ],
+      "support_rank": [
+        4,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__536283_67465",
+      "question": "When did the performer of Watching Movies release Best Day Ever?",
+      "answer": "March 11, 2011",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__536283_67465/13"
+      ],
+      "hops": [
+        {
+          "question": "Watching Movies >> performer",
+          "answer": "Mac Miller",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__536283_67465/4",
+            "musique/dev/2hop__536283_67465/2",
+            "musique/dev/2hop__536283_67465/17",
+            "musique/dev/2hop__536283_67465/19",
+            "musique/dev/2hop__536283_67465/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__536283_67465/4"
+          ],
+          "confidence": 0.2886964838951826,
+          "candidates": [
+            {
+              "answer": "Mac Miller",
+              "document": "musique/dev/2hop__536283_67465/4",
+              "score": 0.2886964838951826,
+              "entailment": null
+            },
+            {
+              "answer": "Kevin Murphy",
+              "document": "musique/dev/2hop__536283_67465/2",
+              "score": 0.09374049082398414,
+              "entailment": null
+            },
+            {
+              "answer": "Christopher Sarandon Jr.",
+              "document": "musique/dev/2hop__536283_67465/17",
+              "score": -0.08475140631198884,
+              "entailment": null
+            },
+            {
+              "answer": "Theo Angelopoulos",
+              "document": "musique/dev/2hop__536283_67465/8",
+              "score": -0.13467568397521973,
+              "entailment": null
+            },
+            {
+              "answer": "Harper Lee",
+              "document": "musique/dev/2hop__536283_67465/19",
+              "score": -0.22243075370788573,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "when did Mac Miller release best day ever",
+          "answer": "March 11, 2011",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__536283_67465/13",
+            "musique/dev/2hop__536283_67465/14",
+            "musique/dev/2hop__536283_67465/4",
+            "musique/dev/2hop__536283_67465/6",
+            "musique/dev/2hop__536283_67465/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__536283_67465/13"
+          ],
+          "confidence": 0.1631693571805954,
+          "candidates": [
+            {
+              "answer": "March 11, 2011",
+              "document": "musique/dev/2hop__536283_67465/13",
+              "score": 0.1631693571805954,
+              "entailment": null
+            },
+            {
+              "answer": "May 25, 2013",
+              "document": "musique/dev/2hop__536283_67465/4",
+              "score": 0.04636473059654235,
+              "entailment": null
+            },
+            {
+              "answer": "2011",
+              "document": "musique/dev/2hop__536283_67465/14",
+              "score": -0.26959184408187864,
+              "entailment": null
+            },
+            {
+              "answer": "1996",
+              "document": "musique/dev/2hop__536283_67465/15",
+              "score": -1.1314427280426025,
+              "entailment": null
+            },
+            {
+              "answer": "1973",
+              "document": "musique/dev/2hop__536283_67465/6",
+              "score": -1.379418420791626,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3072,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.0937,
+      "profile": {
+        "retrieval": 0.3072,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "March 11, 2011",
+      "expected_hops": [
+        "Mac Miller",
+        "March 11, 2011"
+      ],
+      "expected_paragraphs": [
+        4,
+        13
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__123509_5385",
+      "question": "How many people work in the university that is related with Mark F. Green?",
+      "answer": "Over 600,000 students",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__123509_5385/15_chunk_0"
+      ],
+      "hops": [
+        {
+          "question": "Which college or university is related with Mark F. Green?",
+          "answer": "University of Oklahoma",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__123509_5385/6",
+            "musique/dev/2hop__123509_5385/18",
+            "musique/dev/2hop__123509_5385/8",
+            "musique/dev/2hop__123509_5385/11_chunk_0",
+            "musique/dev/2hop__123509_5385/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__123509_5385/6"
+          ],
+          "confidence": 0.1571200519800186,
+          "candidates": [
+            {
+              "answer": "University of Oklahoma",
+              "document": "musique/dev/2hop__123509_5385/6",
+              "score": 0.1571200519800186,
+              "entailment": null
+            },
+            {
+              "answer": "Dartmouth College",
+              "document": "musique/dev/2hop__123509_5385/18",
+              "score": 0.13565198201686143,
+              "entailment": null
+            },
+            {
+              "answer": "University College of North Wales",
+              "document": "musique/dev/2hop__123509_5385/8",
+              "score": -0.05919469296932221,
+              "entailment": null
+            },
+            {
+              "answer": "Seattle Central Community College",
+              "document": "musique/dev/2hop__123509_5385/11_chunk_0",
+              "score": -0.11463411450386048,
+              "entailment": null
+            },
+            {
+              "answer": "University of Southern California",
+              "document": "musique/dev/2hop__123509_5385/0",
+              "score": -0.2666499638557434,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "How many people work in University of Oklahoma ?",
+          "answer": "Over 600,000 students",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__123509_5385/7",
+            "musique/dev/2hop__123509_5385/15_chunk_0",
+            "musique/dev/2hop__123509_5385/11_chunk_1",
+            "musique/dev/2hop__123509_5385/14",
+            "musique/dev/2hop__123509_5385/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__123509_5385/15_chunk_0"
+          ],
+          "confidence": -0.38277158737182615,
+          "candidates": [
+            {
+              "answer": "Over 600,000 students",
+              "document": "musique/dev/2hop__123509_5385/15_chunk_0",
+              "score": -0.38277158737182615,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3013,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.2292,
+      "profile": {
+        "retrieval": 0.3013,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "11,900",
+      "expected_hops": [
+        "University of Oklahoma",
+        "11,900"
+      ],
+      "expected_paragraphs": [
+        6,
+        7
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__242753_658778",
+      "question": "What group is the creator of Judith and the Head of Holofernes a member of?",
+      "answer": "Vienna Secession movement",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__242753_658778/13"
+      ],
+      "hops": [
+        {
+          "question": "Judith and the Head of Holofernes >> creator",
+          "answer": "Gustav Klimt",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__242753_658778/14",
+            "musique/dev/2hop__242753_658778/19",
+            "musique/dev/2hop__242753_658778/0",
+            "musique/dev/2hop__242753_658778/11",
+            "musique/dev/2hop__242753_658778/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__242753_658778/14"
+          ],
+          "confidence": 0.2478875547647476,
+          "candidates": [
+            {
+              "answer": "Gustav Klimt",
+              "document": "musique/dev/2hop__242753_658778/14",
+              "score": 0.2478875547647476,
+              "entailment": null
+            },
+            {
+              "answer": "Rhea Perlman",
+              "document": "musique/dev/2hop__242753_658778/0",
+              "score": -0.23207082748413088,
+              "entailment": null
+            },
+            {
+              "answer": "Nathaniel Head",
+              "document": "musique/dev/2hop__242753_658778/4",
+              "score": -0.25280332803726197,
+              "entailment": null
+            },
+            {
+              "answer": "Judith Klusman",
+              "document": "musique/dev/2hop__242753_658778/11",
+              "score": -0.39647226333618163,
+              "entailment": null
+            },
+            {
+              "answer": "Guta",
+              "document": "musique/dev/2hop__242753_658778/19",
+              "score": -0.7154440641403198,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Gustav Klimt >> member of",
+          "answer": "Vienna Secession movement",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__242753_658778/13",
+            "musique/dev/2hop__242753_658778/14",
+            "musique/dev/2hop__242753_658778/15",
+            "musique/dev/2hop__242753_658778/4",
+            "musique/dev/2hop__242753_658778/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__242753_658778/13"
+          ],
+          "confidence": 0.16926372349262236,
+          "candidates": [
+            {
+              "answer": "Vienna Secession movement",
+              "document": "musique/dev/2hop__242753_658778/13",
+              "score": 0.16926372349262236,
+              "entailment": null
+            },
+            {
+              "answer": "Wisconsin State Assembly",
+              "document": "musique/dev/2hop__242753_658778/11",
+              "score": -0.009460801780223849,
+              "entailment": null
+            },
+            {
+              "answer": "New Hampshire",
+              "document": "musique/dev/2hop__242753_658778/4",
+              "score": -0.45306103229522704,
+              "entailment": null
+            },
+            {
+              "answer": "Judith I",
+              "document": "musique/dev/2hop__242753_658778/14",
+              "score": -0.6702250599861145,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.1682,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.7579,
+      "profile": {
+        "retrieval": 0.1681,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Vienna Secession",
+      "expected_hops": [
+        "Gustav Klimt",
+        "Vienna Secession"
+      ],
+      "expected_paragraphs": [
+        14,
+        13
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.8
+    },
+    {
+      "question_id": "2hop__761291_87295",
+      "question": "Who does the author of Home: A Memoir of My Early Years play in Princess Diaries?",
+      "answer": "Clarisse Renaldi",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__761291_87295/16"
+      ],
+      "hops": [
+        {
+          "question": "Home: A Memoir of My Early Years >> author",
+          "answer": "Julie Andrews",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__761291_87295/17",
+            "musique/dev/2hop__761291_87295/0",
+            "musique/dev/2hop__761291_87295/2",
+            "musique/dev/2hop__761291_87295/11",
+            "musique/dev/2hop__761291_87295/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__761291_87295/17"
+          ],
+          "confidence": 0.23026516586542128,
+          "candidates": [
+            {
+              "answer": "Julie Andrews",
+              "document": "musique/dev/2hop__761291_87295/17",
+              "score": 0.23026516586542128,
+              "entailment": null
+            },
+            {
+              "answer": "Marguerite Duras",
+              "document": "musique/dev/2hop__761291_87295/4",
+              "score": 0.0516524663567543,
+              "entailment": null
+            },
+            {
+              "answer": "Vera Brittain",
+              "document": "musique/dev/2hop__761291_87295/2",
+              "score": 0.04430263340473174,
+              "entailment": null
+            },
+            {
+              "answer": "Barack Obama",
+              "document": "musique/dev/2hop__761291_87295/0",
+              "score": -0.06125970780849457,
+              "entailment": null
+            },
+            {
+              "answer": "Eugene P. Wigner",
+              "document": "musique/dev/2hop__761291_87295/11",
+              "score": -0.09082167148590088,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "who does Julie Andrews play in princess diaries",
+          "answer": "Clarisse Renaldi",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__761291_87295/16",
+            "musique/dev/2hop__761291_87295/17",
+            "musique/dev/2hop__761291_87295/1",
+            "musique/dev/2hop__761291_87295/3",
+            "musique/dev/2hop__761291_87295/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__761291_87295/16"
+          ],
+          "confidence": 0.28908208683133124,
+          "candidates": [
+            {
+              "answer": "Clarisse Renaldi",
+              "document": "musique/dev/2hop__761291_87295/16",
+              "score": 0.28908208683133124,
+              "entailment": null
+            },
+            {
+              "answer": "Sarah Bernhardt",
+              "document": "musique/dev/2hop__761291_87295/1",
+              "score": -0.12216975688934327,
+              "entailment": null
+            },
+            {
+              "answer": "Jeff Kinney",
+              "document": "musique/dev/2hop__761291_87295/7",
+              "score": -0.4560369277000427,
+              "entailment": null
+            },
+            {
+              "answer": "Hyperion",
+              "document": "musique/dev/2hop__761291_87295/17",
+              "score": -0.4819555640220642,
+              "entailment": null
+            },
+            {
+              "answer": "Elizabeth",
+              "document": "musique/dev/2hop__761291_87295/3",
+              "score": -1.0835355997085572,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.268,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 1.9506,
+      "profile": {
+        "retrieval": 0.2679,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Queen dowager Clarisse Renaldi",
+      "expected_hops": [
+        "Julie Andrews",
+        "Queen dowager Clarisse Renaldi"
+      ],
+      "expected_paragraphs": [
+        17,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "question_id": "2hop__613779_55984",
+      "question": "Who wrote the song \"The Story\" that is sung by the performer of \"That Wasn't Me\"?",
+      "answer": "Phil Hanseroth",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__613779_55984/16"
+      ],
+      "hops": [
+        {
+          "question": "That Wasn't Me >> performer",
+          "answer": "Brandi Carlile",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__613779_55984/13",
+            "musique/dev/2hop__613779_55984/5_chunk_0",
+            "musique/dev/2hop__613779_55984/1",
+            "musique/dev/2hop__613779_55984/11",
+            "musique/dev/2hop__613779_55984/5_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__613779_55984/13"
+          ],
+          "confidence": 0.278865759447217,
+          "candidates": [
+            {
+              "answer": "Brandi Carlile",
+              "document": "musique/dev/2hop__613779_55984/13",
+              "score": 0.278865759447217,
+              "entailment": null
+            },
+            {
+              "answer": "Patsy Swayze",
+              "document": "musique/dev/2hop__613779_55984/5_chunk_0",
+              "score": 0.012302690744400019,
+              "entailment": null
+            },
+            {
+              "answer": "Godsmack",
+              "document": "musique/dev/2hop__613779_55984/11",
+              "score": -0.16919395625591277,
+              "entailment": null
+            },
+            {
+              "answer": "Swayze",
+              "document": "musique/dev/2hop__613779_55984/5_chunk_1",
+              "score": -0.5352197909355163,
+              "entailment": null
+            },
+            {
+              "answer": "Fox",
+              "document": "musique/dev/2hop__613779_55984/1",
+              "score": -2.0116693019866942,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "who wrote the song the story sung by Brandi Carlile",
+          "answer": "Phil Hanseroth",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__613779_55984/16",
+            "musique/dev/2hop__613779_55984/13",
+            "musique/dev/2hop__613779_55984/17",
+            "musique/dev/2hop__613779_55984/8",
+            "musique/dev/2hop__613779_55984/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__613779_55984/16"
+          ],
+          "confidence": 0.2971379863563925,
+          "candidates": [
+            {
+              "answer": "Phil Hanseroth",
+              "document": "musique/dev/2hop__613779_55984/16",
+              "score": 0.2971379863563925,
+              "entailment": null
+            },
+            {
+              "answer": "Dan Fogelberg",
+              "document": "musique/dev/2hop__613779_55984/17",
+              "score": 0.0987965547479689,
+              "entailment": null
+            },
+            {
+              "answer": "Irving Berlin",
+              "document": "musique/dev/2hop__613779_55984/8",
+              "score": 0.06069662123918533,
+              "entailment": null
+            },
+            {
+              "answer": "Neil Diamond",
+              "document": "musique/dev/2hop__613779_55984/14",
+              "score": 0.014511139541864393,
+              "entailment": null
+            },
+            {
+              "answer": "Carlile",
+              "document": "musique/dev/2hop__613779_55984/13",
+              "score": -0.7302327513694763,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.2941,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.076,
+      "profile": {
+        "retrieval": 0.294,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Phil Hanseroth",
+      "expected_hops": [
+        "Brandi Carlile",
+        "Phil Hanseroth"
+      ],
+      "expected_paragraphs": [
+        13,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__832795_350510",
+      "question": "What group was the performer of Be the One a member of?",
+      "answer": "The Jackson 5",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__832795_350510/17"
+      ],
+      "hops": [
+        {
+          "question": "Be the One >> performer",
+          "answer": "Jackie Jackson",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__832795_350510/8",
+            "musique/dev/2hop__832795_350510/1",
+            "musique/dev/2hop__832795_350510/0",
+            "musique/dev/2hop__832795_350510/6",
+            "musique/dev/2hop__832795_350510/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__832795_350510/8"
+          ],
+          "confidence": -0.0320770561695099,
+          "candidates": [
+            {
+              "answer": "Jackie Jackson",
+              "document": "musique/dev/2hop__832795_350510/8",
+              "score": -0.0320770561695099,
+              "entailment": null
+            },
+            {
+              "answer": "Clyde McPhatter",
+              "document": "musique/dev/2hop__832795_350510/1",
+              "score": -0.03958504498004914,
+              "entailment": null
+            },
+            {
+              "answer": "Gustaf Fröding",
+              "document": "musique/dev/2hop__832795_350510/16",
+              "score": -0.05578822135925293,
+              "entailment": null
+            },
+            {
+              "answer": "Leslie Feist",
+              "document": "musique/dev/2hop__832795_350510/0",
+              "score": -0.44378783702850344,
+              "entailment": null
+            },
+            {
+              "answer": "Eagles",
+              "document": "musique/dev/2hop__832795_350510/6",
+              "score": -0.9359413862228394,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Jackie Jackson >> member of",
+          "answer": "The Jackson 5",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__832795_350510/17",
+            "musique/dev/2hop__832795_350510/8",
+            "musique/dev/2hop__832795_350510/19",
+            "musique/dev/2hop__832795_350510/0",
+            "musique/dev/2hop__832795_350510/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__832795_350510/17"
+          ],
+          "confidence": 0.14171648323535918,
+          "candidates": [
+            {
+              "answer": "The Jackson 5",
+              "document": "musique/dev/2hop__832795_350510/17",
+              "score": 0.14171648323535918,
+              "entailment": null
+            },
+            {
+              "answer": "Broken Social Scene",
+              "document": "musique/dev/2hop__832795_350510/0",
+              "score": 0.06373309511691332,
+              "entailment": null
+            },
+            {
+              "answer": "The Peter Pan Players",
+              "document": "musique/dev/2hop__832795_350510/19",
+              "score": 0.002874037623405448,
+              "entailment": null
+            },
+            {
+              "answer": "Be the One",
+              "document": "musique/dev/2hop__832795_350510/8",
+              "score": -0.36360410451889036,
+              "entailment": null
+            },
+            {
+              "answer": "The Hollies",
+              "document": "musique/dev/2hop__832795_350510/1",
+              "score": -0.5205845856666564,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.278,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.0857,
+      "profile": {
+        "retrieval": 0.2779,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Jackson 5",
+      "expected_hops": [
+        "Jackie Jackson",
+        "Jackson 5"
+      ],
+      "expected_paragraphs": [
+        8,
+        17
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__80375_90181",
+      "question": "what is the deepest part of the ocean off the east coast of the united states?",
+      "answer": "Mariana Trench",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__80375_90181/13"
+      ],
+      "hops": [
+        {
+          "question": "what ocean is off the east coast of the united states",
+          "answer": "North Atlantic Ocean",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__80375_90181/3",
+            "musique/dev/2hop__80375_90181/16",
+            "musique/dev/2hop__80375_90181/10",
+            "musique/dev/2hop__80375_90181/19",
+            "musique/dev/2hop__80375_90181/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__80375_90181/3"
+          ],
+          "confidence": -0.04694993495941163,
+          "candidates": [
+            {
+              "answer": "North Atlantic Ocean",
+              "document": "musique/dev/2hop__80375_90181/3",
+              "score": -0.04694993495941163,
+              "entailment": null
+            },
+            {
+              "answer": "Pacific Ocean",
+              "document": "musique/dev/2hop__80375_90181/16",
+              "score": -0.13454768657684327,
+              "entailment": null
+            },
+            {
+              "answer": "Gulf Coast",
+              "document": "musique/dev/2hop__80375_90181/19",
+              "score": -0.6037161827087403,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "what is the deepest part of North Atlantic Ocean",
+          "answer": "Mariana Trench",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__80375_90181/13",
+            "musique/dev/2hop__80375_90181/4",
+            "musique/dev/2hop__80375_90181/1",
+            "musique/dev/2hop__80375_90181/12",
+            "musique/dev/2hop__80375_90181/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__80375_90181/13"
+          ],
+          "confidence": 0.2614168256521225,
+          "candidates": [
+            {
+              "answer": "Mariana Trench",
+              "document": "musique/dev/2hop__80375_90181/13",
+              "score": 0.2614168256521225,
+              "entailment": null
+            },
+            {
+              "answer": "Milwaukee Deep",
+              "document": "musique/dev/2hop__80375_90181/12",
+              "score": 0.052679399773478505,
+              "entailment": null
+            },
+            {
+              "answer": "The East Coast of the United States",
+              "document": "musique/dev/2hop__80375_90181/3",
+              "score": -0.20733964681625366,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.3602,
+      "retrieval_calls": 2,
+      "candidate_cache_hits": 2,
+      "reused_generation_seconds": 2.3362,
+      "profile": {
+        "retrieval": 0.3601,
+        "generation": 0.0,
+        "verification": 0.0
+      },
+      "expected_answer": "Milwaukee Deep",
+      "expected_hops": [
+        "the Atlantic Ocean",
+        "Milwaukee Deep"
+      ],
+      "expected_paragraphs": [
+        3,
+        12
+      ],
+      "support_rank": [
+        1,
+        4
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "selected": "target_prompt_base",
+  "development_scores": {
+    "subject_order": [
+      6,
+      6,
+      0.26065,
+      -0.32
+    ],
+    "subject_window": [
+      6,
+      6,
+      0.26065,
+      -0.334
+    ],
+    "target_prompt": [
+      6,
+      6,
+      0.25284,
+      -0.846
+    ],
+    "target_prompt_base": [
+      9,
+      7,
+      0.29688,
+      -2.375
+    ]
+  },
+  "rule": "Among the experimental methods, rank by final EM, chain EM, token F1, then lower median time.",
+  "source_sha256": "5221c8a3ca44097e46552a3b8008652c7c8ba45e9116f9fe00f4fc9d5b9418ee"
+}

@@ -1,6 +1,5 @@
 
 # EXIT404 - Self Correction
-# Reuses the correction workflow from Notebook 09
 
 def run_self_correction(state, retrieve_fn, evaluate_fn, refine_fn):
     state = state.copy()
@@ -9,10 +8,10 @@ def run_self_correction(state, retrieve_fn, evaluate_fn, refine_fn):
     state["max_retries"] = min(state.get("max_retries", 3), 3)
     state["refined_query"] = state["query"]
     state["retrieved_documents"] = []
-    state.setdefault("execution_trace", [])
+    state["execution_trace"] = []
 
     while True:
-        # Retrieve clues
+        # Retrieve evidence
         documents = retrieve_fn(state["refined_query"], state)
 
         # Keep unique documents
@@ -23,20 +22,16 @@ def run_self_correction(state, retrieve_fn, evaluate_fn, refine_fn):
 
         state["execution_trace"].append("Retrieval")
 
-        # Evaluate the retrieved evidence
+        # Evaluate evidence
         result = evaluate_fn(state["retrieved_documents"], state)
         state["evaluation_result"] = result
         state["execution_trace"].append("Evaluation")
 
-        # Stop when evidence is sufficient
-        if result["is_sufficient"]:
+        # Stop if evidence is sufficient or retry limit reached
+        if result["passed"] or state["retry_count"] >= state["max_retries"]:
             break
 
-        # Stop after 3 retries
-        if state["retry_count"] >= state["max_retries"]:
-            break
-
-        # Refine the query and retry
+        # Refine the query and try again
         state["refined_query"] = refine_fn(
             state["query"],
             result["missing_information"]

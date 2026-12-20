@@ -1,0 +1,138 @@
+{
+  "dev": {
+    "base_context": {
+      "both_annotated_passages_cited": 14,
+      "final_misses_with_complete_retrieved_evidence": 16
+    },
+    "baseline": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 12
+    },
+    "beam": {
+      "both_annotated_passages_cited": 18,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "context2": {
+      "both_annotated_passages_cited": 4,
+      "final_misses_with_complete_retrieved_evidence": 15
+    },
+    "cross12": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 12
+    },
+    "cross5": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 12
+    },
+    "cross_rank": {
+      "both_annotated_passages_cited": 18,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "cross_second": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "dense10": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 14
+    },
+    "dense15": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 17
+    },
+    "dense20": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 22
+    },
+    "dense3": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 12
+    },
+    "dense_rank": {
+      "both_annotated_passages_cited": 18,
+      "final_misses_with_complete_retrieved_evidence": 11
+    },
+    "distil": {
+      "both_annotated_passages_cited": 6,
+      "final_misses_with_complete_retrieved_evidence": 16
+    },
+    "e5": {
+      "both_annotated_passages_cited": 24,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "ensemble": {
+      "both_annotated_passages_cited": 16,
+      "final_misses_with_complete_retrieved_evidence": 15
+    },
+    "fusion": {
+      "both_annotated_passages_cited": 26,
+      "final_misses_with_complete_retrieved_evidence": 14
+    },
+    "hybrid": {
+      "both_annotated_passages_cited": 21,
+      "final_misses_with_complete_retrieved_evidence": 15
+    },
+    "joint": {
+      "both_annotated_passages_cited": 18,
+      "final_misses_with_complete_retrieved_evidence": 17
+    },
+    "learned": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 12
+    },
+    "multiquery": {
+      "both_annotated_passages_cited": 25,
+      "final_misses_with_complete_retrieved_evidence": 14
+    },
+    "multiquery_second": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 14
+    },
+    "nli": {
+      "both_annotated_passages_cited": 17,
+      "final_misses_with_complete_retrieved_evidence": 12
+    },
+    "passage_ranker": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 12
+    },
+    "retry": {
+      "both_annotated_passages_cited": 18,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "rewrite_rank": {
+      "both_annotated_passages_cited": 17,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "titles": {
+      "both_annotated_passages_cited": 23,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "tuned": {
+      "both_annotated_passages_cited": 19,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "typed": {
+      "both_annotated_passages_cited": 18,
+      "final_misses_with_complete_retrieved_evidence": 13
+    },
+    "windows": {
+      "both_annotated_passages_cited": 16,
+      "final_misses_with_complete_retrieved_evidence": 13
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "both_annotated_passages_cited": 32,
+      "final_misses_with_complete_retrieved_evidence": 39
+    },
+    "cross5": {
+      "both_annotated_passages_cited": 41,
+      "final_misses_with_complete_retrieved_evidence": 41
+    },
+    "multiquery": {
+      "both_annotated_passages_cited": 42,
+      "final_misses_with_complete_retrieved_evidence": 36
+    }
+  }
+}

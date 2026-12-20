@@ -1,0 +1,133 @@
+{
+  "kernel": "Python (EXIT404)",
+  "live_api_calls": "disabled",
+  "results": [
+    {
+      "notebook": "01_EscapeBench_Exploration.ipynb",
+      "status": "pass",
+      "code_cells": 21,
+      "seconds": 25.3
+    },
+    {
+      "notebook": "02_AgentEscapeBench_Exploration.ipynb",
+      "status": "pass",
+      "code_cells": 19,
+      "seconds": 20.7
+    },
+    {
+      "notebook": "03_MuSiQue_Exploration.ipynb",
+      "status": "pass",
+      "code_cells": 17,
+      "seconds": 54.8
+    },
+    {
+      "notebook": "04_Data_Preprocessing.ipynb",
+      "status": "pass",
+      "code_cells": 17,
+      "seconds": 42.0
+    },
+    {
+      "notebook": "05_Dataset_Integration.ipynb",
+      "status": "pass",
+      "code_cells": 34,
+      "seconds": 243.1
+    },
+    {
+      "notebook": "06_Embeddings_VectorStore.ipynb",
+      "status": "pass",
+      "code_cells": 52,
+      "seconds": 265.6
+    },
+    {
+      "notebook": "06b_Notebook_Data_API.ipynb",
+      "status": "pass",
+      "code_cells": 2,
+      "seconds": 23.9
+    },
+    {
+      "notebook": "07_Traditional_RAG (1).ipynb",
+      "status": "pass_offline",
+      "code_cells": 26,
+      "seconds": 136.2,
+      "note": "Live Groq generation skipped; retrieval and local vector-store checks ran."
+    },
+    {
+      "notebook": "08_Agentic_RAG_LangGraph.ipynb",
+      "status": "pass_offline",
+      "code_cells": 71,
+      "seconds": 26.4,
+      "note": "Live Groq calls skipped; local state, routing, retrieval, and graph structure checks ran."
+    },
+    {
+      "notebook": "09_Self_Correction.ipynb",
+      "status": "pass",
+      "code_cells": 42,
+      "seconds": 67.6
+    },
+    {
+      "notebook": "10_Multi_Hop_Reasoning.ipynb",
+      "status": "pass",
+      "code_cells": 47,
+      "seconds": 411.9
+    },
+    {
+      "notebook": "11_Game_Engine.ipynb",
+      "status": "pass",
+      "code_cells": 14,
+      "seconds": 17.7
+    },
+    {
+      "notebook": "12_HITL_Checkpointing.ipynb",
+      "status": "pass",
+      "code_cells": 10,
+      "seconds": 16.8
+    },
+    {
+      "notebook": "13_Evaluation_Benchmarking.ipynb",
+      "status": "pass",
+      "code_cells": 9,
+      "seconds": 55.1
+    },
+    {
+      "notebook": "14_Performance_Analysis.ipynb",
+      "status": "pass",
+      "code_cells": 13,
+      "seconds": 29.1
+    },
+    {
+      "notebook": "15_PEFT_LoRA_Reranker.ipynb",
+      "status": "pass_practical",
+      "code_cells": 7,
+      "seconds": 20.0,
+      "note": "Loaded saved 96/96 practical metrics and adapter without retraining; deterministic inference and save files verified."
+    }
+  ],
+  "final_handoff_checks": [
+    {
+      "notebook": "10_Multi_Hop_Reasoning.ipynb",
+      "check": "PEFT handoff cell",
+      "status": "pass",
+      "seconds": 15.6,
+      "note": "Loaded practical adapter and generated a sample prediction; no training."
+    },
+    {
+      "notebook": "15_PEFT_LoRA_Reranker.ipynb",
+      "check": "all code cells",
+      "status": "pass",
+      "seconds": 20.0,
+      "note": "Loaded practical report/adapter and verified deterministic inference; no training."
+    },
+    {
+      "notebook": "10_Multi_Hop_Reasoning.ipynb",
+      "check": "all code cell syntax",
+      "status": "pass",
+      "code_cells": 47
+    },
+    {
+      "notebook": "15_PEFT_LoRA_Reranker.ipynb",
+      "check": "all code cell syntax",
+      "status": "pass",
+      "code_cells": 7
+    }
+  ]
+}

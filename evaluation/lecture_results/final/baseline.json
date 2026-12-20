@@ -1,0 +1,4339 @@
+{
+  "summary": {
+    "total": 64,
+    "counts": {
+      "hop_1_em": 29,
+      "hop_2_em": 13,
+      "final_em": 14,
+      "legacy_final_em": 13,
+      "correct_chain": 9,
+      "hop_1_evidence": 58,
+      "hop_2_evidence": 47,
+      "complete_evidence": 46,
+      "completion": 64,
+      "hop_1_wrong_hop_2_wrong": 31,
+      "hop_1_correct_hop_2_wrong": 20,
+      "hop_1_wrong_final_correct": 5,
+      "both_passages_final_wrong": 33,
+      "literal_in_retrieved": 63,
+      "literal_in_citation": 63
+    },
+    "returned_at_1": 1,
+    "precision_at_1": 0.73438,
+    "recall_at_1": 0.36719,
+    "returned_at_3": 3,
+    "precision_at_3": 0.47396,
+    "recall_at_3": 0.71094,
+    "returned_at_5": 5,
+    "precision_at_5": 0.3125,
+    "recall_at_5": 0.78125,
+    "returned_at_10": 7.9375,
+    "precision_at_10": 0.21687,
+    "recall_at_10": 0.84375,
+    "token_precision": 0.40328,
+    "token_recall": 0.35664,
+    "token_f1": 0.36316,
+    "mrr": 0.82474,
+    "mean_seconds": 0.38,
+    "median_seconds": 0.321,
+    "first_errors": {
+      "hop 1: support absent": 4,
+      "hop 1: different passage selected": 12,
+      "hop 1: wrong answer from annotated passage": 14,
+      "hop 2: different passage selected": 9,
+      "final match": 14,
+      "hop 2: support absent": 2,
+      "hop 2: wrong answer from annotated passage": 9
+    }
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__83800_747874",
+      "question": "Who's the sibling of the player who won the men's wimbledon championship 2016?",
+      "answer": "Gordon Reid",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who won the men's wimbledon championship 2016",
+          "answer": "Roger Federer Runner",
+          "retrieved": [
+            "musique/dev/2hop__83800_747874/15",
+            "musique/dev/2hop__83800_747874/1_chunk_0",
+            "musique/dev/2hop__83800_747874/4",
+            "musique/dev/2hop__83800_747874/10",
+            "musique/dev/2hop__83800_747874/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__83800_747874/15"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Roger Federer Runner >> sibling",
+          "answer": "Gordon Reid",
+          "retrieved": [
+            "musique/dev/2hop__83800_747874/15",
+            "musique/dev/2hop__83800_747874/5",
+            "musique/dev/2hop__83800_747874/1_chunk_1",
+            "musique/dev/2hop__83800_747874/2",
+            "musique/dev/2hop__83800_747874/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__83800_747874/1_chunk_1"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.6829,
+      "final_sources": [
+        "musique/dev/2hop__83800_747874/1_chunk_1"
+      ],
+      "expected_answer": "Jamie Murray",
+      "expected_hops": [
+        "Andy Murray",
+        "Jamie Murray"
+      ],
+      "expected_paragraphs": [
+        16,
+        8
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__848156_130869",
+      "question": "What state contains the place where Fatata te Miti is displayed?",
+      "answer": "Veracruz",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Fatata te Miti >> location",
+          "answer": "La Perla",
+          "retrieved": [
+            "musique/dev/2hop__848156_130869/1",
+            "musique/dev/2hop__848156_130869/11",
+            "musique/dev/2hop__848156_130869/2",
+            "musique/dev/2hop__848156_130869/12",
+            "musique/dev/2hop__848156_130869/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__848156_130869/11"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What state is La Perla located?",
+          "answer": "Veracruz",
+          "retrieved": [
+            "musique/dev/2hop__848156_130869/11",
+            "musique/dev/2hop__848156_130869/2",
+            "musique/dev/2hop__848156_130869/9",
+            "musique/dev/2hop__848156_130869/1",
+            "musique/dev/2hop__848156_130869/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__848156_130869/11"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.433,
+      "final_sources": [
+        "musique/dev/2hop__848156_130869/11"
+      ],
+      "expected_answer": "Washington, D.C.",
+      "expected_hops": [
+        "National Gallery of Art",
+        "Washington, D.C."
+      ],
+      "expected_paragraphs": [
+        1,
+        7
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__24697_634490",
+      "question": "Who is the sibling of Shu Yu from the Chinese capital that Kanmu modeled his government after?",
+      "answer": "Ang Lee",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Kanmu modeled his government after what Chinese capital?",
+          "answer": "Taika-Taih",
+          "retrieved": [
+            "musique/dev/2hop__24697_634490/17_chunk_1",
+            "musique/dev/2hop__24697_634490/17_chunk_0",
+            "musique/dev/2hop__24697_634490/12",
+            "musique/dev/2hop__24697_634490/19",
+            "musique/dev/2hop__24697_634490/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__24697_634490/17_chunk_1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Shu Yu of Taika-Taih >> sibling",
+          "answer": "Ang Lee",
+          "retrieved": [
+            "musique/dev/2hop__24697_634490/7",
+            "musique/dev/2hop__24697_634490/14",
+            "musique/dev/2hop__24697_634490/10",
+            "musique/dev/2hop__24697_634490/2",
+            "musique/dev/2hop__24697_634490/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__24697_634490/10"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.6958,
+      "final_sources": [
+        "musique/dev/2hop__24697_634490/10"
+      ],
+      "expected_answer": "King Cheng of Zhou",
+      "expected_hops": [
+        "Tang",
+        "King Cheng of Zhou"
+      ],
+      "expected_paragraphs": [
+        17,
+        18
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__394720_120259",
+      "question": "When was the kingdom that Heptarchy was part of abolished?",
+      "answer": "757–796",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Heptarchy >> has part",
+          "answer": "Mercia",
+          "retrieved": [
+            "musique/dev/2hop__394720_120259/17",
+            "musique/dev/2hop__394720_120259/12",
+            "musique/dev/2hop__394720_120259/13",
+            "musique/dev/2hop__394720_120259/6",
+            "musique/dev/2hop__394720_120259/11_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__394720_120259/17"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "When was Mercia abolished?",
+          "answer": "757–796",
+          "retrieved": [
+            "musique/dev/2hop__394720_120259/17",
+            "musique/dev/2hop__394720_120259/9",
+            "musique/dev/2hop__394720_120259/13",
+            "musique/dev/2hop__394720_120259/16",
+            "musique/dev/2hop__394720_120259/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__394720_120259/17"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3014,
+      "final_sources": [
+        "musique/dev/2hop__394720_120259/17"
+      ],
+      "expected_answer": "918",
+      "expected_hops": [
+        "Mercia",
+        "918"
+      ],
+      "expected_paragraphs": [
+        17,
+        19
+      ],
+      "support_rank": [
+        1,
+        5
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__53433_59035",
+      "question": "The beautiful country used as a backdrop for the movie The Lord of the Rings was founded on what date?",
+      "answer": "1840",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "where did lord of the rings get filmed",
+          "answer": "Howard Shore",
+          "retrieved": [
+            "musique/dev/2hop__53433_59035/4_chunk_0",
+            "musique/dev/2hop__53433_59035/0",
+            "musique/dev/2hop__53433_59035/8",
+            "musique/dev/2hop__53433_59035/6",
+            "musique/dev/2hop__53433_59035/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__53433_59035/4_chunk_0"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "when was Howard Shore founded as a country",
+          "answer": "1840",
+          "retrieved": [
+            "musique/dev/2hop__53433_59035/11",
+            "musique/dev/2hop__53433_59035/8",
+            "musique/dev/2hop__53433_59035/6",
+            "musique/dev/2hop__53433_59035/18",
+            "musique/dev/2hop__53433_59035/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__53433_59035/11"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3117,
+      "final_sources": [
+        "musique/dev/2hop__53433_59035/11"
+      ],
+      "expected_answer": "6 February 1840",
+      "expected_hops": [
+        "New Zealand",
+        "6 February 1840"
+      ],
+      "expected_paragraphs": [
+        2,
+        11
+      ],
+      "support_rank": [
+        null,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__39420_39345",
+      "question": "When did the president of Notre Dame in 2012 begin his tenure?",
+      "answer": "1987",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who was the president of Notre Dame in 2012?",
+          "answer": "Edward Aloysius Malloy",
+          "retrieved": [
+            "musique/dev/2hop__39420_39345/4",
+            "musique/dev/2hop__39420_39345/7",
+            "musique/dev/2hop__39420_39345/18",
+            "musique/dev/2hop__39420_39345/10",
+            "musique/dev/2hop__39420_39345/5_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__39420_39345/4"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "When did Edward Aloysius Malloy become the president of Notre Dame?",
+          "answer": "1987",
+          "retrieved": [
+            "musique/dev/2hop__39420_39345/4",
+            "musique/dev/2hop__39420_39345/7",
+            "musique/dev/2hop__39420_39345/0",
+            "musique/dev/2hop__39420_39345/14",
+            "musique/dev/2hop__39420_39345/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__39420_39345/4"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3429,
+      "final_sources": [
+        "musique/dev/2hop__39420_39345/4"
+      ],
+      "expected_answer": "2005",
+      "expected_hops": [
+        "John Jenkins",
+        "2005"
+      ],
+      "expected_paragraphs": [
+        18,
+        7
+      ],
+      "support_rank": [
+        3,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__103889_86452",
+      "question": "When did Burma change its name to the country of origin of Zaw Win Thet, that he represented at the 2012 Olympics?",
+      "answer": "1989",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where was Zaw Win Thet from?",
+          "answer": "Myanmar",
+          "retrieved": [
+            "musique/dev/2hop__103889_86452/13",
+            "musique/dev/2hop__103889_86452/15",
+            "musique/dev/2hop__103889_86452/8",
+            "musique/dev/2hop__103889_86452/19",
+            "musique/dev/2hop__103889_86452/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__103889_86452/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "when did burma change its name to Myanmar",
+          "answer": "1989",
+          "retrieved": [
+            "musique/dev/2hop__103889_86452/17",
+            "musique/dev/2hop__103889_86452/12",
+            "musique/dev/2hop__103889_86452/14",
+            "musique/dev/2hop__103889_86452/2",
+            "musique/dev/2hop__103889_86452/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__103889_86452/17"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2097,
+      "final_sources": [
+        "musique/dev/2hop__103889_86452/17"
+      ],
+      "expected_answer": "1989",
+      "expected_hops": [
+        "Myanmar",
+        "1989"
+      ],
+      "expected_paragraphs": [
+        13,
+        17
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__412633_15781",
+      "question": "Who, along with the author of An Essay on the History of Civil Society, criticized the idea of social contract theorists?",
+      "answer": "David Hume",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "An Essay on the History of Civil Society >> author",
+          "answer": "Adam Ferguson",
+          "retrieved": [
+            "musique/dev/2hop__412633_15781/14",
+            "musique/dev/2hop__412633_15781/3",
+            "musique/dev/2hop__412633_15781/8",
+            "musique/dev/2hop__412633_15781/4_chunk_0",
+            "musique/dev/2hop__412633_15781/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__412633_15781/14"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Who, along with Adam Ferguson , criticized the idea of social contract theorists?",
+          "answer": "David Hume",
+          "retrieved": [
+            "musique/dev/2hop__412633_15781/3",
+            "musique/dev/2hop__412633_15781/14",
+            "musique/dev/2hop__412633_15781/8",
+            "musique/dev/2hop__412633_15781/9",
+            "musique/dev/2hop__412633_15781/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__412633_15781/3"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3111,
+      "final_sources": [
+        "musique/dev/2hop__412633_15781/3"
+      ],
+      "expected_answer": "David Hume",
+      "expected_hops": [
+        "Adam Ferguson",
+        "David Hume"
+      ],
+      "expected_paragraphs": [
+        14,
+        3
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__59612_42429",
+      "question": "When did the French and Indian War end on the continent where London Broil comes from?",
+      "answer": "1754–1763",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "where does the london broil cut come from",
+          "answer": "North American",
+          "retrieved": [
+            "musique/dev/2hop__59612_42429/10",
+            "musique/dev/2hop__59612_42429/14",
+            "musique/dev/2hop__59612_42429/2",
+            "musique/dev/2hop__59612_42429/7",
+            "musique/dev/2hop__59612_42429/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__59612_42429/10"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "When did the North American French and Indian War end?",
+          "answer": "1754–1763",
+          "retrieved": [
+            "musique/dev/2hop__59612_42429/6",
+            "musique/dev/2hop__59612_42429/3",
+            "musique/dev/2hop__59612_42429/9",
+            "musique/dev/2hop__59612_42429/17",
+            "musique/dev/2hop__59612_42429/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__59612_42429/6"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3024,
+      "final_sources": [
+        "musique/dev/2hop__59612_42429/6"
+      ],
+      "expected_answer": "10 February 1763",
+      "expected_hops": [
+        "North American",
+        "10 February 1763"
+      ],
+      "expected_paragraphs": [
+        10,
+        11
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__785711_73244",
+      "question": "Where is the origin of the river Augrabies Falls is part of?",
+      "answer": "Northern Cape province",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Augrabies Falls >> part of",
+          "answer": "South Africa",
+          "retrieved": [
+            "musique/dev/2hop__785711_73244/15",
+            "musique/dev/2hop__785711_73244/17",
+            "musique/dev/2hop__785711_73244/7",
+            "musique/dev/2hop__785711_73244/1",
+            "musique/dev/2hop__785711_73244/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__785711_73244/15"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "where is the origin of South Africa",
+          "answer": "Northern Cape province",
+          "retrieved": [
+            "musique/dev/2hop__785711_73244/15",
+            "musique/dev/2hop__785711_73244/7",
+            "musique/dev/2hop__785711_73244/17",
+            "musique/dev/2hop__785711_73244/16",
+            "musique/dev/2hop__785711_73244/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__785711_73244/15"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2282,
+      "final_sources": [
+        "musique/dev/2hop__785711_73244/15"
+      ],
+      "expected_answer": "Thaba Putsoa",
+      "expected_hops": [
+        "Orange River",
+        "Thaba Putsoa"
+      ],
+      "expected_paragraphs": [
+        15,
+        7
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__20268_42014",
+      "question": "How many members in the seats of the organization that enacted the Directory of Public Worship into law are members of the Scottish Government?",
+      "answer": "131",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Which government enacted the Directory of Public Worship teachings into law?",
+          "answer": "Scottish Parliament",
+          "retrieved": [
+            "musique/dev/2hop__20268_42014/1",
+            "musique/dev/2hop__20268_42014/15",
+            "musique/dev/2hop__20268_42014/5_chunk_1",
+            "musique/dev/2hop__20268_42014/18",
+            "musique/dev/2hop__20268_42014/5_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__20268_42014/1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "How many members in the seats of Scottish Parliament are members of the Scottish Government?",
+          "answer": "131",
+          "retrieved": [
+            "musique/dev/2hop__20268_42014/8_chunk_0",
+            "musique/dev/2hop__20268_42014/10",
+            "musique/dev/2hop__20268_42014/16",
+            "musique/dev/2hop__20268_42014/12",
+            "musique/dev/2hop__20268_42014/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__20268_42014/8_chunk_0"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.301,
+      "final_sources": [
+        "musique/dev/2hop__20268_42014/8_chunk_0"
+      ],
+      "expected_answer": "2",
+      "expected_hops": [
+        "Scottish Parliament",
+        "2"
+      ],
+      "expected_paragraphs": [
+        1,
+        8
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__269076_449113",
+      "question": "Where is the headquarters of the operator of Operation Entebbe?",
+      "answer": "China United Airlines Co., Ltd.",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Operation Entebbe >> operator",
+          "answer": "Israeli",
+          "retrieved": [
+            "musique/dev/2hop__269076_449113/8",
+            "musique/dev/2hop__269076_449113/0",
+            "musique/dev/2hop__269076_449113/17",
+            "musique/dev/2hop__269076_449113/5",
+            "musique/dev/2hop__269076_449113/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__269076_449113/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Israeli >> headquarters location",
+          "answer": "China United Airlines Co., Ltd.",
+          "retrieved": [
+            "musique/dev/2hop__269076_449113/12",
+            "musique/dev/2hop__269076_449113/16",
+            "musique/dev/2hop__269076_449113/11",
+            "musique/dev/2hop__269076_449113/3",
+            "musique/dev/2hop__269076_449113/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__269076_449113/12"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3457,
+      "final_sources": [
+        "musique/dev/2hop__269076_449113/12"
+      ],
+      "expected_answer": "Paris-Charles de Gaulle Airport",
+      "expected_hops": [
+        "Air France",
+        "Paris-Charles de Gaulle Airport"
+      ],
+      "expected_paragraphs": [
+        8,
+        0
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__156700_73244",
+      "question": "Where is the origin of the river that Kraai River is a tributary of?",
+      "answer": "Lake Makar",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is Kraai River a tributary of?",
+          "answer": "Pyasina River",
+          "retrieved": [
+            "musique/dev/2hop__156700_73244/14",
+            "musique/dev/2hop__156700_73244/5",
+            "musique/dev/2hop__156700_73244/10",
+            "musique/dev/2hop__156700_73244/13",
+            "musique/dev/2hop__156700_73244/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__156700_73244/5"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "where is the origin of Pyasina River",
+          "answer": "Lake Makar",
+          "retrieved": [
+            "musique/dev/2hop__156700_73244/5",
+            "musique/dev/2hop__156700_73244/7",
+            "musique/dev/2hop__156700_73244/15",
+            "musique/dev/2hop__156700_73244/10",
+            "musique/dev/2hop__156700_73244/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__156700_73244/5"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.4517,
+      "final_sources": [
+        "musique/dev/2hop__156700_73244/5"
+      ],
+      "expected_answer": "Thaba Putsoa",
+      "expected_hops": [
+        "Orange River",
+        "Thaba Putsoa"
+      ],
+      "expected_paragraphs": [
+        14,
+        17
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__67956_463572",
+      "question": "What record label does the artist who sang you belong to me belong to?",
+      "answer": "Epic Records",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who sang the song you belong to me",
+          "answer": "Jessica Simpson",
+          "retrieved": [
+            "musique/dev/2hop__67956_463572/5",
+            "musique/dev/2hop__67956_463572/13",
+            "musique/dev/2hop__67956_463572/7",
+            "musique/dev/2hop__67956_463572/14",
+            "musique/dev/2hop__67956_463572/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__67956_463572/5"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Jessica Simpson >> record label",
+          "answer": "Epic Records",
+          "retrieved": [
+            "musique/dev/2hop__67956_463572/5",
+            "musique/dev/2hop__67956_463572/3",
+            "musique/dev/2hop__67956_463572/10",
+            "musique/dev/2hop__67956_463572/17",
+            "musique/dev/2hop__67956_463572/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__67956_463572/5"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2606,
+      "final_sources": [
+        "musique/dev/2hop__67956_463572/5"
+      ],
+      "expected_answer": "MGM Records",
+      "expected_hops": [
+        "Joni James",
+        "MGM Records"
+      ],
+      "expected_paragraphs": [
+        10,
+        16
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__86458_20273",
+      "question": "In what year did the founder of the Presbyterian Church die?",
+      "answer": "16th century",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who was the founder of the presbyterian church",
+          "answer": "John Calvin",
+          "retrieved": [
+            "musique/dev/2hop__86458_20273/18",
+            "musique/dev/2hop__86458_20273/11",
+            "musique/dev/2hop__86458_20273/7_chunk_0",
+            "musique/dev/2hop__86458_20273/3_chunk_0",
+            "musique/dev/2hop__86458_20273/3_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__86458_20273/7_chunk_0"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What year did John Calvin past away?",
+          "answer": "16th century",
+          "retrieved": [
+            "musique/dev/2hop__86458_20273/14_chunk_0",
+            "musique/dev/2hop__86458_20273/7_chunk_0",
+            "musique/dev/2hop__86458_20273/15_chunk_0",
+            "musique/dev/2hop__86458_20273/3_chunk_1",
+            "musique/dev/2hop__86458_20273/15_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__86458_20273/14_chunk_0"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.6927,
+      "final_sources": [
+        "musique/dev/2hop__86458_20273/14_chunk_0"
+      ],
+      "expected_answer": "1572",
+      "expected_hops": [
+        "John Knox",
+        "1572"
+      ],
+      "expected_paragraphs": [
+        7,
+        15
+      ],
+      "support_rank": [
+        3,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__10017_18974",
+      "question": "Who led the military expedition in the province that borders Zhejiang to the south?",
+      "answer": "Chen Zheng",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Which province is Zhejiang bordered by to the south?",
+          "answer": "Fujian",
+          "retrieved": [
+            "musique/dev/2hop__10017_18974/4",
+            "musique/dev/2hop__10017_18974/18",
+            "musique/dev/2hop__10017_18974/14",
+            "musique/dev/2hop__10017_18974/10",
+            "musique/dev/2hop__10017_18974/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__10017_18974/4"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Who led the military expedition in Fujian ?",
+          "answer": "Chen Zheng",
+          "retrieved": [
+            "musique/dev/2hop__10017_18974/19",
+            "musique/dev/2hop__10017_18974/14",
+            "musique/dev/2hop__10017_18974/0",
+            "musique/dev/2hop__10017_18974/12",
+            "musique/dev/2hop__10017_18974/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__10017_18974/19"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3265,
+      "final_sources": [
+        "musique/dev/2hop__10017_18974/19"
+      ],
+      "expected_answer": "Chen Zheng",
+      "expected_hops": [
+        "Fujian",
+        "Chen Zheng"
+      ],
+      "expected_paragraphs": [
+        4,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__124932_278133",
+      "question": "Who was the father of Jujhar Singh's father?",
+      "answer": "Mata Jito",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who was the dad of Jujhar Singh?",
+          "answer": "Guru Gobind Singh",
+          "retrieved": [
+            "musique/dev/2hop__124932_278133/13",
+            "musique/dev/2hop__124932_278133/7_chunk_1",
+            "musique/dev/2hop__124932_278133/10",
+            "musique/dev/2hop__124932_278133/11_chunk_1",
+            "musique/dev/2hop__124932_278133/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__124932_278133/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Guru Gobind Singh >> father",
+          "answer": "Mata Jito",
+          "retrieved": [
+            "musique/dev/2hop__124932_278133/13",
+            "musique/dev/2hop__124932_278133/17",
+            "musique/dev/2hop__124932_278133/7_chunk_1",
+            "musique/dev/2hop__124932_278133/9",
+            "musique/dev/2hop__124932_278133/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__124932_278133/13"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2854,
+      "final_sources": [
+        "musique/dev/2hop__124932_278133/13"
+      ],
+      "expected_answer": "Guru Tegh Bahadur",
+      "expected_hops": [
+        "Guru Gobind Singh",
+        "Guru Tegh Bahadur"
+      ],
+      "expected_paragraphs": [
+        13,
+        17
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__10620_79092",
+      "question": "The volcano, named after the legendary King featured in Historia Regum Britanniae, last erupted when?",
+      "answer": "August 1907",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What legendary figure was featured in the Historia Regum Britanniae?",
+          "answer": "Peredurus",
+          "retrieved": [
+            "musique/dev/2hop__10620_79092/7",
+            "musique/dev/2hop__10620_79092/12",
+            "musique/dev/2hop__10620_79092/9",
+            "musique/dev/2hop__10620_79092/2",
+            "musique/dev/2hop__10620_79092/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__10620_79092/7"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "when was the last time Peredurus 's seat erupted",
+          "answer": "August 1907",
+          "retrieved": [
+            "musique/dev/2hop__10620_79092/3",
+            "musique/dev/2hop__10620_79092/7",
+            "musique/dev/2hop__10620_79092/11",
+            "musique/dev/2hop__10620_79092/19",
+            "musique/dev/2hop__10620_79092/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__10620_79092/3"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3234,
+      "final_sources": [
+        "musique/dev/2hop__10620_79092/3"
+      ],
+      "expected_answer": "lava samples have been dated at 341 to 335 million years old",
+      "expected_hops": [
+        "Arthur",
+        "lava samples have been dated at 341 to 335 million years old"
+      ],
+      "expected_paragraphs": [
+        12,
+        18
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__160092_80144",
+      "question": "In 1990, who became the president of the country that Germany invaded?",
+      "answer": "Adolf Hitler",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What country did Germany invade?",
+          "answer": "Poland",
+          "retrieved": [
+            "musique/dev/2hop__160092_80144/13_chunk_0",
+            "musique/dev/2hop__160092_80144/13_chunk_1",
+            "musique/dev/2hop__160092_80144/7",
+            "musique/dev/2hop__160092_80144/8",
+            "musique/dev/2hop__160092_80144/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__160092_80144/13_chunk_0"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who became the president of Poland in 1990",
+          "answer": "Adolf Hitler",
+          "retrieved": [
+            "musique/dev/2hop__160092_80144/1",
+            "musique/dev/2hop__160092_80144/12",
+            "musique/dev/2hop__160092_80144/13_chunk_0",
+            "musique/dev/2hop__160092_80144/19_chunk_1",
+            "musique/dev/2hop__160092_80144/19_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__160092_80144/13_chunk_0"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 1.0085,
+      "final_sources": [
+        "musique/dev/2hop__160092_80144/13_chunk_0"
+      ],
+      "expected_answer": "Lech Wałęsa",
+      "expected_hops": [
+        "Poland",
+        "Lech Wałęsa"
+      ],
+      "expected_paragraphs": [
+        13,
+        12
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__25344_88628",
+      "question": "In True Grit, who did the star play?",
+      "answer": "U.S. Marshal Rooster Cogburn",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who starred in True Grit?",
+          "answer": "John Wayne",
+          "retrieved": [
+            "musique/dev/2hop__25344_88628/1",
+            "musique/dev/2hop__25344_88628/7",
+            "musique/dev/2hop__25344_88628/2",
+            "musique/dev/2hop__25344_88628/18",
+            "musique/dev/2hop__25344_88628/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__25344_88628/1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who did John Wayne play in true grit",
+          "answer": "U.S. Marshal Rooster Cogburn",
+          "retrieved": [
+            "musique/dev/2hop__25344_88628/1",
+            "musique/dev/2hop__25344_88628/7",
+            "musique/dev/2hop__25344_88628/2",
+            "musique/dev/2hop__25344_88628/18",
+            "musique/dev/2hop__25344_88628/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__25344_88628/1"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.444,
+      "final_sources": [
+        "musique/dev/2hop__25344_88628/1"
+      ],
+      "expected_answer": "U.S. Marshal Rooster Cogburn",
+      "expected_hops": [
+        "John Wayne",
+        "U.S. Marshal Rooster Cogburn"
+      ],
+      "expected_paragraphs": [
+        10,
+        1
+      ],
+      "support_rank": [
+        null,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__776377_857193",
+      "question": "What is the mouth of watercourse for the body of water where Bartram's Covered Bridge is located?",
+      "answer": "Allegheny River",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Bartram's Covered Bridge >> crosses",
+          "answer": "Goshen Road",
+          "retrieved": [
+            "musique/dev/2hop__776377_857193/18",
+            "musique/dev/2hop__776377_857193/6",
+            "musique/dev/2hop__776377_857193/17",
+            "musique/dev/2hop__776377_857193/3",
+            "musique/dev/2hop__776377_857193/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__776377_857193/18"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Goshen Road >> mouth of the watercourse",
+          "answer": "Allegheny River",
+          "retrieved": [
+            "musique/dev/2hop__776377_857193/1",
+            "musique/dev/2hop__776377_857193/5",
+            "musique/dev/2hop__776377_857193/16",
+            "musique/dev/2hop__776377_857193/13",
+            "musique/dev/2hop__776377_857193/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__776377_857193/1"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3706,
+      "final_sources": [
+        "musique/dev/2hop__776377_857193/1"
+      ],
+      "expected_answer": "Delaware River",
+      "expected_hops": [
+        "Crum Creek",
+        "Delaware River"
+      ],
+      "expected_paragraphs": [
+        18,
+        9
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__226204_69048",
+      "question": "Who is the chief judge of Friday Osanebi's birthplace?",
+      "answer": "President of India",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Friday Osanebi >> place of birth",
+          "answer": "August 7, 1980",
+          "retrieved": [
+            "musique/dev/2hop__226204_69048/18",
+            "musique/dev/2hop__226204_69048/16",
+            "musique/dev/2hop__226204_69048/12",
+            "musique/dev/2hop__226204_69048/5",
+            "musique/dev/2hop__226204_69048/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__226204_69048/18"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who is the chief judge of August 7, 1980",
+          "answer": "President of India",
+          "retrieved": [
+            "musique/dev/2hop__226204_69048/14",
+            "musique/dev/2hop__226204_69048/10",
+            "musique/dev/2hop__226204_69048/17",
+            "musique/dev/2hop__226204_69048/2",
+            "musique/dev/2hop__226204_69048/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__226204_69048/14"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2753,
+      "final_sources": [
+        "musique/dev/2hop__226204_69048/14"
+      ],
+      "expected_answer": "Honorable Justice Abiodun Smith",
+      "expected_hops": [
+        "Delta State",
+        "Honorable Justice Abiodun Smith"
+      ],
+      "expected_paragraphs": [
+        18,
+        19
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__332453_139339",
+      "question": "What was the director of The Accidental Husband nominated for?",
+      "answer": "Best Live Action Short Film",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "The Accidental Husband >> director",
+          "answer": "Griffin Dunne",
+          "retrieved": [
+            "musique/dev/2hop__332453_139339/6",
+            "musique/dev/2hop__332453_139339/14",
+            "musique/dev/2hop__332453_139339/2",
+            "musique/dev/2hop__332453_139339/5",
+            "musique/dev/2hop__332453_139339/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__332453_139339/6"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What was Griffin Dunne nominated for?",
+          "answer": "Best Live Action Short Film",
+          "retrieved": [
+            "musique/dev/2hop__332453_139339/3",
+            "musique/dev/2hop__332453_139339/1",
+            "musique/dev/2hop__332453_139339/0",
+            "musique/dev/2hop__332453_139339/11",
+            "musique/dev/2hop__332453_139339/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__332453_139339/3"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3561,
+      "final_sources": [
+        "musique/dev/2hop__332453_139339/3"
+      ],
+      "expected_answer": "Academy Award for Best Live Action Short Film",
+      "expected_hops": [
+        "Griffin Dunne",
+        "Academy Award for Best Live Action Short Film"
+      ],
+      "expected_paragraphs": [
+        6,
+        3
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.7692307692307693
+    },
+    {
+      "question_id": "2hop__130404_59180",
+      "question": "What date saw the writing of the song where the devil went down to the state where WDXQ is located?",
+      "answer": "1979",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the name of the state where WDXQ is located?",
+          "answer": "Georgia",
+          "retrieved": [
+            "musique/dev/2hop__130404_59180/2",
+            "musique/dev/2hop__130404_59180/19",
+            "musique/dev/2hop__130404_59180/18",
+            "musique/dev/2hop__130404_59180/9",
+            "musique/dev/2hop__130404_59180/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__130404_59180/2"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "when was devil went down to Georgia written",
+          "answer": "1979",
+          "retrieved": [
+            "musique/dev/2hop__130404_59180/8",
+            "musique/dev/2hop__130404_59180/9",
+            "musique/dev/2hop__130404_59180/14",
+            "musique/dev/2hop__130404_59180/5",
+            "musique/dev/2hop__130404_59180/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__130404_59180/8"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2498,
+      "final_sources": [
+        "musique/dev/2hop__130404_59180/8"
+      ],
+      "expected_answer": "May 21, 1979",
+      "expected_hops": [
+        "Georgia",
+        "May 21, 1979"
+      ],
+      "expected_paragraphs": [
+        2,
+        8
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__403060_92763",
+      "question": "What is the enrollment at the school that owns the Miami Hurricane?",
+      "answer": "undergraduate students",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "The Miami Hurricane >> owned by",
+          "answer": "University of Miami",
+          "retrieved": [
+            "musique/dev/2hop__403060_92763/6",
+            "musique/dev/2hop__403060_92763/10",
+            "musique/dev/2hop__403060_92763/0",
+            "musique/dev/2hop__403060_92763/1",
+            "musique/dev/2hop__403060_92763/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__403060_92763/6"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "what is the enrollment at University of Miami",
+          "answer": "undergraduate students",
+          "retrieved": [
+            "musique/dev/2hop__403060_92763/6",
+            "musique/dev/2hop__403060_92763/13",
+            "musique/dev/2hop__403060_92763/5",
+            "musique/dev/2hop__403060_92763/3",
+            "musique/dev/2hop__403060_92763/18_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__403060_92763/6"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2472,
+      "final_sources": [
+        "musique/dev/2hop__403060_92763/6"
+      ],
+      "expected_answer": "16,801",
+      "expected_hops": [
+        "University of Miami",
+        "16,801"
+      ],
+      "expected_paragraphs": [
+        6,
+        13
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__20433_157939",
+      "question": "What year was the waterfowl character with his own series of satirical comic books created?",
+      "answer": "1965",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What waterfowl character had his own satire series of comic books?",
+          "answer": "Juggernaut",
+          "retrieved": [
+            "musique/dev/2hop__20433_157939/5",
+            "musique/dev/2hop__20433_157939/19",
+            "musique/dev/2hop__20433_157939/6",
+            "musique/dev/2hop__20433_157939/2",
+            "musique/dev/2hop__20433_157939/3_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__20433_157939/5"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What year was Juggernaut created?",
+          "answer": "1965",
+          "retrieved": [
+            "musique/dev/2hop__20433_157939/5",
+            "musique/dev/2hop__20433_157939/19",
+            "musique/dev/2hop__20433_157939/3_chunk_0",
+            "musique/dev/2hop__20433_157939/15",
+            "musique/dev/2hop__20433_157939/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__20433_157939/5"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2269,
+      "final_sources": [
+        "musique/dev/2hop__20433_157939/5"
+      ],
+      "expected_answer": "1986",
+      "expected_hops": [
+        "Howard the Duck",
+        "1986"
+      ],
+      "expected_paragraphs": [
+        3,
+        14
+      ],
+      "support_rank": [
+        5,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__147171_27537",
+      "question": "Why did Roncalli leave the place where Francesco Fontebasso resided when he died?",
+      "answer": "Roncalli left France for Venice on 23 February 1953 stopping briefly in Milan and then to Rome.",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where did Francesco Fontebasso live when he died?",
+          "answer": "Venice",
+          "retrieved": [
+            "musique/dev/2hop__147171_27537/19",
+            "musique/dev/2hop__147171_27537/14",
+            "musique/dev/2hop__147171_27537/7",
+            "musique/dev/2hop__147171_27537/15",
+            "musique/dev/2hop__147171_27537/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__147171_27537/19"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Why did Roncalli leave Venice ?",
+          "answer": "Roncalli left France for Venice on 23 February 1953 stopping briefly in Milan and then to Rome.",
+          "retrieved": [
+            "musique/dev/2hop__147171_27537/15",
+            "musique/dev/2hop__147171_27537/17",
+            "musique/dev/2hop__147171_27537/3",
+            "musique/dev/2hop__147171_27537/13",
+            "musique/dev/2hop__147171_27537/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__147171_27537/3"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 1.1917,
+      "final_sources": [
+        "musique/dev/2hop__147171_27537/3"
+      ],
+      "expected_answer": "for the conclave in Rome",
+      "expected_hops": [
+        "Venice",
+        "for the conclave in Rome"
+      ],
+      "expected_paragraphs": [
+        19,
+        15
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.2857142857142857
+    },
+    {
+      "question_id": "2hop__95970_152907",
+      "question": "What city is the star of Sous les pieds des femmes from?",
+      "answer": "La Goulette",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who has acted in the film Sous les pieds des femmes?",
+          "answer": "Claudia Cardinale",
+          "retrieved": [
+            "musique/dev/2hop__95970_152907/12",
+            "musique/dev/2hop__95970_152907/10",
+            "musique/dev/2hop__95970_152907/5",
+            "musique/dev/2hop__95970_152907/7",
+            "musique/dev/2hop__95970_152907/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__95970_152907/12"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What city is Claudia Cardinale from?",
+          "answer": "La Goulette",
+          "retrieved": [
+            "musique/dev/2hop__95970_152907/6",
+            "musique/dev/2hop__95970_152907/12",
+            "musique/dev/2hop__95970_152907/3",
+            "musique/dev/2hop__95970_152907/17",
+            "musique/dev/2hop__95970_152907/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__95970_152907/6"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3226,
+      "final_sources": [
+        "musique/dev/2hop__95970_152907/6"
+      ],
+      "expected_answer": "La Goulette",
+      "expected_hops": [
+        "Claudia Cardinale",
+        "La Goulette"
+      ],
+      "expected_paragraphs": [
+        12,
+        6
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__417937_158105",
+      "question": "Which two features were played up by the author of Business @ the Speed of Thought?",
+      "answer": "Business @ the Speed of Thought",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Business @ the Speed of Thought >> author",
+          "answer": "Bill Gates and Collins Hemingway",
+          "retrieved": [
+            "musique/dev/2hop__417937_158105/1",
+            "musique/dev/2hop__417937_158105/3_chunk_1",
+            "musique/dev/2hop__417937_158105/3_chunk_0",
+            "musique/dev/2hop__417937_158105/12",
+            "musique/dev/2hop__417937_158105/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__417937_158105/1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Which two features were played up by Bill Gates and Collins Hemingway",
+          "answer": "Business @ the Speed of Thought",
+          "retrieved": [
+            "musique/dev/2hop__417937_158105/1",
+            "musique/dev/2hop__417937_158105/0",
+            "musique/dev/2hop__417937_158105/15",
+            "musique/dev/2hop__417937_158105/14",
+            "musique/dev/2hop__417937_158105/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__417937_158105/1"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.4412,
+      "final_sources": [
+        "musique/dev/2hop__417937_158105/1"
+      ],
+      "expected_answer": "ease of use and enhanced support for Plug and Play",
+      "expected_hops": [
+        "Bill Gates",
+        "ease of use and enhanced support for Plug and Play"
+      ],
+      "expected_paragraphs": [
+        1,
+        14
+      ],
+      "support_rank": [
+        1,
+        4
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.14285714285714285
+    },
+    {
+      "question_id": "2hop__83489_747874",
+      "question": "Who is the brother of the player who has won the most bbc sports personality of the year awards?",
+      "answer": "British",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who has won bbc sports personality of the year the most",
+          "answer": "Sir Mo Farah",
+          "retrieved": [
+            "musique/dev/2hop__83489_747874/4",
+            "musique/dev/2hop__83489_747874/0",
+            "musique/dev/2hop__83489_747874/8",
+            "musique/dev/2hop__83489_747874/19_chunk_0",
+            "musique/dev/2hop__83489_747874/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__83489_747874/4"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Sir Mo Farah >> sibling",
+          "answer": "British",
+          "retrieved": [
+            "musique/dev/2hop__83489_747874/4",
+            "musique/dev/2hop__83489_747874/8",
+            "musique/dev/2hop__83489_747874/2",
+            "musique/dev/2hop__83489_747874/5",
+            "musique/dev/2hop__83489_747874/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__83489_747874/4"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3095,
+      "final_sources": [
+        "musique/dev/2hop__83489_747874/4"
+      ],
+      "expected_answer": "Jamie Murray",
+      "expected_hops": [
+        "Andy Murray",
+        "Jamie Murray"
+      ],
+      "expected_paragraphs": [
+        18,
+        2
+      ],
+      "support_rank": [
+        5,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__77878_189357",
+      "question": "Where was the first woman appointed to the Supreme Court educated?",
+      "answer": "Ronald Reagan",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who was the first woman appointed to the supreme court",
+          "answer": "Sandra Day O'Connor",
+          "retrieved": [
+            "musique/dev/2hop__77878_189357/6",
+            "musique/dev/2hop__77878_189357/17",
+            "musique/dev/2hop__77878_189357/7",
+            "musique/dev/2hop__77878_189357/5",
+            "musique/dev/2hop__77878_189357/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__77878_189357/6"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Sandra Day O'Connor >> educated at",
+          "answer": "Ronald Reagan",
+          "retrieved": [
+            "musique/dev/2hop__77878_189357/6",
+            "musique/dev/2hop__77878_189357/13",
+            "musique/dev/2hop__77878_189357/16",
+            "musique/dev/2hop__77878_189357/17",
+            "musique/dev/2hop__77878_189357/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__77878_189357/6"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2845,
+      "final_sources": [
+        "musique/dev/2hop__77878_189357/6"
+      ],
+      "expected_answer": "Stanford University",
+      "expected_hops": [
+        "Sandra Day O'Connor",
+        "Stanford University"
+      ],
+      "expected_paragraphs": [
+        6,
+        13
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__310456_846599",
+      "question": "Who is the child of the person who followed Tihomir of Serbia?",
+      "answer": "Tihomir",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Tihomir of Serbia >> followed by",
+          "answer": "Stefan Nemanja",
+          "retrieved": [
+            "musique/dev/2hop__310456_846599/6",
+            "musique/dev/2hop__310456_846599/3",
+            "musique/dev/2hop__310456_846599/16",
+            "musique/dev/2hop__310456_846599/9",
+            "musique/dev/2hop__310456_846599/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__310456_846599/6"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Stefan Nemanja >> child",
+          "answer": "Tihomir",
+          "retrieved": [
+            "musique/dev/2hop__310456_846599/6",
+            "musique/dev/2hop__310456_846599/11",
+            "musique/dev/2hop__310456_846599/9",
+            "musique/dev/2hop__310456_846599/4",
+            "musique/dev/2hop__310456_846599/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__310456_846599/6"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3624,
+      "final_sources": [
+        "musique/dev/2hop__310456_846599/6"
+      ],
+      "expected_answer": "Saint Sava",
+      "expected_hops": [
+        "Stefan Nemanja",
+        "Saint Sava"
+      ],
+      "expected_paragraphs": [
+        6,
+        17
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__68158_189357",
+      "question": "Where was the first female supreme court justice educated?",
+      "answer": "Stanford University",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who is the first female supreme court justice",
+          "answer": "Sandra Day O'Connor",
+          "retrieved": [
+            "musique/dev/2hop__68158_189357/18",
+            "musique/dev/2hop__68158_189357/8",
+            "musique/dev/2hop__68158_189357/11",
+            "musique/dev/2hop__68158_189357/19",
+            "musique/dev/2hop__68158_189357/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__68158_189357/18"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Sandra Day O'Connor >> educated at",
+          "answer": "Stanford University",
+          "retrieved": [
+            "musique/dev/2hop__68158_189357/18",
+            "musique/dev/2hop__68158_189357/4",
+            "musique/dev/2hop__68158_189357/8",
+            "musique/dev/2hop__68158_189357/19",
+            "musique/dev/2hop__68158_189357/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__68158_189357/4"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.4229,
+      "final_sources": [
+        "musique/dev/2hop__68158_189357/4"
+      ],
+      "expected_answer": "Stanford University",
+      "expected_hops": [
+        "Sandra Day O'Connor",
+        "Stanford University"
+      ],
+      "expected_paragraphs": [
+        18,
+        4
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__85455_158105",
+      "question": "Which two features were played up the person who had the biggest net worth in 2017?",
+      "answer": "Blue Screen of Death",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who has the biggest net worth in the world 2017",
+          "answer": "Microsoft founder Bill Gates",
+          "retrieved": [
+            "musique/dev/2hop__85455_158105/18",
+            "musique/dev/2hop__85455_158105/14",
+            "musique/dev/2hop__85455_158105/12",
+            "musique/dev/2hop__85455_158105/7",
+            "musique/dev/2hop__85455_158105/16_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__85455_158105/18"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Which two features were played up by Microsoft founder Bill Gates",
+          "answer": "Blue Screen of Death",
+          "retrieved": [
+            "musique/dev/2hop__85455_158105/15",
+            "musique/dev/2hop__85455_158105/18",
+            "musique/dev/2hop__85455_158105/14",
+            "musique/dev/2hop__85455_158105/2",
+            "musique/dev/2hop__85455_158105/16_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__85455_158105/15"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3816,
+      "final_sources": [
+        "musique/dev/2hop__85455_158105/15"
+      ],
+      "expected_answer": "ease of use and enhanced support for Plug and Play",
+      "expected_hops": [
+        "Bill Gates",
+        "ease of use and enhanced support for Plug and Play"
+      ],
+      "expected_paragraphs": [
+        16,
+        15
+      ],
+      "support_rank": [
+        5,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.14285714285714285
+    },
+    {
+      "question_id": "2hop__10122_18974",
+      "question": "Who led the military expedition to where now Min dialects are spoken on border with Zhejiang?",
+      "answer": "Chen Zheng",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Min dialects are spoken on the border where?",
+          "answer": "Fujian",
+          "retrieved": [
+            "musique/dev/2hop__10122_18974/18",
+            "musique/dev/2hop__10122_18974/19",
+            "musique/dev/2hop__10122_18974/7",
+            "musique/dev/2hop__10122_18974/0",
+            "musique/dev/2hop__10122_18974/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__10122_18974/18"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Who led the military expedition in Fujian ?",
+          "answer": "Chen Zheng",
+          "retrieved": [
+            "musique/dev/2hop__10122_18974/13",
+            "musique/dev/2hop__10122_18974/1_chunk_1",
+            "musique/dev/2hop__10122_18974/4_chunk_1",
+            "musique/dev/2hop__10122_18974/7",
+            "musique/dev/2hop__10122_18974/4_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__10122_18974/13"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3595,
+      "final_sources": [
+        "musique/dev/2hop__10122_18974/13"
+      ],
+      "expected_answer": "Chen Zheng",
+      "expected_hops": [
+        "with Fujian",
+        "Chen Zheng"
+      ],
+      "expected_paragraphs": [
+        18,
+        13
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__739909_807845",
+      "question": "What publisher was formed from the owner of the The Daily News?",
+      "answer": "The Daily Reporter",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "The Daily News >> owned by",
+          "answer": "Home News Enterprises",
+          "retrieved": [
+            "musique/dev/2hop__739909_807845/15",
+            "musique/dev/2hop__739909_807845/6",
+            "musique/dev/2hop__739909_807845/2",
+            "musique/dev/2hop__739909_807845/19",
+            "musique/dev/2hop__739909_807845/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__739909_807845/15"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Home News Enterprises >> part of",
+          "answer": "The Daily Reporter",
+          "retrieved": [
+            "musique/dev/2hop__739909_807845/15",
+            "musique/dev/2hop__739909_807845/13",
+            "musique/dev/2hop__739909_807845/6",
+            "musique/dev/2hop__739909_807845/19",
+            "musique/dev/2hop__739909_807845/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__739909_807845/15"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2708,
+      "final_sources": [
+        "musique/dev/2hop__739909_807845/15"
+      ],
+      "expected_answer": "Digital First Media",
+      "expected_hops": [
+        "MediaNews Group",
+        "Digital First Media"
+      ],
+      "expected_paragraphs": [
+        2,
+        13
+      ],
+      "support_rank": [
+        3,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__30390_92972",
+      "question": "What was an economic effect of the war during which Hayek started working on Abuse of Reason?",
+      "answer": "the feasibility of socialist economic planning in a production goods dominated economy",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "When did Hayek start working on Abuse of Reason?",
+          "answer": "World War II",
+          "retrieved": [
+            "musique/dev/2hop__30390_92972/1",
+            "musique/dev/2hop__30390_92972/18",
+            "musique/dev/2hop__30390_92972/10",
+            "musique/dev/2hop__30390_92972/0",
+            "musique/dev/2hop__30390_92972/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__30390_92972/1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "what was an economic effect of World War II",
+          "answer": "the feasibility of socialist economic planning in a production goods dominated economy",
+          "retrieved": [
+            "musique/dev/2hop__30390_92972/11",
+            "musique/dev/2hop__30390_92972/19_chunk_1",
+            "musique/dev/2hop__30390_92972/19_chunk_0",
+            "musique/dev/2hop__30390_92972/12_chunk_0",
+            "musique/dev/2hop__30390_92972/8_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__30390_92972/19_chunk_1"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.7523,
+      "final_sources": [
+        "musique/dev/2hop__30390_92972/19_chunk_1"
+      ],
+      "expected_answer": "much of the European industrial infrastructure had been destroyed",
+      "expected_hops": [
+        "During World War II",
+        "much of the European industrial infrastructure had been destroyed"
+      ],
+      "expected_paragraphs": [
+        1,
+        11
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.1111111111111111
+    },
+    {
+      "question_id": "2hop__95172_152907",
+      "question": "What city is the actress in Signora Enrica from?",
+      "answer": "La Goulette",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who acted in Signora Enrica?",
+          "answer": "Claudia Cardinale",
+          "retrieved": [
+            "musique/dev/2hop__95172_152907/8",
+            "musique/dev/2hop__95172_152907/6",
+            "musique/dev/2hop__95172_152907/2",
+            "musique/dev/2hop__95172_152907/15_chunk_1",
+            "musique/dev/2hop__95172_152907/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__95172_152907/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What city is Claudia Cardinale from?",
+          "answer": "La Goulette",
+          "retrieved": [
+            "musique/dev/2hop__95172_152907/4",
+            "musique/dev/2hop__95172_152907/8",
+            "musique/dev/2hop__95172_152907/1",
+            "musique/dev/2hop__95172_152907/2",
+            "musique/dev/2hop__95172_152907/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__95172_152907/4"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3192,
+      "final_sources": [
+        "musique/dev/2hop__95172_152907/4"
+      ],
+      "expected_answer": "La Goulette",
+      "expected_hops": [
+        "Claudia Cardinale",
+        "La Goulette"
+      ],
+      "expected_paragraphs": [
+        8,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__51965_165532",
+      "question": "Who is the spouse of the actor who plays Paul in Breakfast at Tiffany's?",
+      "answer": "Paul Varjak",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who plays paul in breakfast at tiffany's",
+          "answer": "George Peppard",
+          "retrieved": [
+            "musique/dev/2hop__51965_165532/8",
+            "musique/dev/2hop__51965_165532/10",
+            "musique/dev/2hop__51965_165532/12",
+            "musique/dev/2hop__51965_165532/1",
+            "musique/dev/2hop__51965_165532/18_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__51965_165532/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "George Peppard >> spouse",
+          "answer": "Paul Varjak",
+          "retrieved": [
+            "musique/dev/2hop__51965_165532/19",
+            "musique/dev/2hop__51965_165532/15",
+            "musique/dev/2hop__51965_165532/8",
+            "musique/dev/2hop__51965_165532/1",
+            "musique/dev/2hop__51965_165532/18_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__51965_165532/19"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3371,
+      "final_sources": [
+        "musique/dev/2hop__51965_165532/19"
+      ],
+      "expected_answer": "Sherry Boucher",
+      "expected_hops": [
+        "George Peppard",
+        "Sherry Boucher"
+      ],
+      "expected_paragraphs": [
+        19,
+        15
+      ],
+      "support_rank": [
+        null,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__67057_52871",
+      "question": "After WWII, when did the US leave the nation it defeated at the Battle of Guadalcanal?",
+      "answer": "1952",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who was defeated in the battle of guadalcanal",
+          "answer": "Japanese",
+          "retrieved": [
+            "musique/dev/2hop__67057_52871/5",
+            "musique/dev/2hop__67057_52871/14_chunk_0",
+            "musique/dev/2hop__67057_52871/12_chunk_0",
+            "musique/dev/2hop__67057_52871/15",
+            "musique/dev/2hop__67057_52871/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__67057_52871/5"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "when did the us leave Japanese after wwii",
+          "answer": "1952",
+          "retrieved": [
+            "musique/dev/2hop__67057_52871/8",
+            "musique/dev/2hop__67057_52871/12_chunk_1",
+            "musique/dev/2hop__67057_52871/19",
+            "musique/dev/2hop__67057_52871/5",
+            "musique/dev/2hop__67057_52871/14_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__67057_52871/8"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2793,
+      "final_sources": [
+        "musique/dev/2hop__67057_52871/8"
+      ],
+      "expected_answer": "April 28, 1952",
+      "expected_hops": [
+        "Japan",
+        "April 28, 1952"
+      ],
+      "expected_paragraphs": [
+        14,
+        8
+      ],
+      "support_rank": [
+        2,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__243084_523417",
+      "question": "What is the anime that has Seta Sōjirō an instance of?",
+      "answer": "Rurouni Kenshin: Reflection",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Seta Sōjirō >> present in work",
+          "answer": "Shishio Makoto",
+          "retrieved": [
+            "musique/dev/2hop__243084_523417/3",
+            "musique/dev/2hop__243084_523417/18",
+            "musique/dev/2hop__243084_523417/10",
+            "musique/dev/2hop__243084_523417/16",
+            "musique/dev/2hop__243084_523417/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__243084_523417/3"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Shishio Makoto : Reflection >> instance of",
+          "answer": "Rurouni Kenshin: Reflection",
+          "retrieved": [
+            "musique/dev/2hop__243084_523417/16",
+            "musique/dev/2hop__243084_523417/3",
+            "musique/dev/2hop__243084_523417/17",
+            "musique/dev/2hop__243084_523417/0",
+            "musique/dev/2hop__243084_523417/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__243084_523417/16"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.4364,
+      "final_sources": [
+        "musique/dev/2hop__243084_523417/16"
+      ],
+      "expected_answer": "OVA",
+      "expected_hops": [
+        "Rurouni Kenshin",
+        "OVA"
+      ],
+      "expected_paragraphs": [
+        3,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__45126_807969",
+      "question": "Which team is the highest goal scorer in EPL this season a member of?",
+      "answer": "jpesti Dózsa",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "the highest goal scorer in epl this season",
+          "answer": "Telmo Zarra",
+          "retrieved": [
+            "musique/dev/2hop__45126_807969/7",
+            "musique/dev/2hop__45126_807969/4",
+            "musique/dev/2hop__45126_807969/2",
+            "musique/dev/2hop__45126_807969/19",
+            "musique/dev/2hop__45126_807969/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__45126_807969/7"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Telmo Zarra >> member of sports team",
+          "answer": "jpesti Dózsa",
+          "retrieved": [
+            "musique/dev/2hop__45126_807969/3",
+            "musique/dev/2hop__45126_807969/11",
+            "musique/dev/2hop__45126_807969/18",
+            "musique/dev/2hop__45126_807969/17",
+            "musique/dev/2hop__45126_807969/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__45126_807969/3"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.4418,
+      "final_sources": [
+        "musique/dev/2hop__45126_807969/3"
+      ],
+      "expected_answer": "Egypt national football team",
+      "expected_hops": [
+        "Mohamed Salah",
+        "Egypt national football team"
+      ],
+      "expected_paragraphs": [
+        5,
+        18
+      ],
+      "support_rank": [
+        5,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__12039_11957",
+      "question": "What geological event caused the foundations of the land beneath the city where most university graduates stay after acquiring a degree?",
+      "answer": "The Rocky Mountains",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where do most university graduates stay after acquiring a degree?",
+          "answer": "Houston",
+          "retrieved": [
+            "musique/dev/2hop__12039_11957/13",
+            "musique/dev/2hop__12039_11957/1",
+            "musique/dev/2hop__12039_11957/3",
+            "musique/dev/2hop__12039_11957/11",
+            "musique/dev/2hop__12039_11957/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__12039_11957/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What geological event caused the foundations of the land beneath Houston ?",
+          "answer": "The Rocky Mountains",
+          "retrieved": [
+            "musique/dev/2hop__12039_11957/4",
+            "musique/dev/2hop__12039_11957/13",
+            "musique/dev/2hop__12039_11957/10",
+            "musique/dev/2hop__12039_11957/2",
+            "musique/dev/2hop__12039_11957/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__12039_11957/4"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2964,
+      "final_sources": [
+        "musique/dev/2hop__12039_11957/4"
+      ],
+      "expected_answer": "erosion of the Rocky Mountains",
+      "expected_hops": [
+        "in Houston",
+        "erosion of the Rocky Mountains"
+      ],
+      "expected_paragraphs": [
+        13,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__333020_69048",
+      "question": "Who is the Chief Judge of the place where Orezi was born?",
+      "answer": "Abiodun Smith",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Orezi >> place of birth",
+          "answer": "Delta State",
+          "retrieved": [
+            "musique/dev/2hop__333020_69048/17",
+            "musique/dev/2hop__333020_69048/5",
+            "musique/dev/2hop__333020_69048/4",
+            "musique/dev/2hop__333020_69048/10",
+            "musique/dev/2hop__333020_69048/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__333020_69048/17"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who is the chief judge of Delta State",
+          "answer": "Abiodun Smith",
+          "retrieved": [
+            "musique/dev/2hop__333020_69048/4",
+            "musique/dev/2hop__333020_69048/2",
+            "musique/dev/2hop__333020_69048/7",
+            "musique/dev/2hop__333020_69048/19",
+            "musique/dev/2hop__333020_69048/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__333020_69048/4"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2787,
+      "final_sources": [
+        "musique/dev/2hop__333020_69048/4"
+      ],
+      "expected_answer": "Honorable Justice Abiodun Smith",
+      "expected_hops": [
+        "Delta State",
+        "Honorable Justice Abiodun Smith"
+      ],
+      "expected_paragraphs": [
+        17,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "question_id": "2hop__132469_533882",
+      "question": "Which company followed the company that made AAM-N-4 Oriole?",
+      "answer": "American Marietta Corporation",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who made AAM-N-4 Oriole?",
+          "answer": "Glenn L. Martin Company",
+          "retrieved": [
+            "musique/dev/2hop__132469_533882/17",
+            "musique/dev/2hop__132469_533882/8",
+            "musique/dev/2hop__132469_533882/11",
+            "musique/dev/2hop__132469_533882/13",
+            "musique/dev/2hop__132469_533882/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__132469_533882/17"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Glenn L. Martin Company >> followed by",
+          "answer": "American Marietta Corporation",
+          "retrieved": [
+            "musique/dev/2hop__132469_533882/9",
+            "musique/dev/2hop__132469_533882/17",
+            "musique/dev/2hop__132469_533882/15",
+            "musique/dev/2hop__132469_533882/2_chunk_1",
+            "musique/dev/2hop__132469_533882/2_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__132469_533882/9"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3552,
+      "final_sources": [
+        "musique/dev/2hop__132469_533882/9"
+      ],
+      "expected_answer": "Martin Marietta",
+      "expected_hops": [
+        "Glenn L. Martin Company",
+        "Martin Marietta"
+      ],
+      "expected_paragraphs": [
+        17,
+        9
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.4
+    },
+    {
+      "question_id": "2hop__665660_135481",
+      "question": "The 1967 Federation Cup is an instance of this tournament which is named after what organization?",
+      "answer": "International Tennis Federation",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "1967 Federation Cup >> instance of",
+          "answer": "Fed Cup",
+          "retrieved": [
+            "musique/dev/2hop__665660_135481/16",
+            "musique/dev/2hop__665660_135481/17",
+            "musique/dev/2hop__665660_135481/10",
+            "musique/dev/2hop__665660_135481/11_chunk_0",
+            "musique/dev/2hop__665660_135481/11_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__665660_135481/16"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What is Fed Cup named after?",
+          "answer": "International Tennis Federation",
+          "retrieved": [
+            "musique/dev/2hop__665660_135481/10",
+            "musique/dev/2hop__665660_135481/16",
+            "musique/dev/2hop__665660_135481/2",
+            "musique/dev/2hop__665660_135481/13",
+            "musique/dev/2hop__665660_135481/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__665660_135481/10"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2643,
+      "final_sources": [
+        "musique/dev/2hop__665660_135481/10"
+      ],
+      "expected_answer": "International Tennis Federation",
+      "expected_hops": [
+        "Fed Cup",
+        "International Tennis Federation"
+      ],
+      "expected_paragraphs": [
+        16,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__71755_463572",
+      "question": "What is the record label for the singer who originally sang You Belong To Me.",
+      "answer": "Epic Records",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who sang the original you belong to me",
+          "answer": "Jessica Simpson",
+          "retrieved": [
+            "musique/dev/2hop__71755_463572/10",
+            "musique/dev/2hop__71755_463572/11",
+            "musique/dev/2hop__71755_463572/4",
+            "musique/dev/2hop__71755_463572/0",
+            "musique/dev/2hop__71755_463572/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__71755_463572/10"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Jessica Simpson >> record label",
+          "answer": "Epic Records",
+          "retrieved": [
+            "musique/dev/2hop__71755_463572/10",
+            "musique/dev/2hop__71755_463572/16",
+            "musique/dev/2hop__71755_463572/17",
+            "musique/dev/2hop__71755_463572/11",
+            "musique/dev/2hop__71755_463572/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__71755_463572/10"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2624,
+      "final_sources": [
+        "musique/dev/2hop__71755_463572/10"
+      ],
+      "expected_answer": "MGM Records",
+      "expected_hops": [
+        "Joni James",
+        "MGM Records"
+      ],
+      "expected_paragraphs": [
+        11,
+        13
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__161151_42429",
+      "question": "When did the French and Indian War in the continent where bison antiquus is found end?",
+      "answer": "1754–1763",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where can bison antiquus be found?",
+          "answer": "North America",
+          "retrieved": [
+            "musique/dev/2hop__161151_42429/2",
+            "musique/dev/2hop__161151_42429/18_chunk_0",
+            "musique/dev/2hop__161151_42429/18_chunk_1",
+            "musique/dev/2hop__161151_42429/3",
+            "musique/dev/2hop__161151_42429/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__161151_42429/2"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "When did the North America French and Indian War end?",
+          "answer": "1754–1763",
+          "retrieved": [
+            "musique/dev/2hop__161151_42429/8",
+            "musique/dev/2hop__161151_42429/9",
+            "musique/dev/2hop__161151_42429/11",
+            "musique/dev/2hop__161151_42429/12",
+            "musique/dev/2hop__161151_42429/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__161151_42429/8"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3156,
+      "final_sources": [
+        "musique/dev/2hop__161151_42429/8"
+      ],
+      "expected_answer": "10 February 1763",
+      "expected_hops": [
+        "North American",
+        "10 February 1763"
+      ],
+      "expected_paragraphs": [
+        2,
+        0
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__507528_139339",
+      "question": "What was the director of Lisa Picard is Famous nominated for?",
+      "answer": "Best Live Action Short Film",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Lisa Picard is Famous >> director",
+          "answer": "Griffin Dunne",
+          "retrieved": [
+            "musique/dev/2hop__507528_139339/13",
+            "musique/dev/2hop__507528_139339/1",
+            "musique/dev/2hop__507528_139339/11",
+            "musique/dev/2hop__507528_139339/19",
+            "musique/dev/2hop__507528_139339/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__507528_139339/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What was Griffin Dunne nominated for?",
+          "answer": "Best Live Action Short Film",
+          "retrieved": [
+            "musique/dev/2hop__507528_139339/14",
+            "musique/dev/2hop__507528_139339/4",
+            "musique/dev/2hop__507528_139339/13",
+            "musique/dev/2hop__507528_139339/17",
+            "musique/dev/2hop__507528_139339/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__507528_139339/14"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3441,
+      "final_sources": [
+        "musique/dev/2hop__507528_139339/14"
+      ],
+      "expected_answer": "Academy Award for Best Live Action Short Film",
+      "expected_hops": [
+        "Griffin Dunne",
+        "Academy Award for Best Live Action Short Film"
+      ],
+      "expected_paragraphs": [
+        13,
+        14
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.7692307692307693
+    },
+    {
+      "question_id": "2hop__115515_779396",
+      "question": "Where was the creator of the Lap Engine educated?",
+      "answer": "City College of New York",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who developed Lap Engine?",
+          "answer": "James Watt",
+          "retrieved": [
+            "musique/dev/2hop__115515_779396/3",
+            "musique/dev/2hop__115515_779396/19",
+            "musique/dev/2hop__115515_779396/18",
+            "musique/dev/2hop__115515_779396/0",
+            "musique/dev/2hop__115515_779396/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__115515_779396/3"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "James Watt >> educated at",
+          "answer": "City College of New York",
+          "retrieved": [
+            "musique/dev/2hop__115515_779396/13",
+            "musique/dev/2hop__115515_779396/4",
+            "musique/dev/2hop__115515_779396/18",
+            "musique/dev/2hop__115515_779396/8",
+            "musique/dev/2hop__115515_779396/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__115515_779396/13"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2834,
+      "final_sources": [
+        "musique/dev/2hop__115515_779396/13"
+      ],
+      "expected_answer": "University of Glasgow",
+      "expected_hops": [
+        "James Watt",
+        "University of Glasgow"
+      ],
+      "expected_paragraphs": [
+        3,
+        18
+      ],
+      "support_rank": [
+        1,
+        3
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.25
+    },
+    {
+      "question_id": "2hop__68590_27628",
+      "question": "Who is the Vice-President of the organization that controls the monetary policy of the EU?",
+      "answer": "Vitor Constâncio",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who controls the monetary policy of the eu",
+          "answer": "European Central Bank",
+          "retrieved": [
+            "musique/dev/2hop__68590_27628/12",
+            "musique/dev/2hop__68590_27628/0",
+            "musique/dev/2hop__68590_27628/6",
+            "musique/dev/2hop__68590_27628/15",
+            "musique/dev/2hop__68590_27628/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__68590_27628/12"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Who is the Vice-President of European Central Bank ?",
+          "answer": "Vitor Constâncio",
+          "retrieved": [
+            "musique/dev/2hop__68590_27628/0",
+            "musique/dev/2hop__68590_27628/12",
+            "musique/dev/2hop__68590_27628/1",
+            "musique/dev/2hop__68590_27628/18",
+            "musique/dev/2hop__68590_27628/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__68590_27628/0"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.4571,
+      "final_sources": [
+        "musique/dev/2hop__68590_27628/0"
+      ],
+      "expected_answer": "Vitor Constâncio",
+      "expected_hops": [
+        "European Central Bank",
+        "Vitor Constâncio"
+      ],
+      "expected_paragraphs": [
+        12,
+        0
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__28203_55840",
+      "question": "Who played king whose regal Name did Albert Adopt in the king's speech?",
+      "answer": "Colin Firth",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What regnal name did Albert adopt?",
+          "answer": "Einstein",
+          "retrieved": [
+            "musique/dev/2hop__28203_55840/8",
+            "musique/dev/2hop__28203_55840/12",
+            "musique/dev/2hop__28203_55840/0",
+            "musique/dev/2hop__28203_55840/7_chunk_0",
+            "musique/dev/2hop__28203_55840/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__28203_55840/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who played king Einstein in the king's speech",
+          "answer": "Colin Firth",
+          "retrieved": [
+            "musique/dev/2hop__28203_55840/5",
+            "musique/dev/2hop__28203_55840/9",
+            "musique/dev/2hop__28203_55840/1",
+            "musique/dev/2hop__28203_55840/2",
+            "musique/dev/2hop__28203_55840/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__28203_55840/5"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2668,
+      "final_sources": [
+        "musique/dev/2hop__28203_55840/5"
+      ],
+      "expected_answer": "Colin Firth",
+      "expected_hops": [
+        "George VI",
+        "Colin Firth"
+      ],
+      "expected_paragraphs": [
+        7,
+        5
+      ],
+      "support_rank": [
+        4,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__862994_69048",
+      "question": "Who is the chief judge at Gloria Kemasuode's birthplace?",
+      "answer": "Abiodun Smith",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Gloria Kemasuode >> place of birth",
+          "answer": "Delta State",
+          "retrieved": [
+            "musique/dev/2hop__862994_69048/10",
+            "musique/dev/2hop__862994_69048/0",
+            "musique/dev/2hop__862994_69048/8",
+            "musique/dev/2hop__862994_69048/16",
+            "musique/dev/2hop__862994_69048/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__862994_69048/10"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who is the chief judge of Delta State",
+          "answer": "Abiodun Smith",
+          "retrieved": [
+            "musique/dev/2hop__862994_69048/14",
+            "musique/dev/2hop__862994_69048/7",
+            "musique/dev/2hop__862994_69048/2",
+            "musique/dev/2hop__862994_69048/4",
+            "musique/dev/2hop__862994_69048/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__862994_69048/14"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2636,
+      "final_sources": [
+        "musique/dev/2hop__862994_69048/14"
+      ],
+      "expected_answer": "Honorable Justice Abiodun Smith",
+      "expected_hops": [
+        "Delta State",
+        "Honorable Justice Abiodun Smith"
+      ],
+      "expected_paragraphs": [
+        10,
+        14
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "question_id": "2hop__46862_68042",
+      "question": "When did the political party that favored harsh punishment of southern states after the Civil War, gain control of the House?",
+      "answer": "5 November 2002",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "political party that favored harsh punishment of southern states after civil war",
+          "answer": "Republican Party",
+          "retrieved": [
+            "musique/dev/2hop__46862_68042/10",
+            "musique/dev/2hop__46862_68042/9",
+            "musique/dev/2hop__46862_68042/4",
+            "musique/dev/2hop__46862_68042/15",
+            "musique/dev/2hop__46862_68042/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__46862_68042/9"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "when did the Republican Party gain control of the house",
+          "answer": "5 November 2002",
+          "retrieved": [
+            "musique/dev/2hop__46862_68042/1",
+            "musique/dev/2hop__46862_68042/6_chunk_0",
+            "musique/dev/2hop__46862_68042/12",
+            "musique/dev/2hop__46862_68042/18",
+            "musique/dev/2hop__46862_68042/16_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__46862_68042/1"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3803,
+      "final_sources": [
+        "musique/dev/2hop__46862_68042/1"
+      ],
+      "expected_answer": "the 2010 election",
+      "expected_hops": [
+        "Republicans",
+        "the 2010 election"
+      ],
+      "expected_paragraphs": [
+        10,
+        6
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__36269_73244",
+      "question": "Where is the origin of the river that Orlam clans crossed to migrate to Namibia?",
+      "answer": "South Africa",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Orlam clans crossed which river to migrate to Namibia?",
+          "answer": "Orange River",
+          "retrieved": [
+            "musique/dev/2hop__36269_73244/14",
+            "musique/dev/2hop__36269_73244/2",
+            "musique/dev/2hop__36269_73244/4",
+            "musique/dev/2hop__36269_73244/18",
+            "musique/dev/2hop__36269_73244/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__36269_73244/14"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "where is the origin of Orange River",
+          "answer": "South Africa",
+          "retrieved": [
+            "musique/dev/2hop__36269_73244/10",
+            "musique/dev/2hop__36269_73244/0",
+            "musique/dev/2hop__36269_73244/9",
+            "musique/dev/2hop__36269_73244/4",
+            "musique/dev/2hop__36269_73244/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__36269_73244/10"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3678,
+      "final_sources": [
+        "musique/dev/2hop__36269_73244/10"
+      ],
+      "expected_answer": "Thaba Putsoa",
+      "expected_hops": [
+        "Orange River",
+        "Thaba Putsoa"
+      ],
+      "expected_paragraphs": [
+        14,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__709357_136043",
+      "question": "The Move Ya Body song's band is named after who?",
+      "answer": "Pest",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Move Ya Body >> performer",
+          "answer": "Jabba",
+          "retrieved": [
+            "musique/dev/2hop__709357_136043/7",
+            "musique/dev/2hop__709357_136043/11",
+            "musique/dev/2hop__709357_136043/0",
+            "musique/dev/2hop__709357_136043/16",
+            "musique/dev/2hop__709357_136043/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__709357_136043/7"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What is Jabba named after?",
+          "answer": "Pest",
+          "retrieved": [
+            "musique/dev/2hop__709357_136043/4",
+            "musique/dev/2hop__709357_136043/19",
+            "musique/dev/2hop__709357_136043/3",
+            "musique/dev/2hop__709357_136043/6",
+            "musique/dev/2hop__709357_136043/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__709357_136043/4"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2847,
+      "final_sources": [
+        "musique/dev/2hop__709357_136043/4"
+      ],
+      "expected_answer": "Natalie Albino",
+      "expected_hops": [
+        "Nina Sky",
+        "Natalie Albino"
+      ],
+      "expected_paragraphs": [
+        7,
+        9
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__92385_2072",
+      "question": "What is the public library system called in the place where the Cosbys live in New York?",
+      "answer": "Brooklyn Public Library",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "where did the cosbys live in new york",
+          "answer": "Brooklyn",
+          "retrieved": [
+            "musique/dev/2hop__92385_2072/12",
+            "musique/dev/2hop__92385_2072/16",
+            "musique/dev/2hop__92385_2072/17",
+            "musique/dev/2hop__92385_2072/10",
+            "musique/dev/2hop__92385_2072/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__92385_2072/12"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What is Brooklyn 's public library system called?",
+          "answer": "Brooklyn Public Library",
+          "retrieved": [
+            "musique/dev/2hop__92385_2072/17",
+            "musique/dev/2hop__92385_2072/11",
+            "musique/dev/2hop__92385_2072/5",
+            "musique/dev/2hop__92385_2072/6",
+            "musique/dev/2hop__92385_2072/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__92385_2072/17"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2294,
+      "final_sources": [
+        "musique/dev/2hop__92385_2072/17"
+      ],
+      "expected_answer": "Brooklyn Public Library",
+      "expected_hops": [
+        "in Brooklyn",
+        "Brooklyn Public Library"
+      ],
+      "expected_paragraphs": [
+        16,
+        17
+      ],
+      "support_rank": [
+        2,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__744055_408817",
+      "question": "Who is the lead singer of the band performing Bang Bang Rock & Roll?",
+      "answer": "Bang Bang Rock & Roll",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Bang Bang Rock & Roll >> performer",
+          "answer": "Art Brut",
+          "retrieved": [
+            "musique/dev/2hop__744055_408817/2",
+            "musique/dev/2hop__744055_408817/19_chunk_0",
+            "musique/dev/2hop__744055_408817/0",
+            "musique/dev/2hop__744055_408817/13",
+            "musique/dev/2hop__744055_408817/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__744055_408817/2"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Art Brut >> has part",
+          "answer": "Bang Bang Rock & Roll",
+          "retrieved": [
+            "musique/dev/2hop__744055_408817/2",
+            "musique/dev/2hop__744055_408817/8",
+            "musique/dev/2hop__744055_408817/4",
+            "musique/dev/2hop__744055_408817/7",
+            "musique/dev/2hop__744055_408817/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__744055_408817/2"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2911,
+      "final_sources": [
+        "musique/dev/2hop__744055_408817/2"
+      ],
+      "expected_answer": "Eddie Argos",
+      "expected_hops": [
+        "Art Brut",
+        "Eddie Argos"
+      ],
+      "expected_paragraphs": [
+        2,
+        8
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__95673_62765",
+      "question": "who did the leading actor in Sammy Going South play in the ten commandments?",
+      "answer": "The Ten Commandments",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who featured in the film Sammy Going South?",
+          "answer": "Edward G. Robinson, Fergus McClelland and Constance Cummings",
+          "retrieved": [
+            "musique/dev/2hop__95673_62765/18",
+            "musique/dev/2hop__95673_62765/13",
+            "musique/dev/2hop__95673_62765/3",
+            "musique/dev/2hop__95673_62765/16",
+            "musique/dev/2hop__95673_62765/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__95673_62765/18"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who did Edward G. Robinson, Fergus McClelland and Constance Cummings play in the ten commandments",
+          "answer": "The Ten Commandments",
+          "retrieved": [
+            "musique/dev/2hop__95673_62765/6",
+            "musique/dev/2hop__95673_62765/5",
+            "musique/dev/2hop__95673_62765/8",
+            "musique/dev/2hop__95673_62765/15",
+            "musique/dev/2hop__95673_62765/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__95673_62765/6"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.5449,
+      "final_sources": [
+        "musique/dev/2hop__95673_62765/6"
+      ],
+      "expected_answer": "Dathan",
+      "expected_hops": [
+        "Edward G. Robinson",
+        "Dathan"
+      ],
+      "expected_paragraphs": [
+        18,
+        8
+      ],
+      "support_rank": [
+        1,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__1845_38366",
+      "question": "What is the population of the borough that contains the neighborhood of Riverdale?",
+      "answer": "1,438,159",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "In what borough is the Riverdale neighborhood located?",
+          "answer": "Brooklyn",
+          "retrieved": [
+            "musique/dev/2hop__1845_38366/2",
+            "musique/dev/2hop__1845_38366/6",
+            "musique/dev/2hop__1845_38366/17",
+            "musique/dev/2hop__1845_38366/8",
+            "musique/dev/2hop__1845_38366/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__1845_38366/2"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What is the Brooklyn 's population?",
+          "answer": "1,438,159",
+          "retrieved": [
+            "musique/dev/2hop__1845_38366/16",
+            "musique/dev/2hop__1845_38366/0",
+            "musique/dev/2hop__1845_38366/2",
+            "musique/dev/2hop__1845_38366/9",
+            "musique/dev/2hop__1845_38366/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__1845_38366/16"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3147,
+      "final_sources": [
+        "musique/dev/2hop__1845_38366/16"
+      ],
+      "expected_answer": "1,438,159",
+      "expected_hops": [
+        "the Bronx",
+        "1,438,159"
+      ],
+      "expected_paragraphs": [
+        2,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__423972_540249",
+      "question": "Who was the sibling of Nannina de' Medici?",
+      "answer": "Nannina de' Medici",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Nannina de' Medici >> mother",
+          "answer": "Lucrezia de' Medici",
+          "retrieved": [
+            "musique/dev/2hop__423972_540249/8",
+            "musique/dev/2hop__423972_540249/11",
+            "musique/dev/2hop__423972_540249/6",
+            "musique/dev/2hop__423972_540249/1",
+            "musique/dev/2hop__423972_540249/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__423972_540249/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Lucrezia de' Medici >> child",
+          "answer": "Nannina de' Medici",
+          "retrieved": [
+            "musique/dev/2hop__423972_540249/8",
+            "musique/dev/2hop__423972_540249/6",
+            "musique/dev/2hop__423972_540249/11",
+            "musique/dev/2hop__423972_540249/13",
+            "musique/dev/2hop__423972_540249/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__423972_540249/8"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.4778,
+      "final_sources": [
+        "musique/dev/2hop__423972_540249/8"
+      ],
+      "expected_answer": "Giuliano de' Medici",
+      "expected_hops": [
+        "Lucrezia Tornabuoni",
+        "Giuliano de' Medici"
+      ],
+      "expected_paragraphs": [
+        8,
+        5
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "question_id": "2hop__315072_120259",
+      "question": "When was the country Merewalh was a citizen of abolished?",
+      "answer": "1873",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Merewalh >> country of citizenship",
+          "answer": "Saudi Arabia",
+          "retrieved": [
+            "musique/dev/2hop__315072_120259/7_chunk_0",
+            "musique/dev/2hop__315072_120259/4",
+            "musique/dev/2hop__315072_120259/7_chunk_1",
+            "musique/dev/2hop__315072_120259/17",
+            "musique/dev/2hop__315072_120259/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__315072_120259/7_chunk_0"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "When was Saudi Arabia abolished?",
+          "answer": "1873",
+          "retrieved": [
+            "musique/dev/2hop__315072_120259/7_chunk_0",
+            "musique/dev/2hop__315072_120259/13_chunk_0",
+            "musique/dev/2hop__315072_120259/2",
+            "musique/dev/2hop__315072_120259/15",
+            "musique/dev/2hop__315072_120259/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__315072_120259/13_chunk_0"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.5565,
+      "final_sources": [
+        "musique/dev/2hop__315072_120259/13_chunk_0"
+      ],
+      "expected_answer": "918",
+      "expected_hops": [
+        "Mercia",
+        "918"
+      ],
+      "expected_paragraphs": [
+        8,
+        12
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__726717_610238",
+      "question": "What is the network which National Cycle Route 57 is part of an example of?",
+      "answer": "National Cycle Network",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "National Cycle Route 57 >> part of",
+          "answer": "United Kingdom's National Cycle Network",
+          "retrieved": [
+            "musique/dev/2hop__726717_610238/12",
+            "musique/dev/2hop__726717_610238/13",
+            "musique/dev/2hop__726717_610238/14",
+            "musique/dev/2hop__726717_610238/1",
+            "musique/dev/2hop__726717_610238/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__726717_610238/12"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "United Kingdom's National Cycle Network >> instance of",
+          "answer": "National Cycle Network",
+          "retrieved": [
+            "musique/dev/2hop__726717_610238/14",
+            "musique/dev/2hop__726717_610238/12",
+            "musique/dev/2hop__726717_610238/11",
+            "musique/dev/2hop__726717_610238/16",
+            "musique/dev/2hop__726717_610238/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__726717_610238/14"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.3121,
+      "final_sources": [
+        "musique/dev/2hop__726717_610238/14"
+      ],
+      "expected_answer": "national cycling route network",
+      "expected_hops": [
+        "National Cycle Network",
+        "national cycling route network"
+      ],
+      "expected_paragraphs": [
+        12,
+        14
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.5714285714285714
+    },
+    {
+      "question_id": "2hop__152700_141308",
+      "question": "What company is the record label for Oh Woman, Oh Why a part of?",
+      "answer": "Apple Corps Ltd",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Which was the record label for Oh Woman, Oh Why?",
+          "answer": "Apple Records",
+          "retrieved": [
+            "musique/dev/2hop__152700_141308/12",
+            "musique/dev/2hop__152700_141308/19",
+            "musique/dev/2hop__152700_141308/7",
+            "musique/dev/2hop__152700_141308/8",
+            "musique/dev/2hop__152700_141308/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__152700_141308/12"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What company is Apple Records part of?",
+          "answer": "Apple Corps Ltd",
+          "retrieved": [
+            "musique/dev/2hop__152700_141308/13",
+            "musique/dev/2hop__152700_141308/8",
+            "musique/dev/2hop__152700_141308/12",
+            "musique/dev/2hop__152700_141308/4",
+            "musique/dev/2hop__152700_141308/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__152700_141308/13"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 0.2656,
+      "final_sources": [
+        "musique/dev/2hop__152700_141308/13"
+      ],
+      "expected_answer": "Apple Corps",
+      "expected_hops": [
+        "Apple Records",
+        "Apple Corps"
+      ],
+      "expected_paragraphs": [
+        12,
+        13
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.8
+    }
+  ]
+}

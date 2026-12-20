@@ -1,0 +1,2195 @@
+{
+  "summary": {
+    "total": 32,
+    "counts": {
+      "hop_1_em": 18,
+      "hop_2_em": 8,
+      "final_em": 9,
+      "legacy_final_em": 8,
+      "correct_chain": 7,
+      "hop_1_evidence": 27,
+      "hop_2_evidence": 26,
+      "complete_evidence": 26,
+      "completion": 32,
+      "hop_1_wrong_hop_2_wrong": 13,
+      "hop_1_correct_hop_2_wrong": 11,
+      "hop_1_wrong_final_correct": 1,
+      "both_passages_final_wrong": 17,
+      "literal_in_retrieved": 32,
+      "literal_in_citation": 32
+    },
+    "returned_at_1": 1,
+    "precision_at_1": 0.71875,
+    "recall_at_1": 0.35938,
+    "returned_at_3": 3,
+    "precision_at_3": 0.5,
+    "recall_at_3": 0.75,
+    "returned_at_5": 5,
+    "precision_at_5": 0.3375,
+    "recall_at_5": 0.84375,
+    "returned_at_10": 8.28125,
+    "precision_at_10": 0.21176,
+    "recall_at_10": 0.875,
+    "token_precision": 0.29167,
+    "token_recall": 0.3125,
+    "token_f1": 0.29688,
+    "mrr": 0.79115,
+    "mean_seconds": 2.55,
+    "median_seconds": 2.375,
+    "first_errors": {
+      "final match": 9,
+      "hop 1: wrong answer from annotated passage": 6,
+      "hop 1: different passage selected": 3,
+      "hop 1: support absent": 4,
+      "hop 2: wrong answer from annotated passage": 6,
+      "hop 2: support absent": 1,
+      "hop 2: different passage selected": 3
+    }
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__96177_121319",
+      "question": "Where did the star of Dark Hazard study?",
+      "answer": "City College of New York",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who was the star of Dark Hazard?",
+          "answer": "Edward G. Robinson",
+          "retrieved": [
+            "musique/dev/2hop__96177_121319/4",
+            "musique/dev/2hop__96177_121319/10",
+            "musique/dev/2hop__96177_121319/7",
+            "musique/dev/2hop__96177_121319/19",
+            "musique/dev/2hop__96177_121319/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__96177_121319/4"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Where did Edward G. Robinson study or work?",
+          "answer": "City College of New York",
+          "retrieved": [
+            "musique/dev/2hop__96177_121319/2",
+            "musique/dev/2hop__96177_121319/3",
+            "musique/dev/2hop__96177_121319/4",
+            "musique/dev/2hop__96177_121319/0",
+            "musique/dev/2hop__96177_121319/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__96177_121319/2"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.3759,
+      "final_sources": [
+        "musique/dev/2hop__96177_121319/2"
+      ],
+      "expected_answer": "American Academy of Dramatic Arts",
+      "expected_hops": [
+        "Edward G. Robinson",
+        "American Academy of Dramatic Arts"
+      ],
+      "expected_paragraphs": [
+        4,
+        2
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__329676_119915",
+      "question": "In which year did Taifa of Francisco Giner de los Rios' birthplace cease to exist?",
+      "answer": "1091",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Francisco Giner de los Ríos >> place of birth",
+          "answer": "Ronda, Spain",
+          "retrieved": [
+            "musique/dev/2hop__329676_119915/6",
+            "musique/dev/2hop__329676_119915/2",
+            "musique/dev/2hop__329676_119915/3",
+            "musique/dev/2hop__329676_119915/10",
+            "musique/dev/2hop__329676_119915/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__329676_119915/6"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "In which year Taifa of Ronda, Spain ceased to exist?",
+          "answer": "1091",
+          "retrieved": [
+            "musique/dev/2hop__329676_119915/9",
+            "musique/dev/2hop__329676_119915/8",
+            "musique/dev/2hop__329676_119915/13",
+            "musique/dev/2hop__329676_119915/5",
+            "musique/dev/2hop__329676_119915/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__329676_119915/9"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.7669,
+      "final_sources": [
+        "musique/dev/2hop__329676_119915/9"
+      ],
+      "expected_answer": "1065",
+      "expected_hops": [
+        "Ronda",
+        "1065"
+      ],
+      "expected_paragraphs": [
+        6,
+        9
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__640262_122868",
+      "question": "What university did the author of 1967: The Last Good Year attend?",
+      "answer": "University of British Columbia",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "1967: The Last Good Year >> author",
+          "answer": "Pierre Berton",
+          "retrieved": [
+            "musique/dev/2hop__640262_122868/0",
+            "musique/dev/2hop__640262_122868/7",
+            "musique/dev/2hop__640262_122868/9",
+            "musique/dev/2hop__640262_122868/6",
+            "musique/dev/2hop__640262_122868/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__640262_122868/0"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What is the university where Pierre Berton went?",
+          "answer": "University of British Columbia",
+          "retrieved": [
+            "musique/dev/2hop__640262_122868/2",
+            "musique/dev/2hop__640262_122868/0",
+            "musique/dev/2hop__640262_122868/5",
+            "musique/dev/2hop__640262_122868/14",
+            "musique/dev/2hop__640262_122868/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__640262_122868/2"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.4587,
+      "final_sources": [
+        "musique/dev/2hop__640262_122868/2"
+      ],
+      "expected_answer": "University of British Columbia",
+      "expected_hops": [
+        "Pierre Berton",
+        "University of British Columbia"
+      ],
+      "expected_paragraphs": [
+        0,
+        2
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__800166_156034",
+      "question": "What is the river where Long Spruce Generating Station is located a tributary of?",
+      "answer": "Norway spruce",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Long Spruce Generating Station >> located on terrain feature",
+          "answer": "spruce 76 ft December 4, 2002 Wayne, NJ Norway spruce 81 ft November 28, 2001 2000 Buchanan, NY Norway spruce 80",
+          "retrieved": [
+            "musique/dev/2hop__800166_156034/11_chunk_1",
+            "musique/dev/2hop__800166_156034/10",
+            "musique/dev/2hop__800166_156034/11_chunk_0",
+            "musique/dev/2hop__800166_156034/18",
+            "musique/dev/2hop__800166_156034/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__800166_156034/11_chunk_1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What is spruce 76 ft December 4, 2002 Wayne, NJ Norway spruce 81 ft November 28, 2001 2000 Buchanan, NY Norway spruce 80 a tributary of?",
+          "answer": "Norway spruce",
+          "retrieved": [
+            "musique/dev/2hop__800166_156034/11_chunk_1",
+            "musique/dev/2hop__800166_156034/11_chunk_0",
+            "musique/dev/2hop__800166_156034/4",
+            "musique/dev/2hop__800166_156034/13",
+            "musique/dev/2hop__800166_156034/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__800166_156034/11_chunk_1"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 5.5748,
+      "final_sources": [
+        "musique/dev/2hop__800166_156034/11_chunk_1"
+      ],
+      "expected_answer": "Hudson's Bay",
+      "expected_hops": [
+        "Nelson River",
+        "Hudson's Bay"
+      ],
+      "expected_paragraphs": [
+        10,
+        2
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__223823_29905",
+      "question": "How many mandatory transmitters of the Canadian Broadcasting Centre's owner were updated before the deadline?",
+      "answer": "660",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Canadian Broadcasting Centre >> owned by",
+          "answer": "CFFR",
+          "retrieved": [
+            "musique/dev/2hop__223823_29905/8",
+            "musique/dev/2hop__223823_29905/2",
+            "musique/dev/2hop__223823_29905/16",
+            "musique/dev/2hop__223823_29905/9",
+            "musique/dev/2hop__223823_29905/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__223823_29905/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "How many of CFFR 's mandatory transmitters were updated before the deadline?",
+          "answer": "660",
+          "retrieved": [
+            "musique/dev/2hop__223823_29905/14",
+            "musique/dev/2hop__223823_29905/8",
+            "musique/dev/2hop__223823_29905/7_chunk_0",
+            "musique/dev/2hop__223823_29905/17",
+            "musique/dev/2hop__223823_29905/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__223823_29905/8"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 3.0153,
+      "final_sources": [
+        "musique/dev/2hop__223823_29905/8"
+      ],
+      "expected_answer": "only about half",
+      "expected_hops": [
+        "CBC",
+        "only about half"
+      ],
+      "expected_paragraphs": [
+        12,
+        7
+      ],
+      "support_rank": [
+        null,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__516918_126537",
+      "question": "In what year was the successor of Sperry Corporation established?",
+      "answer": "1935",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Sperry Corporation >> followed by",
+          "answer": "Top - Siders",
+          "retrieved": [
+            "musique/dev/2hop__516918_126537/0",
+            "musique/dev/2hop__516918_126537/17",
+            "musique/dev/2hop__516918_126537/4",
+            "musique/dev/2hop__516918_126537/8",
+            "musique/dev/2hop__516918_126537/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__516918_126537/0"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "In what year did Top - Siders first exist?",
+          "answer": "1935",
+          "retrieved": [
+            "musique/dev/2hop__516918_126537/0",
+            "musique/dev/2hop__516918_126537/4",
+            "musique/dev/2hop__516918_126537/7",
+            "musique/dev/2hop__516918_126537/10",
+            "musique/dev/2hop__516918_126537/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__516918_126537/0"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.5579,
+      "final_sources": [
+        "musique/dev/2hop__516918_126537/0"
+      ],
+      "expected_answer": "1986",
+      "expected_hops": [
+        "Unisys",
+        "1986"
+      ],
+      "expected_paragraphs": [
+        8,
+        4
+      ],
+      "support_rank": [
+        4,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__424908_500483",
+      "question": "What shares a border with the administrative district where Bieliny, Świętokrzyskie Voivodeship is the capital?",
+      "answer": "Wielka",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Bieliny, Świętokrzyskie Voivodeship >> capital of",
+          "answer": "Kielce",
+          "retrieved": [
+            "musique/dev/2hop__424908_500483/11",
+            "musique/dev/2hop__424908_500483/8",
+            "musique/dev/2hop__424908_500483/7",
+            "musique/dev/2hop__424908_500483/1",
+            "musique/dev/2hop__424908_500483/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__424908_500483/11"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Kielce >> shares border with",
+          "answer": "Wielka",
+          "retrieved": [
+            "musique/dev/2hop__424908_500483/7",
+            "musique/dev/2hop__424908_500483/12",
+            "musique/dev/2hop__424908_500483/11",
+            "musique/dev/2hop__424908_500483/14",
+            "musique/dev/2hop__424908_500483/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__424908_500483/12"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.5537,
+      "final_sources": [
+        "musique/dev/2hop__424908_500483/12"
+      ],
+      "expected_answer": "Gmina Daleszyce",
+      "expected_hops": [
+        "Gmina Bieliny",
+        "Gmina Daleszyce"
+      ],
+      "expected_paragraphs": [
+        11,
+        7
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__754753_57816",
+      "question": "What is the U.S. News ranking of the law school at Carlos Alvarez's employer?",
+      "answer": "FIU College of Law",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Carlos Alvarez >> employer",
+          "answer": "Florida International University",
+          "retrieved": [
+            "musique/dev/2hop__754753_57816/8",
+            "musique/dev/2hop__754753_57816/4",
+            "musique/dev/2hop__754753_57816/13",
+            "musique/dev/2hop__754753_57816/10",
+            "musique/dev/2hop__754753_57816/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__754753_57816/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Florida International University law school ranking us news",
+          "answer": "FIU College of Law",
+          "retrieved": [
+            "musique/dev/2hop__754753_57816/3",
+            "musique/dev/2hop__754753_57816/7",
+            "musique/dev/2hop__754753_57816/14_chunk_0",
+            "musique/dev/2hop__754753_57816/17_chunk_0",
+            "musique/dev/2hop__754753_57816/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__754753_57816/3"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.221,
+      "final_sources": [
+        "musique/dev/2hop__754753_57816/3"
+      ],
+      "expected_answer": "100",
+      "expected_hops": [
+        "Florida International University",
+        "100"
+      ],
+      "expected_paragraphs": [
+        8,
+        3
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__278022_71701",
+      "question": "what year did the Japanese get to city where Wang Yue died and the rest of Guangdong province?",
+      "answer": "1895",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Wang Yue >> place of death",
+          "answer": "Guangdong",
+          "retrieved": [
+            "musique/dev/2hop__278022_71701/16",
+            "musique/dev/2hop__278022_71701/13",
+            "musique/dev/2hop__278022_71701/18",
+            "musique/dev/2hop__278022_71701/7",
+            "musique/dev/2hop__278022_71701/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__278022_71701/16"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "what year did the japanese get to Guangdong and the rest of guangdong province",
+          "answer": "1895",
+          "retrieved": [
+            "musique/dev/2hop__278022_71701/10",
+            "musique/dev/2hop__278022_71701/5",
+            "musique/dev/2hop__278022_71701/15",
+            "musique/dev/2hop__278022_71701/9",
+            "musique/dev/2hop__278022_71701/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__278022_71701/5"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.5612,
+      "final_sources": [
+        "musique/dev/2hop__278022_71701/5"
+      ],
+      "expected_answer": "November 5",
+      "expected_hops": [
+        "Foshan",
+        "November 5"
+      ],
+      "expected_paragraphs": [
+        16,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__158010_58067",
+      "question": "Who was honoured with the highest award a citizen without military experience in India before becoming a president?",
+      "answer": "Nelson Mandela",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the highest award a citizen without military experiencecan achieve in India?",
+          "answer": "Bharat Ratna",
+          "retrieved": [
+            "musique/dev/2hop__158010_58067/14",
+            "musique/dev/2hop__158010_58067/12",
+            "musique/dev/2hop__158010_58067/3",
+            "musique/dev/2hop__158010_58067/19_chunk_0",
+            "musique/dev/2hop__158010_58067/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__158010_58067/14"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who was honoured with Bharat Ratna before he became president of india",
+          "answer": "Nelson Mandela",
+          "retrieved": [
+            "musique/dev/2hop__158010_58067/12",
+            "musique/dev/2hop__158010_58067/14",
+            "musique/dev/2hop__158010_58067/19_chunk_0",
+            "musique/dev/2hop__158010_58067/3",
+            "musique/dev/2hop__158010_58067/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__158010_58067/3"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.318,
+      "final_sources": [
+        "musique/dev/2hop__158010_58067/3"
+      ],
+      "expected_answer": "A.P.J. Abdul Kalam",
+      "expected_hops": [
+        "Bharat Ratna",
+        "A.P.J. Abdul Kalam"
+      ],
+      "expected_paragraphs": [
+        8,
+        16
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__507722_124896",
+      "question": "Who is the father of the author of Novum Organum?",
+      "answer": "Nicholas Bacon",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Novum Organum >> author",
+          "answer": "Francis Bacon",
+          "retrieved": [
+            "musique/dev/2hop__507722_124896/13",
+            "musique/dev/2hop__507722_124896/19",
+            "musique/dev/2hop__507722_124896/6",
+            "musique/dev/2hop__507722_124896/0",
+            "musique/dev/2hop__507722_124896/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__507722_124896/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What is the name of Francis Bacon father?",
+          "answer": "Nicholas Bacon",
+          "retrieved": [
+            "musique/dev/2hop__507722_124896/11",
+            "musique/dev/2hop__507722_124896/13",
+            "musique/dev/2hop__507722_124896/17",
+            "musique/dev/2hop__507722_124896/0",
+            "musique/dev/2hop__507722_124896/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__507722_124896/11"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.0917,
+      "final_sources": [
+        "musique/dev/2hop__507722_124896/11"
+      ],
+      "expected_answer": "Nicholas Bacon",
+      "expected_hops": [
+        "Francis Bacon",
+        "Nicholas Bacon"
+      ],
+      "expected_paragraphs": [
+        13,
+        11
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__730788_72813",
+      "question": "Who does the Girlfriend performer play in The Wire?",
+      "answer": "Girlfriend",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Girlfriend >> performer",
+          "answer": "Bobby Brown",
+          "retrieved": [
+            "musique/dev/2hop__730788_72813/9",
+            "musique/dev/2hop__730788_72813/14",
+            "musique/dev/2hop__730788_72813/13",
+            "musique/dev/2hop__730788_72813/0",
+            "musique/dev/2hop__730788_72813/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__730788_72813/9"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who does Bobby Brown play in the wire",
+          "answer": "Girlfriend",
+          "retrieved": [
+            "musique/dev/2hop__730788_72813/19",
+            "musique/dev/2hop__730788_72813/9",
+            "musique/dev/2hop__730788_72813/12",
+            "musique/dev/2hop__730788_72813/16_chunk_0",
+            "musique/dev/2hop__730788_72813/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__730788_72813/9"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.1849,
+      "final_sources": [
+        "musique/dev/2hop__730788_72813/9"
+      ],
+      "expected_answer": "a Western District uniformed officer",
+      "expected_hops": [
+        "Bobby Brown",
+        "a Western District uniformed officer"
+      ],
+      "expected_paragraphs": [
+        9,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__797443_120537",
+      "question": "When was the organization that manufactured BAe 146 abolished?",
+      "answer": "30 November 1999",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "BAe 146 >> manufacturer",
+          "answer": "British Aerospace",
+          "retrieved": [
+            "musique/dev/2hop__797443_120537/19",
+            "musique/dev/2hop__797443_120537/3",
+            "musique/dev/2hop__797443_120537/2",
+            "musique/dev/2hop__797443_120537/15",
+            "musique/dev/2hop__797443_120537/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__797443_120537/19"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "When was British Aerospace abolished?",
+          "answer": "30 November 1999",
+          "retrieved": [
+            "musique/dev/2hop__797443_120537/15",
+            "musique/dev/2hop__797443_120537/19",
+            "musique/dev/2hop__797443_120537/17",
+            "musique/dev/2hop__797443_120537/5",
+            "musique/dev/2hop__797443_120537/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__797443_120537/15"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 1.3776,
+      "final_sources": [
+        "musique/dev/2hop__797443_120537/15"
+      ],
+      "expected_answer": "30 November 1999",
+      "expected_hops": [
+        "British Aerospace",
+        "30 November 1999"
+      ],
+      "expected_paragraphs": [
+        19,
+        15
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__608902_653666",
+      "question": "Who is the mother of Katharine Smith Salisbury's brother?",
+      "answer": "Lucy Mack Smith",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Katharine Smith Salisbury >> sibling",
+          "answer": "Joseph Smith",
+          "retrieved": [
+            "musique/dev/2hop__608902_653666/7",
+            "musique/dev/2hop__608902_653666/8",
+            "musique/dev/2hop__608902_653666/3",
+            "musique/dev/2hop__608902_653666/19",
+            "musique/dev/2hop__608902_653666/6_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__608902_653666/7"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Joseph Smith >> mother",
+          "answer": "Lucy Mack Smith",
+          "retrieved": [
+            "musique/dev/2hop__608902_653666/14",
+            "musique/dev/2hop__608902_653666/7",
+            "musique/dev/2hop__608902_653666/8",
+            "musique/dev/2hop__608902_653666/6_chunk_0",
+            "musique/dev/2hop__608902_653666/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__608902_653666/14"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.1036,
+      "final_sources": [
+        "musique/dev/2hop__608902_653666/14"
+      ],
+      "expected_answer": "Lucy Mack Smith",
+      "expected_hops": [
+        "Joseph Smith",
+        "Lucy Mack Smith"
+      ],
+      "expected_paragraphs": [
+        7,
+        14
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__159816_37168",
+      "question": "According to QS World University Rankings where does the university where Hawass graduated rank?",
+      "answer": "701+ range",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where did Hawass graduate from university?",
+          "answer": "Alexandria University",
+          "retrieved": [
+            "musique/dev/2hop__159816_37168/4",
+            "musique/dev/2hop__159816_37168/19",
+            "musique/dev/2hop__159816_37168/11",
+            "musique/dev/2hop__159816_37168/0",
+            "musique/dev/2hop__159816_37168/14_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__159816_37168/4"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "According to QS World University Rankings where does Alexandria University rank?",
+          "answer": "701+ range",
+          "retrieved": [
+            "musique/dev/2hop__159816_37168/16",
+            "musique/dev/2hop__159816_37168/14_chunk_0",
+            "musique/dev/2hop__159816_37168/2",
+            "musique/dev/2hop__159816_37168/18",
+            "musique/dev/2hop__159816_37168/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__159816_37168/16"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.0297,
+      "final_sources": [
+        "musique/dev/2hop__159816_37168/16"
+      ],
+      "expected_answer": "551-600",
+      "expected_hops": [
+        "Cairo University",
+        "551-600"
+      ],
+      "expected_paragraphs": [
+        4,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__864201_80026",
+      "question": "Who played the character with the same name as the Volcano Girls performer in Willy Wonka and the Chocolate Factory?",
+      "answer": "Gene Wilder",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Volcano Girls >> performer",
+          "answer": "Del LaGrace Volcano",
+          "retrieved": [
+            "musique/dev/2hop__864201_80026/11",
+            "musique/dev/2hop__864201_80026/18",
+            "musique/dev/2hop__864201_80026/0",
+            "musique/dev/2hop__864201_80026/9",
+            "musique/dev/2hop__864201_80026/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__864201_80026/11"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "who played Del LaGrace Volcano in willy wonka and the chocolate factory",
+          "answer": "Gene Wilder",
+          "retrieved": [
+            "musique/dev/2hop__864201_80026/3",
+            "musique/dev/2hop__864201_80026/2",
+            "musique/dev/2hop__864201_80026/8",
+            "musique/dev/2hop__864201_80026/10",
+            "musique/dev/2hop__864201_80026/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__864201_80026/3"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.1031,
+      "final_sources": [
+        "musique/dev/2hop__864201_80026/3"
+      ],
+      "expected_answer": "Julie Dawn Cole",
+      "expected_hops": [
+        "Veruca Salt",
+        "Julie Dawn Cole"
+      ],
+      "expected_paragraphs": [
+        18,
+        9
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__79875_84469",
+      "question": "In the movie A League of their Own, who played the husband of the person who also played Thelma in the movie Thelma and Louise?",
+      "answer": "Sister Husband",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who played thelma in the movie thelma and louise",
+          "answer": "Geena Davis",
+          "retrieved": [
+            "musique/dev/2hop__79875_84469/5",
+            "musique/dev/2hop__79875_84469/7",
+            "musique/dev/2hop__79875_84469/10",
+            "musique/dev/2hop__79875_84469/13",
+            "musique/dev/2hop__79875_84469/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__79875_84469/5"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Geena Davis husband in league of their own",
+          "answer": "Sister Husband",
+          "retrieved": [
+            "musique/dev/2hop__79875_84469/3_chunk_1",
+            "musique/dev/2hop__79875_84469/3_chunk_0",
+            "musique/dev/2hop__79875_84469/17",
+            "musique/dev/2hop__79875_84469/19",
+            "musique/dev/2hop__79875_84469/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__79875_84469/3_chunk_1"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.6358,
+      "final_sources": [
+        "musique/dev/2hop__79875_84469/3_chunk_1"
+      ],
+      "expected_answer": "Bill Pullman",
+      "expected_hops": [
+        "Geena Davis",
+        "Bill Pullman"
+      ],
+      "expected_paragraphs": [
+        5,
+        17
+      ],
+      "support_rank": [
+        1,
+        3
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__6265_718451",
+      "question": "What field of work did the person who first recognized that hydrogen was a discrete substance work in?",
+      "answer": "physics",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who first recognized that hydrogen was a discrete substance?",
+          "answer": "Henry Cavendish",
+          "retrieved": [
+            "musique/dev/2hop__6265_718451/1",
+            "musique/dev/2hop__6265_718451/18",
+            "musique/dev/2hop__6265_718451/15",
+            "musique/dev/2hop__6265_718451/10",
+            "musique/dev/2hop__6265_718451/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__6265_718451/1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Henry Cavendish >> field of work",
+          "answer": "physics",
+          "retrieved": [
+            "musique/dev/2hop__6265_718451/5",
+            "musique/dev/2hop__6265_718451/18",
+            "musique/dev/2hop__6265_718451/1",
+            "musique/dev/2hop__6265_718451/8",
+            "musique/dev/2hop__6265_718451/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__6265_718451/5"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.5069,
+      "final_sources": [
+        "musique/dev/2hop__6265_718451/5"
+      ],
+      "expected_answer": "physic",
+      "expected_hops": [
+        "Henry Cavendish",
+        "physic"
+      ],
+      "expected_paragraphs": [
+        1,
+        5
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__21104_16335",
+      "question": "The group representing at least 70% of Jews worldwide and Italians may be genetically similar due to what two factors?",
+      "answer": "inter-marriage and conversions in the time of the Roman Empire",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Which group represents at least 70% of Jews worldwide?",
+          "answer": "Jewish population",
+          "retrieved": [
+            "musique/dev/2hop__21104_16335/7",
+            "musique/dev/2hop__21104_16335/5",
+            "musique/dev/2hop__21104_16335/2",
+            "musique/dev/2hop__21104_16335/15_chunk_0",
+            "musique/dev/2hop__21104_16335/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__21104_16335/7"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Jewish population and Italians may be genetically similar due to what two factors?",
+          "answer": "inter-marriage and conversions in the time of the Roman Empire",
+          "retrieved": [
+            "musique/dev/2hop__21104_16335/15_chunk_1",
+            "musique/dev/2hop__21104_16335/16",
+            "musique/dev/2hop__21104_16335/12",
+            "musique/dev/2hop__21104_16335/6_chunk_0",
+            "musique/dev/2hop__21104_16335/15_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__21104_16335/15_chunk_1"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.8063,
+      "final_sources": [
+        "musique/dev/2hop__21104_16335/15_chunk_1"
+      ],
+      "expected_answer": "inter-marriage and conversions in the time of the Roman Empire",
+      "expected_hops": [
+        "Ashkenazi Jews",
+        "inter-marriage and conversions in the time of the Roman Empire"
+      ],
+      "expected_paragraphs": [
+        5,
+        15
+      ],
+      "support_rank": [
+        2,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__780652_93362",
+      "question": "What film features Anil Devgan's sibling?",
+      "answer": "Ajay Devgn",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Anil Devgan >> sibling",
+          "answer": "Veeru Devgan",
+          "retrieved": [
+            "musique/dev/2hop__780652_93362/9",
+            "musique/dev/2hop__780652_93362/12",
+            "musique/dev/2hop__780652_93362/5",
+            "musique/dev/2hop__780652_93362/3",
+            "musique/dev/2hop__780652_93362/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__780652_93362/9"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Veeru Devgan preity zinta and madhuri dixit movie",
+          "answer": "Ajay Devgn",
+          "retrieved": [
+            "musique/dev/2hop__780652_93362/0",
+            "musique/dev/2hop__780652_93362/8",
+            "musique/dev/2hop__780652_93362/18",
+            "musique/dev/2hop__780652_93362/3",
+            "musique/dev/2hop__780652_93362/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__780652_93362/8"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.374,
+      "final_sources": [
+        "musique/dev/2hop__780652_93362/8"
+      ],
+      "expected_answer": "Yeh Raaste Hain Pyaar Ke",
+      "expected_hops": [
+        "Ajay Devgan",
+        "Yeh Raaste Hain Pyaar Ke"
+      ],
+      "expected_paragraphs": [
+        9,
+        8
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__82378_158266",
+      "question": "The top ballet company in the top bauxite producing country is what?",
+      "answer": "The Australian Ballet",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "where does most of the bauxite come from",
+          "answer": "Australia",
+          "retrieved": [
+            "musique/dev/2hop__82378_158266/11",
+            "musique/dev/2hop__82378_158266/7",
+            "musique/dev/2hop__82378_158266/2",
+            "musique/dev/2hop__82378_158266/4_chunk_1",
+            "musique/dev/2hop__82378_158266/4_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__82378_158266/11"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Name one ballet company in Australia .",
+          "answer": "The Australian Ballet",
+          "retrieved": [
+            "musique/dev/2hop__82378_158266/4_chunk_1",
+            "musique/dev/2hop__82378_158266/19",
+            "musique/dev/2hop__82378_158266/12",
+            "musique/dev/2hop__82378_158266/5",
+            "musique/dev/2hop__82378_158266/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__82378_158266/4_chunk_1"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.8271,
+      "final_sources": [
+        "musique/dev/2hop__82378_158266/4_chunk_1"
+      ],
+      "expected_answer": "The Australian Ballet",
+      "expected_hops": [
+        "Australia",
+        "The Australian Ballet"
+      ],
+      "expected_paragraphs": [
+        11,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__539184_119915",
+      "question": "In what year did Taifa, of the birthplace of Ibn Abbad al-Rundi, cease to exist?",
+      "answer": "1091",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Ibn Abbad al-Rundi >> place of birth",
+          "answer": "Ronda",
+          "retrieved": [
+            "musique/dev/2hop__539184_119915/14",
+            "musique/dev/2hop__539184_119915/16",
+            "musique/dev/2hop__539184_119915/11",
+            "musique/dev/2hop__539184_119915/2",
+            "musique/dev/2hop__539184_119915/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__539184_119915/14"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "In which year Taifa of Ronda ceased to exist?",
+          "answer": "1091",
+          "retrieved": [
+            "musique/dev/2hop__539184_119915/10",
+            "musique/dev/2hop__539184_119915/3",
+            "musique/dev/2hop__539184_119915/6",
+            "musique/dev/2hop__539184_119915/13",
+            "musique/dev/2hop__539184_119915/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__539184_119915/10"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.827,
+      "final_sources": [
+        "musique/dev/2hop__539184_119915/10"
+      ],
+      "expected_answer": "1065",
+      "expected_hops": [
+        "Ronda",
+        "1065"
+      ],
+      "expected_paragraphs": [
+        14,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__865961_159109",
+      "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+      "answer": "ISO 3166-2:KM",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "ISO 3166-2:CV >> country",
+          "answer": "International Organization for Standardization",
+          "retrieved": [
+            "musique/dev/2hop__865961_159109/13",
+            "musique/dev/2hop__865961_159109/5",
+            "musique/dev/2hop__865961_159109/9",
+            "musique/dev/2hop__865961_159109/4",
+            "musique/dev/2hop__865961_159109/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__865961_159109/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Where is International Organization for Standardization located?",
+          "answer": "ISO 3166-2:KM",
+          "retrieved": [
+            "musique/dev/2hop__865961_159109/9",
+            "musique/dev/2hop__865961_159109/17",
+            "musique/dev/2hop__865961_159109/16",
+            "musique/dev/2hop__865961_159109/6",
+            "musique/dev/2hop__865961_159109/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__865961_159109/9"
+          ],
+          "reader": "flan"
+        }
+      ],
+      "seconds": 1.4436,
+      "final_sources": [
+        "musique/dev/2hop__865961_159109/9"
+      ],
+      "expected_answer": "central Atlantic Ocean",
+      "expected_hops": [
+        "Cabo Verde",
+        "central Atlantic Ocean"
+      ],
+      "expected_paragraphs": [
+        13,
+        11
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__846388_19320",
+      "question": "What worldwide ranking does the university that Pedro Ramirez Vasquez attended hold?",
+      "answer": "World Reputation Rankings",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Pedro Ramírez Vázquez >> educated at",
+          "answer": "Monterrey Institute of Technology and Higher Education",
+          "retrieved": [
+            "musique/dev/2hop__846388_19320/5",
+            "musique/dev/2hop__846388_19320/16",
+            "musique/dev/2hop__846388_19320/15",
+            "musique/dev/2hop__846388_19320/8",
+            "musique/dev/2hop__846388_19320/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__846388_19320/5"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "What worldwide ranking does Monterrey Institute of Technology and Higher Education hold?",
+          "answer": "World Reputation Rankings",
+          "retrieved": [
+            "musique/dev/2hop__846388_19320/18_chunk_0",
+            "musique/dev/2hop__846388_19320/17",
+            "musique/dev/2hop__846388_19320/18_chunk_1",
+            "musique/dev/2hop__846388_19320/5",
+            "musique/dev/2hop__846388_19320/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__846388_19320/18_chunk_0"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.1462,
+      "final_sources": [
+        "musique/dev/2hop__846388_19320/18_chunk_0"
+      ],
+      "expected_answer": "74th",
+      "expected_hops": [
+        "UNAM",
+        "74th"
+      ],
+      "expected_paragraphs": [
+        1,
+        17
+      ],
+      "support_rank": [
+        null,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__839126_472799",
+      "question": "Which competition did the performer of Cadore 33 participated?",
+      "answer": "Via Dalma II",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Cadore 33 >> performer",
+          "answer": "Sergio Dalma",
+          "retrieved": [
+            "musique/dev/2hop__839126_472799/14",
+            "musique/dev/2hop__839126_472799/12",
+            "musique/dev/2hop__839126_472799/4",
+            "musique/dev/2hop__839126_472799/16",
+            "musique/dev/2hop__839126_472799/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__839126_472799/14"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Sergio Dalma >> participant in",
+          "answer": "Via Dalma II",
+          "retrieved": [
+            "musique/dev/2hop__839126_472799/14",
+            "musique/dev/2hop__839126_472799/12",
+            "musique/dev/2hop__839126_472799/4",
+            "musique/dev/2hop__839126_472799/2",
+            "musique/dev/2hop__839126_472799/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__839126_472799/14"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.6911,
+      "final_sources": [
+        "musique/dev/2hop__839126_472799/14"
+      ],
+      "expected_answer": "Eurovision Song Contest 1991",
+      "expected_hops": [
+        "Sergio Dalma",
+        "Eurovision Song Contest 1991"
+      ],
+      "expected_paragraphs": [
+        14,
+        12
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__6870_16335",
+      "question": "What two factors might lead to genetic similarity between Ashkenazi Jews and the city's second largest ethnic group?",
+      "answer": "inter-marriage and conversions in the time of the Roman Empire",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the second largest ethnic group in the city?",
+          "answer": "Italians",
+          "retrieved": [
+            "musique/dev/2hop__6870_16335/13",
+            "musique/dev/2hop__6870_16335/12_chunk_0",
+            "musique/dev/2hop__6870_16335/12_chunk_1",
+            "musique/dev/2hop__6870_16335/14_chunk_1",
+            "musique/dev/2hop__6870_16335/14_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__6870_16335/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Ashkenazi Jews and Italians may be genetically similar due to what two factors?",
+          "answer": "inter-marriage and conversions in the time of the Roman Empire",
+          "retrieved": [
+            "musique/dev/2hop__6870_16335/3_chunk_1",
+            "musique/dev/2hop__6870_16335/16_chunk_0",
+            "musique/dev/2hop__6870_16335/8",
+            "musique/dev/2hop__6870_16335/3_chunk_0",
+            "musique/dev/2hop__6870_16335/14_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__6870_16335/3_chunk_1"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 4.664,
+      "final_sources": [
+        "musique/dev/2hop__6870_16335/3_chunk_1"
+      ],
+      "expected_answer": "inter-marriage and conversions in the time of the Roman Empire",
+      "expected_hops": [
+        "Italians",
+        "inter-marriage and conversions in the time of the Roman Empire"
+      ],
+      "expected_paragraphs": [
+        13,
+        3
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__147212_60904",
+      "question": "Who owns the rehabilitation center at the place where Hank Moonjean died?",
+      "answer": "Jack Michel",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where did Hank Moonjean live when he died?",
+          "answer": "Hollywood Hills",
+          "retrieved": [
+            "musique/dev/2hop__147212_60904/1",
+            "musique/dev/2hop__147212_60904/2",
+            "musique/dev/2hop__147212_60904/11_chunk_0",
+            "musique/dev/2hop__147212_60904/11_chunk_1",
+            "musique/dev/2hop__147212_60904/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__147212_60904/1"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "rehabilitation center at Hollywood Hills who owns it",
+          "answer": "Jack Michel",
+          "retrieved": [
+            "musique/dev/2hop__147212_60904/6",
+            "musique/dev/2hop__147212_60904/4",
+            "musique/dev/2hop__147212_60904/5",
+            "musique/dev/2hop__147212_60904/13",
+            "musique/dev/2hop__147212_60904/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__147212_60904/6"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.2276,
+      "final_sources": [
+        "musique/dev/2hop__147212_60904/6"
+      ],
+      "expected_answer": "Jack Michel",
+      "expected_hops": [
+        "Hollywood Hills",
+        "Jack Michel"
+      ],
+      "expected_paragraphs": [
+        1,
+        6
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__35137_22943",
+      "question": "Where did the author of The Canon of Medicine think Venus was in relation to the sun?",
+      "answer": "Ptolemaic cosmology",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who wrote The Canon of Medicine?",
+          "answer": "Avicenna",
+          "retrieved": [
+            "musique/dev/2hop__35137_22943/7",
+            "musique/dev/2hop__35137_22943/6",
+            "musique/dev/2hop__35137_22943/0_chunk_0",
+            "musique/dev/2hop__35137_22943/5",
+            "musique/dev/2hop__35137_22943/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__35137_22943/7"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Where did Avicenna think Venus was in relation to the sun?",
+          "answer": "Ptolemaic cosmology",
+          "retrieved": [
+            "musique/dev/2hop__35137_22943/17_chunk_0",
+            "musique/dev/2hop__35137_22943/8_chunk_0",
+            "musique/dev/2hop__35137_22943/17_chunk_1",
+            "musique/dev/2hop__35137_22943/1",
+            "musique/dev/2hop__35137_22943/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__35137_22943/17_chunk_0"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 3.5708,
+      "final_sources": [
+        "musique/dev/2hop__35137_22943/17_chunk_0"
+      ],
+      "expected_answer": "below the Sun",
+      "expected_hops": [
+        "Avicenna",
+        "below the Sun"
+      ],
+      "expected_paragraphs": [
+        7,
+        17
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__130867_54221",
+      "question": "What time of day can you start purchasing alcohol in the state that includes Narraguagus High School?",
+      "answer": "5am and 1am",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What state is Narraguagus High School located?",
+          "answer": "Maine",
+          "retrieved": [
+            "musique/dev/2hop__130867_54221/8",
+            "musique/dev/2hop__130867_54221/2",
+            "musique/dev/2hop__130867_54221/15",
+            "musique/dev/2hop__130867_54221/12",
+            "musique/dev/2hop__130867_54221/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__130867_54221/8"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "how early can you buy alcohol in Maine",
+          "answer": "5am and 1am",
+          "retrieved": [
+            "musique/dev/2hop__130867_54221/16",
+            "musique/dev/2hop__130867_54221/1",
+            "musique/dev/2hop__130867_54221/9",
+            "musique/dev/2hop__130867_54221/8",
+            "musique/dev/2hop__130867_54221/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__130867_54221/16"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.6197,
+      "final_sources": [
+        "musique/dev/2hop__130867_54221/16"
+      ],
+      "expected_answer": "5am",
+      "expected_hops": [
+        "Maine",
+        "5am"
+      ],
+      "expected_paragraphs": [
+        8,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__403580_37168",
+      "question": "According to QS World University Rankings, what is the ranking of the place that employed Said Ashour?",
+      "answer": "401-500",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Said Ashour >> employer",
+          "answer": "Cairo University",
+          "retrieved": [
+            "musique/dev/2hop__403580_37168/15",
+            "musique/dev/2hop__403580_37168/18_chunk_1",
+            "musique/dev/2hop__403580_37168/2",
+            "musique/dev/2hop__403580_37168/12",
+            "musique/dev/2hop__403580_37168/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__403580_37168/15"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "According to QS World University Rankings where does Cairo University rank?",
+          "answer": "401-500",
+          "retrieved": [
+            "musique/dev/2hop__403580_37168/12",
+            "musique/dev/2hop__403580_37168/4",
+            "musique/dev/2hop__403580_37168/5",
+            "musique/dev/2hop__403580_37168/1",
+            "musique/dev/2hop__403580_37168/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__403580_37168/12"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.6221,
+      "final_sources": [
+        "musique/dev/2hop__403580_37168/12"
+      ],
+      "expected_answer": "551-600",
+      "expected_hops": [
+        "Cairo University",
+        "551-600"
+      ],
+      "expected_paragraphs": [
+        15,
+        12
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__650138_22402",
+      "question": "How many students attend the school where Max Huber attended?",
+      "answer": "32,000",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Max Huber >> educated at",
+          "answer": "Lamont University",
+          "retrieved": [
+            "musique/dev/2hop__650138_22402/10",
+            "musique/dev/2hop__650138_22402/12_chunk_0",
+            "musique/dev/2hop__650138_22402/13",
+            "musique/dev/2hop__650138_22402/14",
+            "musique/dev/2hop__650138_22402/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__650138_22402/10"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "How many students attend Lamont University ?",
+          "answer": "32,000",
+          "retrieved": [
+            "musique/dev/2hop__650138_22402/0_chunk_0",
+            "musique/dev/2hop__650138_22402/0_chunk_1",
+            "musique/dev/2hop__650138_22402/4",
+            "musique/dev/2hop__650138_22402/17",
+            "musique/dev/2hop__650138_22402/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__650138_22402/9"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 2.2573,
+      "final_sources": [
+        "musique/dev/2hop__650138_22402/9"
+      ],
+      "expected_answer": "nearly 25,000",
+      "expected_hops": [
+        "University of Zurich",
+        "nearly 25,000"
+      ],
+      "expected_paragraphs": [
+        16,
+        1
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__728887_159109",
+      "question": "Where is Assomada located?",
+      "answer": "northern Spain",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Assomada >> country",
+          "answer": "Basque Country",
+          "retrieved": [
+            "musique/dev/2hop__728887_159109/13",
+            "musique/dev/2hop__728887_159109/5",
+            "musique/dev/2hop__728887_159109/11",
+            "musique/dev/2hop__728887_159109/6",
+            "musique/dev/2hop__728887_159109/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__728887_159109/13"
+          ],
+          "reader": "flan"
+        },
+        {
+          "question": "Where is Basque Country located?",
+          "answer": "northern Spain",
+          "retrieved": [
+            "musique/dev/2hop__728887_159109/15",
+            "musique/dev/2hop__728887_159109/17",
+            "musique/dev/2hop__728887_159109/13",
+            "musique/dev/2hop__728887_159109/1",
+            "musique/dev/2hop__728887_159109/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__728887_159109/15"
+          ],
+          "reader": "target_prompt"
+        }
+      ],
+      "seconds": 1.078,
+      "final_sources": [
+        "musique/dev/2hop__728887_159109/15"
+      ],
+      "expected_answer": "central Atlantic Ocean",
+      "expected_hops": [
+        "Cabo Verde",
+        "central Atlantic Ocean"
+      ],
+      "expected_paragraphs": [
+        4,
+        11
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    }
+  ]
+}

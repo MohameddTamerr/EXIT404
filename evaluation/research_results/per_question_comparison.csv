@@ -1,0 +1,561 @@
+group,method,question_id,question,expected_answer,baseline_answer,answer,change,baseline_chain_correct,chain_correct,complete_evidence,status,seconds
+dev,agreement,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,,same,False,False,False,insufficient_evidence,0.9219
+dev,agreement,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,,same,False,False,False,insufficient_evidence,0.6145
+dev,agreement,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,,same,False,False,False,insufficient_evidence,1.9725
+dev,agreement,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,,same,False,False,False,insufficient_evidence,0.6179
+dev,agreement,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,,same,False,False,True,insufficient_evidence,1.2335
+dev,agreement,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Caroline LeRoy Webster,loss,True,False,True,answered,1.356
+dev,agreement,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Anne of Austria,same,False,False,True,answered,1.8637
+dev,agreement,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,,same,False,False,True,insufficient_evidence,0.529
+dev,agreement,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,,same,False,False,True,insufficient_evidence,2.0078
+dev,agreement,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Mozambique,same,False,False,True,answered,1.3505
+dev,agreement,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,,same,False,False,False,insufficient_evidence,0.3522
+dev,agreement,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,,same,False,False,False,insufficient_evidence,1.1232
+dev,agreement,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,1.169
+dev,agreement,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Imperial,loss,False,False,True,answered,1.9024
+dev,agreement,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,1.1678
+dev,agreement,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,,same,False,False,False,insufficient_evidence,1.4041
+dev,agreement,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,0.8835
+dev,agreement,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,True,insufficient_evidence,1.6777
+dev,agreement,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,,same,False,False,True,insufficient_evidence,1.3469
+dev,agreement,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,,loss,False,False,False,insufficient_evidence,1.8519
+dev,agreement,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,,same,False,False,False,insufficient_evidence,1.0402
+dev,agreement,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,,same,False,False,False,insufficient_evidence,0.5188
+dev,agreement,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,1.7696
+dev,agreement,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,1.8334
+dev,base,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,1.9873
+dev,base,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,Steven Spielberg,same,False,False,False,answered,0.9574
+dev,base,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Chihuahua,same,False,False,True,answered,2.0807
+dev,base,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,"Alma, Wisconsin",same,False,False,False,answered,1.5056
+dev,base,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,GenCorp,same,False,False,True,answered,1.1202
+dev,base,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,,loss,True,False,True,insufficient_evidence,2.8113
+dev,base,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie Amalie of Bourbon-Sicilies,same,False,False,True,answered,1.3413
+dev,base,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,lobbying association,same,False,False,True,answered,0.8342
+dev,base,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,1.0278
+dev,base,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Cabo Delgado Province,gain,False,True,True,answered,1.3712
+dev,base,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,,same,False,False,False,insufficient_evidence,2.0652
+dev,base,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,1.1334
+dev,base,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Merseyside,loss,False,False,True,answered,1.0402
+dev,base,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Mexico,loss,False,False,True,answered,0.7582
+dev,base,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,1.0247
+dev,base,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,The Red Ochre Award,same,False,False,False,answered,0.9814
+dev,base,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,2.2895
+dev,base,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,False,insufficient_evidence,2.9392
+dev,base,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,child,same,False,False,True,answered,2.2551
+dev,base,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Amarillo,loss,False,False,True,answered,1.1447
+dev,base,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,,same,False,False,False,insufficient_evidence,3.7734
+dev,base,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Sabrina,same,False,False,True,answered,2.3014
+dev,base,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,1.5115
+dev,base,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,his different experiences,same,False,False,True,answered,1.0327
+dev,baseline,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,0.7007
+dev,baseline,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,CBS Television Stations,same,False,False,False,answered,0.5777
+dev,baseline,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.7413
+dev,baseline,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,German,same,False,False,False,answered,0.3161
+dev,baseline,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Aerojet,same,False,False,True,answered,0.3701
+dev,baseline,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,0.4378
+dev,baseline,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie Amalie of Bourbon-Sicilies,same,False,False,True,answered,0.9877
+dev,baseline,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,European Movement,same,False,False,True,answered,0.3934
+dev,baseline,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4322
+dev,baseline,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,0.5104
+dev,baseline,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.5041
+dev,baseline,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.4214
+dev,baseline,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,0.5056
+dev,baseline,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,0.4307
+dev,baseline,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4379
+dev,baseline,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Aboriginal and Torres Strait Islander artist,same,False,False,False,answered,0.4704
+dev,baseline,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair High School,same,False,False,True,answered,0.395
+dev,baseline,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Janice,same,False,False,False,answered,0.4605
+dev,baseline,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,0.593
+dev,baseline,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.4256
+dev,baseline,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,False,answered,0.5317
+dev,baseline,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Matthew McConaughey,same,False,False,True,answered,0.8719
+dev,baseline,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.5491
+dev,baseline,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.3779
+dev,beam,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,,same,False,False,False,insufficient_evidence,0.945
+dev,beam,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,,same,False,False,False,insufficient_evidence,0.632
+dev,beam,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,,same,False,False,False,insufficient_evidence,2.0312
+dev,beam,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,,same,False,False,False,insufficient_evidence,0.6706
+dev,beam,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,,same,False,False,True,insufficient_evidence,1.1777
+dev,beam,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Caroline LeRoy Webster,loss,True,False,True,answered,1.3598
+dev,beam,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Anne of Austria,same,False,False,True,answered,3.6047
+dev,beam,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,,same,False,False,True,insufficient_evidence,0.5567
+dev,beam,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,,same,False,False,True,insufficient_evidence,1.9401
+dev,beam,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Mozambique,same,False,False,True,answered,1.3119
+dev,beam,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,,same,False,False,False,insufficient_evidence,0.3595
+dev,beam,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,,same,False,False,False,insufficient_evidence,1.172
+dev,beam,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,1.1519
+dev,beam,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Imperial,loss,False,False,True,answered,1.9573
+dev,beam,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,1.167
+dev,beam,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,,same,False,False,False,insufficient_evidence,1.313
+dev,beam,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,0.7953
+dev,beam,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,True,insufficient_evidence,1.7043
+dev,beam,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,,same,False,False,True,insufficient_evidence,1.2733
+dev,beam,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,,loss,False,False,False,insufficient_evidence,2.7268
+dev,beam,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,,same,False,False,False,insufficient_evidence,0.9792
+dev,beam,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,,same,False,False,False,insufficient_evidence,0.4925
+dev,beam,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,2.9204
+dev,beam,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,3.7846
+dev,bm25,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Norm Nixon,same,False,False,False,answered,0.3523
+dev,bm25,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,Clint Black,same,False,False,False,answered,0.3173
+dev,bm25,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ofu Airport,same,False,False,False,answered,0.5659
+dev,bm25,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,Southampton,same,False,False,False,answered,0.3952
+dev,bm25,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Bombardier Inc.,gain,False,True,True,answered,0.4867
+dev,bm25,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Marvin Waitforit Eriksen,loss,True,False,False,answered,0.5879
+dev,bm25,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie de' Medici,gain,False,False,True,answered,0.6026
+dev,bm25,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,Germany,same,False,False,True,answered,0.2589
+dev,bm25,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4235
+dev,bm25,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Belarus,same,False,False,False,answered,0.3743
+dev,bm25,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.5079
+dev,bm25,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Boys on the Bus,same,False,False,False,answered,0.382
+dev,bm25,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,U.S.,loss,False,False,False,answered,0.8279
+dev,bm25,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Belarus,loss,False,False,False,answered,0.3527
+dev,bm25,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Minsk Region,same,False,False,False,answered,0.4339
+dev,bm25,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Jeremy Tree,same,False,False,False,answered,0.5425
+dev,bm25,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Shakespeare's play,loss,False,False,True,answered,0.6326
+dev,bm25,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Janice,same,False,False,False,answered,0.528
+dev,bm25,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,False,answered,0.6237
+dev,bm25,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.415
+dev,bm25,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,True,answered,0.4571
+dev,bm25,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,John Mortimer,same,False,False,False,answered,0.7071
+dev,bm25,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.5329
+dev,bm25,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Graham Nash,same,False,False,True,answered,0.6314
+dev,cross10,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Miquette Giraudy,gain,False,True,True,answered,1.6198
+dev,cross10,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,CBS Corporation,same,False,False,False,answered,1.1387
+dev,cross10,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,1.9404
+dev,cross10,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,German,same,False,False,False,answered,1.0086
+dev,cross10,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Bombardier Inc.,gain,False,True,True,answered,1.1524
+dev,cross10,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,1.2005
+dev,cross10,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie de' Medici,gain,False,False,True,answered,1.6019
+dev,cross10,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,The European Movement International,same,False,False,True,answered,0.9586
+dev,cross10,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,1.7994
+dev,cross10,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lago,same,False,False,True,answered,1.4249
+dev,cross10,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,1.2133
+dev,cross10,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,1.6121
+dev,cross10,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,1.5194
+dev,cross10,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,1.6517
+dev,cross10,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,2.012
+dev,cross10,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Best Animated Short Film,same,False,False,True,answered,1.5473
+dev,cross10,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair International Baccalaureate School,loss,False,False,True,answered,1.8309
+dev,cross10,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Kidman,same,False,False,False,answered,1.6194
+dev,cross10,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,1.6488
+dev,cross10,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,1.4308
+dev,cross10,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,True,answered,1.7321
+dev,cross10,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Matthew McConaughey,same,False,False,True,answered,1.5156
+dev,cross10,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,1.814
+dev,cross10,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,1.669
+dev,cross5,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Miquette Giraudy,gain,False,True,True,answered,0.9748
+dev,cross5,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,CBS Corporation,same,False,False,False,answered,0.7724
+dev,cross5,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,1.2366
+dev,cross5,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,German,same,False,False,False,answered,0.6666
+dev,cross5,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Bombardier Inc.,gain,False,True,True,answered,0.7605
+dev,cross5,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,0.8517
+dev,cross5,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie de' Medici,gain,False,False,True,answered,1.1292
+dev,cross5,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,The European Movement International,same,False,False,True,answered,0.5977
+dev,cross5,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,1.0384
+dev,cross5,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lago,same,False,False,True,answered,0.7999
+dev,cross5,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.765
+dev,cross5,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.9966
+dev,cross5,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,0.875
+dev,cross5,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,1.0592
+dev,cross5,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.7641
+dev,cross5,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,The Red Tree,same,False,False,False,answered,0.7317
+dev,cross5,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair International Baccalaureate School,loss,False,False,True,answered,0.9986
+dev,cross5,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Kidman,same,False,False,False,answered,1.011
+dev,cross5,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,1.0236
+dev,cross5,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.9616
+dev,cross5,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,False,answered,1.0437
+dev,cross5,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Matthew McConaughey,same,False,False,True,answered,1.0038
+dev,cross5,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,1.1104
+dev,cross5,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.9838
+dev,cross_extract,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,,same,False,False,False,insufficient_evidence,1.0667
+dev,cross_extract,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,,same,False,False,False,insufficient_evidence,0.9658
+dev,cross_extract,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Chihuahua,same,False,False,False,answered,3.2559
+dev,cross_extract,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,,same,False,False,False,insufficient_evidence,1.1604
+dev,cross_extract,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,,same,False,False,True,insufficient_evidence,1.968
+dev,cross_extract,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Caroline LeRoy Webster,loss,True,False,True,answered,2.1262
+dev,cross_extract,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Anne of Austria,same,False,False,True,answered,2.8691
+dev,cross_extract,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,,same,False,False,True,insufficient_evidence,0.6429
+dev,cross_extract,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,,same,False,False,True,insufficient_evidence,3.3802
+dev,cross_extract,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Mozambique,same,False,False,True,answered,2.7527
+dev,cross_extract,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,,same,False,False,False,insufficient_evidence,0.8122
+dev,cross_extract,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,,same,False,False,False,insufficient_evidence,1.2408
+dev,cross_extract,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,2.653
+dev,cross_extract,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Imperial,loss,False,False,True,answered,3.2424
+dev,cross_extract,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,3.3057
+dev,cross_extract,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,,same,False,False,True,insufficient_evidence,2.9848
+dev,cross_extract,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,1.392
+dev,cross_extract,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,True,insufficient_evidence,2.6479
+dev,cross_extract,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,granddaughter of regent Christina Gyllenstierna,same,False,False,True,answered,2.5174
+dev,cross_extract,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,,loss,False,False,False,insufficient_evidence,2.8779
+dev,cross_extract,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,4%,same,False,False,True,answered,3.0736
+dev,cross_extract,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,,same,False,False,False,insufficient_evidence,0.8339
+dev,cross_extract,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,False,True,answered,3.2373
+dev,cross_extract,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,2.8868
+dev,e5,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Wong Fei-hung,same,False,False,True,answered,0.7854
+dev,e5,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,Thales Alenia Space for Italian Armed Forces,same,False,False,False,answered,0.6064
+dev,e5,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.7284
+dev,e5,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,Ulrich,same,False,False,False,answered,0.5155
+dev,e5,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Bombardier Inc.,gain,False,True,True,answered,0.4642
+dev,e5,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,0.4887
+dev,e5,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie de' Medici,gain,False,False,True,answered,0.6383
+dev,e5,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,The European Movement International,same,False,False,True,answered,0.6153
+dev,e5,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4496
+dev,e5,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,0.5416
+dev,e5,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.5568
+dev,e5,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.4008
+dev,e5,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,0.5421
+dev,e5,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,0.4654
+dev,e5,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4751
+dev,e5,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,The Red Tree,same,False,False,True,answered,0.3548
+dev,e5,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair International Baccalaureate School,loss,False,False,True,answered,0.6109
+dev,e5,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Mary Ann,same,False,False,False,answered,0.4303
+dev,e5,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,False,answered,0.6535
+dev,e5,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.4251
+dev,e5,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,True,answered,0.5548
+dev,e5,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Fred O'Bannion,gain,False,False,True,answered,0.6396
+dev,e5,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.5696
+dev,e5,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.4105
+dev,entity,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,,same,False,False,False,insufficient_evidence,0.906
+dev,entity,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,,same,False,False,False,insufficient_evidence,0.5779
+dev,entity,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,,same,False,False,False,insufficient_evidence,2.012
+dev,entity,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,,same,False,False,False,insufficient_evidence,0.6562
+dev,entity,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,,same,False,False,True,insufficient_evidence,1.1521
+dev,entity,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Caroline LeRoy Webster,loss,True,False,True,answered,1.2974
+dev,entity,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Anne of Austria,same,False,False,True,answered,1.746
+dev,entity,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,,same,False,False,True,insufficient_evidence,0.5203
+dev,entity,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,,same,False,False,True,insufficient_evidence,1.9896
+dev,entity,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Mozambique,same,False,False,True,answered,1.2509
+dev,entity,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,,same,False,False,False,insufficient_evidence,0.379
+dev,entity,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,,same,False,False,False,insufficient_evidence,1.247
+dev,entity,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,1.1409
+dev,entity,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Imperial,loss,False,False,True,answered,1.8978
+dev,entity,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,1.114
+dev,entity,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,,same,False,False,False,insufficient_evidence,1.4152
+dev,entity,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,0.8005
+dev,entity,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,True,insufficient_evidence,1.6857
+dev,entity,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,,same,False,False,True,insufficient_evidence,1.2644
+dev,entity,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,,loss,False,False,False,insufficient_evidence,1.8637
+dev,entity,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,,same,False,False,False,insufficient_evidence,1.0215
+dev,entity,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,,same,False,False,False,insufficient_evidence,0.5003
+dev,entity,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,1.9426
+dev,entity,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,1.7692
+dev,extract_rewrite,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,1.2136
+dev,extract_rewrite,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,,same,False,False,False,insufficient_evidence,1.0713
+dev,extract_rewrite,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,,same,False,False,False,insufficient_evidence,0.9946
+dev,extract_rewrite,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,,same,False,False,False,insufficient_evidence,0.4015
+dev,extract_rewrite,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,,same,False,False,True,insufficient_evidence,0.9423
+dev,extract_rewrite,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Daniel Bremer Juell,loss,True,False,True,answered,1.3927
+dev,extract_rewrite,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Anne of Austria,same,False,False,True,answered,1.7813
+dev,extract_rewrite,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,,same,False,False,True,insufficient_evidence,0.5611
+dev,extract_rewrite,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,,same,False,False,True,insufficient_evidence,1.8441
+dev,extract_rewrite,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,,same,False,False,False,insufficient_evidence,0.6208
+dev,extract_rewrite,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Lega Pro Prima Divisione,gain,False,True,True,answered,0.7423
+dev,extract_rewrite,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Anderson Tapes,gain,False,True,True,answered,1.8655
+dev,extract_rewrite,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,1.6946
+dev,extract_rewrite,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,,loss,False,False,False,insufficient_evidence,1.9654
+dev,extract_rewrite,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,1.3579
+dev,extract_rewrite,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,,same,False,False,False,insufficient_evidence,1.7598
+dev,extract_rewrite,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,1.1764
+dev,extract_rewrite,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,True,insufficient_evidence,1.8337
+dev,extract_rewrite,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,,same,False,False,True,insufficient_evidence,1.6375
+dev,extract_rewrite,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall High School,loss,False,False,True,answered,1.8052
+dev,extract_rewrite,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,,same,False,False,False,insufficient_evidence,1.0266
+dev,extract_rewrite,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,,same,False,False,True,insufficient_evidence,1.5827
+dev,extract_rewrite,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,2.0047
+dev,extract_rewrite,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,1.741
+dev,extractive,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,,same,False,False,False,insufficient_evidence,0.8611
+dev,extractive,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,,same,False,False,False,insufficient_evidence,0.6415
+dev,extractive,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,,same,False,False,False,insufficient_evidence,2.0831
+dev,extractive,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,,same,False,False,False,insufficient_evidence,0.6494
+dev,extractive,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,,same,False,False,True,insufficient_evidence,1.2073
+dev,extractive,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Caroline LeRoy Webster,loss,True,False,True,answered,1.3326
+dev,extractive,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Anne of Austria,same,False,False,True,answered,1.7918
+dev,extractive,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,,same,False,False,True,insufficient_evidence,0.5206
+dev,extractive,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,,same,False,False,True,insufficient_evidence,2.023
+dev,extractive,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Mozambique,same,False,False,True,answered,1.3219
+dev,extractive,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,,same,False,False,False,insufficient_evidence,0.3472
+dev,extractive,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,,same,False,False,False,insufficient_evidence,1.1443
+dev,extractive,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,1.1927
+dev,extractive,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Imperial,loss,False,False,True,answered,1.9301
+dev,extractive,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,1.1673
+dev,extractive,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,,same,False,False,False,insufficient_evidence,1.431
+dev,extractive,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,0.846
+dev,extractive,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,True,insufficient_evidence,1.6864
+dev,extractive,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,,same,False,False,True,insufficient_evidence,1.3702
+dev,extractive,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,,loss,False,False,False,insufficient_evidence,1.8029
+dev,extractive,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,,same,False,False,False,insufficient_evidence,1.0147
+dev,extractive,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,,same,False,False,False,insufficient_evidence,0.4886
+dev,extractive,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,1.9752
+dev,extractive,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,1.8491
+dev,focused,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,animals,same,False,False,False,answered,0.3403
+dev,focused,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,UHF,same,False,False,False,answered,0.3778
+dev,focused,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.8789
+dev,focused,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,Brutalist,same,False,False,False,answered,0.3671
+dev,focused,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Aerojet Rocketdyne,same,False,False,True,answered,0.5659
+dev,focused,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,John Tyler,loss,True,False,True,answered,0.4006
+dev,focused,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,François-Ferdinand-Philippe-Louis-Marie d'Orléans,same,False,False,True,answered,1.2338
+dev,focused,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,European Movement International,same,False,False,True,answered,0.2698
+dev,focused,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4084
+dev,focused,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Nyasa,same,False,False,True,answered,0.4237
+dev,focused,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.5436
+dev,focused,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,False,answered,1.2277
+dev,focused,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Wigan Athletic,loss,False,False,True,answered,0.3915
+dev,focused,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Lancaster Crossing,loss,False,False,True,answered,0.3842
+dev,focused,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4184
+dev,focused,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,The Summer Tree,same,False,False,False,answered,0.4609
+dev,focused,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair High School,same,False,False,True,answered,0.312
+dev,focused,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Lionsgate distributed the film.,same,False,False,True,answered,0.8281
+dev,focused,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,0.5882
+dev,focused,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Kimbrough Memorial Stadium,loss,False,False,True,answered,0.5084
+dev,focused,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,False,answered,0.5116
+dev,focused,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,McConaughey,same,False,False,True,answered,0.5943
+dev,focused,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.5735
+dev,focused,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.3842
+dev,hybrid,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Miquette Giraudy,gain,False,True,True,answered,0.4696
+dev,hybrid,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,CBS Corporation,same,False,False,False,answered,0.3796
+dev,hybrid,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.8195
+dev,hybrid,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,711 North 2nd Street,same,False,False,False,answered,0.4796
+dev,hybrid,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Bombardier Inc.,gain,False,True,True,answered,0.4676
+dev,hybrid,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,youngest,loss,True,False,False,answered,0.4566
+dev,hybrid,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie Amalie of Bourbon-Sicilies,same,False,False,True,answered,0.9892
+dev,hybrid,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,The European Movement International,same,False,False,True,answered,0.3458
+dev,hybrid,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4097
+dev,hybrid,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,0.5424
+dev,hybrid,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.5411
+dev,hybrid,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.388
+dev,hybrid,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Minsk Region,loss,False,False,False,answered,0.4063
+dev,hybrid,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,0.4565
+dev,hybrid,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4479
+dev,hybrid,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Silver Slugger award,same,False,False,False,answered,0.45
+dev,hybrid,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Shakespeare's play,loss,False,False,True,answered,0.5349
+dev,hybrid,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Janice,same,False,False,False,answered,0.5035
+dev,hybrid,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,False,answered,0.6052
+dev,hybrid,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.4182
+dev,hybrid,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,True,answered,0.5386
+dev,hybrid,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Fred O'Bannion,gain,False,False,True,answered,0.9342
+dev,hybrid,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.5631
+dev,hybrid,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.396
+dev,k10,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,0.771
+dev,k10,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,CBS Television Stations,same,False,False,False,answered,0.6342
+dev,k10,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.7695
+dev,k10,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,German,same,False,False,True,answered,0.3116
+dev,k10,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Aerojet,same,False,False,True,answered,0.4406
+dev,k10,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,0.4458
+dev,k10,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie Amalie of Bourbon-Sicilies,same,False,False,True,answered,0.9699
+dev,k10,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,European Movement,same,False,False,True,answered,0.3499
+dev,k10,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4113
+dev,k10,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,0.5946
+dev,k10,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.5032
+dev,k10,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.3939
+dev,k10,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,0.5288
+dev,k10,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,0.4466
+dev,k10,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4249
+dev,k10,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Aboriginal and Torres Strait Islander artist,same,False,False,True,answered,0.4566
+dev,k10,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair High School,same,False,False,True,answered,0.3701
+dev,k10,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Janice,same,False,False,True,answered,0.4652
+dev,k10,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,0.5715
+dev,k10,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.3623
+dev,k10,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,True,answered,0.4834
+dev,k10,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Matthew McConaughey,same,False,False,True,answered,0.8588
+dev,k10,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.5776
+dev,k10,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.3917
+dev,k15,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,0.7652
+dev,k15,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,CBS Television Stations,same,False,False,False,answered,0.6466
+dev,k15,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.801
+dev,k15,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,German,same,False,False,True,answered,0.3406
+dev,k15,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Aerojet,same,False,False,True,answered,0.4305
+dev,k15,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,0.4472
+dev,k15,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie Amalie of Bourbon-Sicilies,same,False,False,True,answered,0.924
+dev,k15,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,European Movement,same,False,False,True,answered,0.3724
+dev,k15,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4236
+dev,k15,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,0.5221
+dev,k15,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,True,answered,0.5051
+dev,k15,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.4134
+dev,k15,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,0.5227
+dev,k15,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,0.4484
+dev,k15,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4554
+dev,k15,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Aboriginal and Torres Strait Islander artist,same,False,False,True,answered,0.4845
+dev,k15,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair High School,same,False,False,True,answered,0.4157
+dev,k15,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Janice,same,False,False,True,answered,0.5184
+dev,k15,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,0.6567
+dev,k15,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.4076
+dev,k15,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,True,answered,0.5373
+dev,k15,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Matthew McConaughey,same,False,False,True,answered,0.8467
+dev,k15,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.6029
+dev,k15,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.4133
+dev,k3,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,0.7426
+dev,k3,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,CBS Television Stations,same,False,False,False,answered,0.6112
+dev,k3,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.7651
+dev,k3,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,German,same,False,False,False,answered,0.3131
+dev,k3,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Aerojet,same,False,False,True,answered,0.4301
+dev,k3,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,0.4661
+dev,k3,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie Amalie of Bourbon-Sicilies,same,False,False,False,answered,1.0311
+dev,k3,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,European Movement,same,False,False,True,answered,0.3873
+dev,k3,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4009
+dev,k3,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,0.5627
+dev,k3,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,0.5424
+dev,k3,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.4012
+dev,k3,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,0.5093
+dev,k3,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,0.4679
+dev,k3,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4438
+dev,k3,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Aboriginal and Torres Strait Islander artist,same,False,False,False,answered,0.4845
+dev,k3,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair High School,same,False,False,True,answered,0.4078
+dev,k3,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Janice,same,False,False,False,answered,0.4863
+dev,k3,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,0.6138
+dev,k3,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.4421
+dev,k3,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,False,answered,0.5154
+dev,k3,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Matthew McConaughey,same,False,False,True,answered,0.8727
+dev,k3,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.6617
+dev,k3,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.3885
+dev,retry,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Charlotte of Bourbon,same,False,False,True,answered,9.0248
+dev,retry,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,,same,False,False,False,insufficient_evidence,3.25
+dev,retry,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Chihuahua,same,False,False,False,answered,6.7694
+dev,retry,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,,same,False,False,False,insufficient_evidence,3.1445
+dev,retry,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,,same,False,False,True,insufficient_evidence,4.5768
+dev,retry,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Caroline LeRoy Webster,loss,True,False,True,answered,2.6051
+dev,retry,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Anne of Austria,same,False,False,True,answered,3.6685
+dev,retry,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,,same,False,False,True,insufficient_evidence,2.5282
+dev,retry,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,,same,False,False,True,insufficient_evidence,7.1106
+dev,retry,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Mozambique,same,False,False,True,answered,2.5218
+dev,retry,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,,same,False,False,False,insufficient_evidence,2.3108
+dev,retry,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,,same,False,False,True,insufficient_evidence,5.5854
+dev,retry,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,2.2358
+dev,retry,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Imperial,loss,False,False,True,answered,6.5929
+dev,retry,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,2.1657
+dev,retry,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,,same,False,False,False,insufficient_evidence,5.6471
+dev,retry,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,,loss,False,False,True,insufficient_evidence,4.8062
+dev,retry,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,,same,False,False,True,insufficient_evidence,5.5035
+dev,retry,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,granddaughter of regent Christina Gyllenstierna,same,False,False,True,answered,7.2013
+dev,retry,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,,loss,False,False,False,insufficient_evidence,6.0472
+dev,retry,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,"Muslims, who live mostly in the north",same,False,False,True,answered,6.6625
+dev,retry,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,,same,False,False,False,insufficient_evidence,2.4239
+dev,retry,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,3.6602
+dev,retry,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,3.5482
+dev,rewrite,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,0.7906
+dev,rewrite,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,Clint Black,same,False,False,False,answered,0.3306
+dev,rewrite,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,0.7621
+dev,rewrite,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,GE Building,same,False,False,False,answered,0.3326
+dev,rewrite,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Aerojet Rocketdyne,same,False,False,True,answered,0.5293
+dev,rewrite,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,0.4656
+dev,rewrite,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Marie Amalie of Bourbon-Sicilies,same,False,False,True,answered,1.0116
+dev,rewrite,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,European Movement,same,False,False,True,answered,0.5345
+dev,rewrite,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,0.4129
+dev,rewrite,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,0.576
+dev,rewrite,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Leonardo Garilli,same,False,False,True,answered,0.6806
+dev,rewrite,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,0.4155
+dev,rewrite,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,0.5294
+dev,rewrite,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Fort Lancaster,loss,False,False,True,answered,0.3745
+dev,rewrite,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,0.4467
+dev,rewrite,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,First Prize for his Piano Quartet,same,False,False,False,answered,0.4332
+dev,rewrite,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair High School,same,False,False,True,answered,0.4122
+dev,rewrite,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Aaron Eckhart,same,False,False,True,answered,0.4737
+dev,rewrite,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Martha,same,False,False,True,answered,0.8734
+dev,rewrite,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,0.4115
+dev,rewrite,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,False,answered,0.4977
+dev,rewrite,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Sabrina,same,False,False,True,answered,0.4425
+dev,rewrite,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,John Kukuzelis,same,True,True,True,answered,0.5882
+dev,rewrite,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,Bill Maher,same,False,False,True,answered,0.4133
+dev,sentence,2hop__460946_294723,Who is the spouse of the Green performer?,Miquette Giraudy,Steve Hillage,Steve Hillage,same,False,False,True,answered,1.9088
+dev,sentence,2hop__252311_366220,Who founded the company that distributed the film UHF?,Mike Medavoy,CBS Television Stations,Thales Alenia Space for Italian Armed Forces,same,False,False,False,answered,2.463
+dev,sentence,2hop__701895_752697,What administrative territorial entity is the owner of Ciudad Deportiva located?,Tamaulipas,Ciudad Deportiva,Ciudad Deportiva,same,False,False,True,answered,2.1559
+dev,sentence,2hop__259228_793698,Where is Ulrich Walter's employer headquartered?,Cologne,German,German,same,False,False,True,answered,1.2195
+dev,sentence,2hop__481349_302087,Which company owns the manufacturer of Learjet 60?,Bombardier Inc.,Aerojet,Aerojet,same,False,False,True,answered,1.2509
+dev,sentence,2hop__697790_864352,Who is the child of Caroline LeRoy's spouse?,Fletcher Webster,Fletcher Webster,Fletcher Webster,same,True,True,True,answered,2.0864
+dev,sentence,2hop__207476_625987,"Who is the grandmother of Philippe, Duke of Orléans?",Marie de' Medici,Marie Amalie of Bourbon-Sicilies,Charles X,same,False,False,True,answered,1.9706
+dev,sentence,2hop__390947_232243,What is the goal of the group that European Movement Germany is a member of?,European integration,European Movement,European Movement,same,False,False,True,answered,0.911
+dev,sentence,2hop__354635_174222,What company succeeded the owner of Empire Sports Network?,Time Warner Cable,Empire Sports Network,Empire Sports Network,same,False,False,True,answered,3.0499
+dev,sentence,2hop__635187_861533,What province shares a border with the province where Lago District is located?,Cabo Delgado Province,Lake Niassa Reserve,Lake Niassa Reserve,same,False,False,True,answered,2.3668
+dev,sentence,2hop__166824_185403,What league does the team that plays in Stadio Ciro Vigorito play for?,Lega Pro Prima Divisione,Stadio Ciro Vigorito,Stadio Ciro Vigorito,same,False,False,False,answered,1.3151
+dev,sentence,2hop__698577_851686,What is a notable work written by the author of The Timothy files?,Anderson Tapes,The Timothy Files,The Timothy Files,same,False,False,True,answered,1.5517
+dev,sentence,2hop__362107_652514,In which borough was Callum McManaman born?,Knowsley,Metropolitan Borough of Knowsley,Metropolitan Borough of Knowsley,same,False,False,True,answered,1.8044
+dev,sentence,2hop__402530_774333,What other county does the county where Imperial is located share a border with?,Crockett County,Crockett County,Crockett County,same,False,False,True,answered,2.2
+dev,sentence,2hop__195917_575657,In what county is William W. Blair's birthplace located?,Orleans County,Rochester Metropolitan Statistical Area,Rochester Metropolitan Statistical Area,same,False,False,True,answered,3.5015
+dev,sentence,2hop__683835_709167,What award did the author of The Red Tree receive?,Academy Award for Best Animated Short Film,Aboriginal and Torres Strait Islander artist,Grammy Award nomination,same,False,False,True,answered,1.9847
+dev,sentence,2hop__197470_271394,Where was Tyler MacDuff's child educated?,Blair High School,Blair High School,Blair High School,same,False,False,True,answered,1.6862
+dev,sentence,2hop__458131_174974,Who is the spouse of the Rabbit Hole's producer?,Keith Urban,Janice,Kidman,same,False,False,True,answered,2.1248
+dev,sentence,2hop__299142_347613,Who is the child of Sigrid Eskilsdotter's child?,Svante Stensson Sture,Sigrid Eskilsdotter,Sigrid Eskilsdotter,same,False,False,True,answered,1.9522
+dev,sentence,2hop__528263_865831,In which county is Kimbrough Memorial Stadium located?,Randall County,Randall County,Randall County,same,False,False,True,answered,1.7317
+dev,sentence,2hop__160292_23241,"According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",48.8 percent,49.3,49.3,same,False,False,True,answered,2.4102
+dev,sentence,2hop__646573_83769,"Who did the creator of Push, Nevada play in Dazed and Confused?",Fred O'Bannion,Matthew McConaughey,Matthew McConaughey,same,False,False,True,answered,2.2843
+dev,sentence,2hop__10515_21567,Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?,John Kukuzelis,John Kukuzelis,Hampartsoum Limondjian,loss,True,False,True,answered,2.4667
+dev,sentence,2hop__80_59409,"Who was the artist who did a duet with Beyonce in the single ""Deja Vu"" talking about in the song ""Cry""?",three different relationships he had in the past,Bill Maher,James Brown,same,False,False,True,answered,2.5672
+holdout,baseline,2hop__16632_110014,What year was the person who described the use of bitumen and pitch to tar ships born?,1517,1517,1517,same,True,True,True,answered,0.4888
+holdout,baseline,2hop__96410_47902,Who is the actor who plays the title character in The Bourne Betrayal?,Matt Damon,Matt Damon,Matt Damon,same,True,True,True,answered,0.4357
+holdout,baseline,2hop__166820_52835,"Who wrote turn me on, which was performed by the person who also performed Chasing Pirates?",John D. Loudermilk,The Fall,The Fall,same,False,False,True,answered,0.7348
+holdout,baseline,2hop__53937_92673,Where is the place where Rudolph the red-nosed reindeer lives on the world map?,latitude 90 ° North,Santa's sleigh,Santa's sleigh,same,False,False,False,answered,0.6499
+holdout,baseline,2hop__228_90265,"Who played the artist that influenced Beyonce, in The Jackson 5 American Dream?",Wylie Draper,Michael Jackson,Michael Jackson,same,False,False,True,answered,0.3989
+holdout,baseline,2hop__63214_319330,Who is the child of the president under whom prohibition occurred?,Jessie Woodrow Wilson,Jessie Woodrow Wilson Sayre,Jessie Woodrow Wilson Sayre,same,False,False,True,answered,0.6345
+holdout,baseline,2hop__171254_383727,Who fathered the father of Alice Clere?,Geoffrey Boleyn,Geoffrey Boleyn,Geoffrey Boleyn,same,True,True,True,answered,0.4714
+holdout,baseline,2hop__126188_396277,The author of Abel's Island wrote what 1982 book featuring a mouse-dentist?,Doctor De Soto,Sketches,Sketches,same,False,False,True,answered,0.3261
+holdout,baseline,2hop__75207_7363,At what local time does the country where Fuser and Alberto meet the indigenous couple traveling to look for work change their clocks for DST?,24:00,02:00,02:00,same,False,False,True,answered,0.6247
+holdout,baseline,2hop__161872_21567,Who in the14th century introduced musical notation used where Jack later participated in a covert mission?,John Kukuzelis,the composer,the composer,same,False,False,True,answered,0.3211
+holdout,baseline,2hop__826864_17335,When did the owner of Bucephalus die?,323 BC,326 BC,326 BC,same,False,False,True,answered,0.412
+holdout,baseline,2hop__107905_110222,When is the date of birth of the creator of A Burial at Ornans?,10 June 1819,31 December 1877,31 December 1877,same,False,False,True,answered,0.5307
+holdout,baseline,2hop__29339_40482,Who did the Huguenots in the state primary Edwards won outside of Georgia buy land from?,Edmund Bellinger,British Landgrave Edmund Bellinger,British Landgrave Edmund Bellinger,same,False,False,True,answered,0.5964
+holdout,baseline,2hop__93230_319887,What institute did the actor playing the voice of John Smith in Pocahontas attend?,National Institute of Dramatic Art,,,same,False,False,False,insufficient_evidence,1.4479
+holdout,baseline,2hop__301011_820181,Which county is the birth place of Keith Sebelius located at?,Norton County,Norton County,Norton County,same,False,False,True,answered,0.4097
+holdout,baseline,2hop__31091_31122,"What century did the author of ""Treatise Concerning the Principles of Human Knowldege"" live in?",18th,1710,1710,same,False,False,False,answered,0.4477
+holdout,baseline,2hop__2416_86208,When does the river that pumps the engine flood every year?,August,1 in 300,1 in 300,same,False,False,False,answered,0.3878
+holdout,baseline,2hop__794999_113442,When did the creator of Christ in the House of His Parents die?,13 August 1896,13 August 1896,13 August 1896,same,True,True,True,answered,0.5693
+holdout,baseline,2hop__227791_75487,Who is the federal leader of the political party Ken Epp belongs to?,Andrew Scheer,Andrew Scheer,Andrew Scheer,same,True,True,True,answered,0.4525
+holdout,baseline,2hop__496732_658428,The territory containing Bansaan Island is located at which island?,Panglao Island,Bansaan,Bansaan,same,False,False,True,answered,0.3729
+holdout,baseline,2hop__655505_110949,What is the Till dom ensamma performer's birth date?,11 September 1962,11 September 1962,11 September 1962,same,True,True,True,answered,0.481
+holdout,baseline,2hop__435184_84856,When does the new season of the show starring the cast member of Pizza Man start?,"January 20, 2017","April 17, 2017","April 17, 2017",same,False,False,True,answered,0.4092
+holdout,baseline,2hop__85463_54688,What type of government did North Korea have during the conflict when UN troops approached the Yalu River?,a communist government,communist,communist,same,False,False,True,answered,0.4303
+holdout,baseline,2hop__136214_483189,The person whom Sikyona is named after is part of what?,Greek mythology,Greek mythology,Greek mythology,same,True,True,True,answered,0.4134
+holdout,baseline,2hop__451574_120065,What year did Ludwig Friedrich Otto Baumgarten-Crusius's birthplace end?,1738,1738,1738,same,True,True,True,answered,0.3722
+holdout,baseline,2hop__552607_126089,Who was in charge of the province which contains Zeevang?,Johan Remkes,Zeevang,Zeevang,same,False,False,True,answered,0.3988
+holdout,baseline,2hop__846415_88165,Who did Jokshan's father marry after the death of Sarah?,Keturah,Britta Holmberg,Britta Holmberg,same,False,False,False,answered,0.4486
+holdout,baseline,2hop__95794_55227,"In Grown Ups, who is married to the actor who also starred in Here Comes the Boom?",Maria Bello,Eric,Eric,same,False,False,True,answered,0.4466
+holdout,baseline,2hop__342746_679190,Who is the spouse of the screenwriter of The Actress?,Garson Kanin,Stephen Hensley,Stephen Hensley,same,False,False,False,answered,0.9926
+holdout,baseline,2hop__15650_77173,Where are the Ozark Mountains located within the state where Robert Patton worked in May 2014?,northeastern Oklahoma,Oklahoma,Oklahoma,same,False,False,True,answered,0.2856
+holdout,baseline,2hop__142621_225454,What is the record label of the co-writer and recording artist of Permission to Fly?,Hollywood Records,Necessary Records,Necessary Records,same,False,False,False,answered,0.4969
+holdout,baseline,2hop__445963_6095,When was the importation of slaves banned in the birthplace of Francis Watson?,1792,1792,1792,same,True,True,True,answered,0.3293
+holdout,baseline,2hop__166484_798067,What is the administrative territorial entity of the administrative territorial entity Zuchang Gymnasium is located?,Quanzhou,Fujian Province,Fujian Province,same,False,False,True,answered,0.4188
+holdout,baseline,2hop__678516_179720,Who was married to the creator of Ruby Loftus Screwing a Breech Ring?,Harold Knight,Harold Knight,Harold Knight,same,True,True,True,answered,0.3541
+holdout,baseline,2hop__6956_192417,The league the New England Patriots belongs to is an example of what?,sports league,a team,a team,same,False,False,True,answered,0.4096
+holdout,baseline,2hop__6827_86319,Who is the CEO of FleetBoston Financial's purchaser?,Brian Thomas Moynihan,Brian Thomas Moynihan,Brian Thomas Moynihan,same,True,True,True,answered,0.4453
+holdout,baseline,2hop__268084_78303,"What was the name of the star of Forced Vengeance in Walter, Texas Ranger?",Cordell Walker,Alex Cahill,Alex Cahill,same,False,False,True,answered,0.6646
+holdout,baseline,2hop__846921_160249,What years was Aeacides of Epirus's child at war?,323–272 BC,14th century,14th century,same,False,False,False,answered,0.8653
+holdout,baseline,2hop__61924_712629,Who is the spouse of the current queen of England?,Philip Mountbatten,Elizabeth Alexandra Mary,Elizabeth Alexandra Mary,same,False,False,False,answered,0.4277
+holdout,baseline,2hop__198650_84856,When does the new season start for the show starring the author of True Story: A Novel?,"January 20, 2017","November 20, 2015","November 20, 2015",same,False,False,True,answered,0.6812
+holdout,cross5,2hop__16632_110014,What year was the person who described the use of bitumen and pitch to tar ships born?,1517,1517,1517,same,True,True,True,answered,1.1446
+holdout,cross5,2hop__96410_47902,Who is the actor who plays the title character in The Bourne Betrayal?,Matt Damon,Matt Damon,Matt Damon,same,True,True,True,answered,0.8674
+holdout,cross5,2hop__166820_52835,"Who wrote turn me on, which was performed by the person who also performed Chasing Pirates?",John D. Loudermilk,The Fall,The Fall,same,False,False,True,answered,1.2054
+holdout,cross5,2hop__53937_92673,Where is the place where Rudolph the red-nosed reindeer lives on the world map?,latitude 90 ° North,Santa's sleigh,Santa's sleigh,same,False,False,False,answered,1.1485
+holdout,cross5,2hop__228_90265,"Who played the artist that influenced Beyonce, in The Jackson 5 American Dream?",Wylie Draper,Michael Jackson,Lawrence Hilton,same,False,False,True,answered,1.0561
+holdout,cross5,2hop__63214_319330,Who is the child of the president under whom prohibition occurred?,Jessie Woodrow Wilson,Jessie Woodrow Wilson Sayre,Jessie Woodrow Wilson Sayre,same,False,False,True,answered,0.8809
+holdout,cross5,2hop__171254_383727,Who fathered the father of Alice Clere?,Geoffrey Boleyn,Geoffrey Boleyn,Geoffrey Boleyn,same,True,True,True,answered,0.7917
+holdout,cross5,2hop__126188_396277,The author of Abel's Island wrote what 1982 book featuring a mouse-dentist?,Doctor De Soto,Sketches,Doctor De Soto,gain,False,True,True,answered,0.785
+holdout,cross5,2hop__75207_7363,At what local time does the country where Fuser and Alberto meet the indigenous couple traveling to look for work change their clocks for DST?,24:00,02:00,24:00,gain,False,False,True,answered,1.2144
+holdout,cross5,2hop__161872_21567,Who in the14th century introduced musical notation used where Jack later participated in a covert mission?,John Kukuzelis,the composer,John Kukuzelis,gain,False,True,True,answered,0.8834
+holdout,cross5,2hop__826864_17335,When did the owner of Bucephalus die?,323 BC,326 BC,1 May 1998,same,False,False,False,answered,0.9077
+holdout,cross5,2hop__107905_110222,When is the date of birth of the creator of A Burial at Ornans?,10 June 1819,31 December 1877,31 December 1877,same,False,False,True,answered,0.9439
+holdout,cross5,2hop__29339_40482,Who did the Huguenots in the state primary Edwards won outside of Georgia buy land from?,Edmund Bellinger,British Landgrave Edmund Bellinger,New York and New Jersey,same,False,False,True,answered,1.0616
+holdout,cross5,2hop__93230_319887,What institute did the actor playing the voice of John Smith in Pocahontas attend?,National Institute of Dramatic Art,,,same,False,False,False,insufficient_evidence,1.8068
+holdout,cross5,2hop__301011_820181,Which county is the birth place of Keith Sebelius located at?,Norton County,Norton County,Norton County,same,False,False,True,answered,0.9858
+holdout,cross5,2hop__31091_31122,"What century did the author of ""Treatise Concerning the Principles of Human Knowldege"" live in?",18th,1710,1753,same,False,False,True,answered,1.2358
+holdout,cross5,2hop__2416_86208,When does the river that pumps the engine flood every year?,August,1 in 300,North Canadian River,same,False,False,False,answered,0.9358
+holdout,cross5,2hop__794999_113442,When did the creator of Christ in the House of His Parents die?,13 August 1896,13 August 1896,13 August 1896,same,True,True,True,answered,1.0031
+holdout,cross5,2hop__227791_75487,Who is the federal leader of the political party Ken Epp belongs to?,Andrew Scheer,Andrew Scheer,Andrew Scheer,same,True,True,True,answered,0.816
+holdout,cross5,2hop__496732_658428,The territory containing Bansaan Island is located at which island?,Panglao Island,Bansaan,Bansaan,same,False,False,True,answered,1.0046
+holdout,cross5,2hop__655505_110949,What is the Till dom ensamma performer's birth date?,11 September 1962,11 September 1962,11 September 1962,same,True,True,True,answered,0.8087
+holdout,cross5,2hop__435184_84856,When does the new season of the show starring the cast member of Pizza Man start?,"January 20, 2017","April 17, 2017","November 20, 2015",same,False,False,True,answered,1.3803
+holdout,cross5,2hop__85463_54688,What type of government did North Korea have during the conflict when UN troops approached the Yalu River?,a communist government,communist,Democratic People's Republic of Korea,same,False,False,True,answered,1.2937
+holdout,cross5,2hop__136214_483189,The person whom Sikyona is named after is part of what?,Greek mythology,Greek mythology,Greek mythology,same,True,True,True,answered,0.9483
+holdout,cross5,2hop__451574_120065,What year did Ludwig Friedrich Otto Baumgarten-Crusius's birthplace end?,1738,1738,1738,same,True,True,True,answered,0.6284
+holdout,cross5,2hop__552607_126089,Who was in charge of the province which contains Zeevang?,Johan Remkes,Zeevang,Zeevang,same,False,False,True,answered,0.8044
+holdout,cross5,2hop__846415_88165,Who did Jokshan's father marry after the death of Sarah?,Keturah,Britta Holmberg,Britta Holmberg,same,False,False,False,answered,0.7552
+holdout,cross5,2hop__95794_55227,"In Grown Ups, who is married to the actor who also starred in Here Comes the Boom?",Maria Bello,Eric,Maggie Smith,same,False,False,True,answered,1.1872
+holdout,cross5,2hop__342746_679190,Who is the spouse of the screenwriter of The Actress?,Garson Kanin,Stephen Hensley,Jennifer Jane Saunders,same,False,False,False,answered,0.7502
+holdout,cross5,2hop__15650_77173,Where are the Ozark Mountains located within the state where Robert Patton worked in May 2014?,northeastern Oklahoma,Oklahoma,Kansas,loss,False,False,True,answered,0.8213
+holdout,cross5,2hop__142621_225454,What is the record label of the co-writer and recording artist of Permission to Fly?,Hollywood Records,Necessary Records,Necessary Records,same,False,False,False,answered,0.8255
+holdout,cross5,2hop__445963_6095,When was the importation of slaves banned in the birthplace of Francis Watson?,1792,1792,1792,same,True,True,True,answered,0.7113
+holdout,cross5,2hop__166484_798067,What is the administrative territorial entity of the administrative territorial entity Zuchang Gymnasium is located?,Quanzhou,Fujian Province,Fujian Province,same,False,False,True,answered,0.7132
+holdout,cross5,2hop__678516_179720,Who was married to the creator of Ruby Loftus Screwing a Breech Ring?,Harold Knight,Harold Knight,Harold Knight,same,True,True,True,answered,0.9263
+holdout,cross5,2hop__6956_192417,The league the New England Patriots belongs to is an example of what?,sports league,a team,NFL,same,False,False,True,answered,0.7761
+holdout,cross5,2hop__6827_86319,Who is the CEO of FleetBoston Financial's purchaser?,Brian Thomas Moynihan,Brian Thomas Moynihan,Brian Thomas Moynihan,same,True,True,True,answered,0.9117
+holdout,cross5,2hop__268084_78303,"What was the name of the star of Forced Vengeance in Walter, Texas Ranger?",Cordell Walker,Alex Cahill,Alex Cahill,same,False,False,True,answered,1.4124
+holdout,cross5,2hop__846921_160249,What years was Aeacides of Epirus's child at war?,323–272 BC,14th century,4th century BC,same,False,False,True,answered,0.9068
+holdout,cross5,2hop__61924_712629,Who is the spouse of the current queen of England?,Philip Mountbatten,Elizabeth Alexandra Mary,Elizabeth Alexandra Mary,same,False,False,False,answered,0.9344
+holdout,cross5,2hop__198650_84856,When does the new season start for the show starring the author of True Story: A Novel?,"January 20, 2017","November 20, 2015","November 20, 2015",same,False,False,True,answered,1.4826

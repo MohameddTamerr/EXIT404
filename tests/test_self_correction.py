@@ -37,28 +37,40 @@ def mock_refine(query, missing):
     return "Find missing clue"
 
 
-# Initial EXIT404 state
-state = {
-    "session_id": "test_session",
-    "room_id": "R01",
-    "query": "Find cabinet clue",
-    "retry_count": 0,
-    "max_retries": 3,
-    "execution_trace": []
-}
+def test_refines_query_and_finds_missing_clue():
+    # Start with a query that finds only the cabinet clue.
+    state = {"query": "Find cabinet clue", "max_retries": 3}
+
+    result = run_self_correction(
+        state,
+        mock_retrieve,
+        mock_evaluate,
+        mock_refine
+    )
+
+    assert result["evaluation_result"]["passed"]
+    assert result["retry_count"] == 1
+    assert len(result["retrieved_documents"]) == 2
 
 
-# Run the workflow
-result = run_self_correction(
-    state,
-    mock_retrieve,
-    mock_evaluate,
-    mock_refine
-)
+def test_stops_when_evidence_is_missing():
+    # Both searches find the same clue, so one clue is still missing.
+    state = {"query": "Find missing clue", "max_retries": 1}
 
-# Verify the result
-assert result["evaluation_result"]["passed"]
-assert result["retry_count"] == 1
-assert len(result["retrieved_documents"]) == 2
+    result = run_self_correction(
+        state,
+        mock_retrieve,
+        mock_evaluate,
+        mock_refine
+    )
 
-print("EXIT404 self-correction backend test passed!")
+    assert not result["evaluation_result"]["passed"]
+    assert result["retry_count"] == 1
+    assert result["execution_trace"].count("Retrieval") == 2
+    assert len(result["retrieved_documents"]) == 1
+
+
+if __name__ == "__main__":
+    test_refines_query_and_finds_missing_clue()
+    test_stops_when_evidence_is_missing()
+    print("EXIT404 self-correction backend tests passed!")

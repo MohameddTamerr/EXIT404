@@ -77,22 +77,33 @@ Changes are integrated into the main branch through pull requests.
    from a selected question or scenario. Game hints use the room's opened clues.
 
 Notebook 06b verifies the local app integration. Notebooks 07 and 08 are
-standalone RAG demos with their own sample documents. Open either notebook in
-Jupyter using the project's Python environment and select **Run All**. Both
-read the chat provider settings from the project's `.env` using the same
-configuration as the app. Notebook 07 also loads the MiniLM embedding model
-used in notebook 06.
+standalone RAG demos with their own sample documents. Their local retrieval and
+graph checks run without credentials. Live calls use the app's chat provider
+settings from `.env`; configure a provider key to enable them. Open either
+notebook in Jupyter using the project's Python environment and select **Run
+All**. Notebook 07 also loads the MiniLM embedding model used in notebook 06.
+
+Notebook dependencies and the single project kernel setup are documented in
+[`docs/notebook-setup.md`](docs/notebook-setup.md).
 
 Notebook 13 measures the app's BM25 ranker. On 2,417 labeled MuSiQue development
 questions with the correct candidate scope supplied, it measured 22.81%
 precision@5 and 44.16% recall@5. That supports evidence browsing, with
 substantial evidence still missed for automatic multi-hop answers.
 
-The optional PEFT experiment runs with `python evaluation/musique_lora.py` or
-step-by-step in `notebooks/15_PEFT_LoRA_Reranker.ipynb`. On the same development
-split, the frozen MiniLM cross-encoder measured 31.70% precision@5 and 61.97%
-recall@5. Adding the experimental rank-8 LoRA adapter reduced those to 30.67%
-and 59.66% (All-Evidence@5 27.76% -> 23.62%). The live UI uses BM25.
+Notebook 15 and `evaluation/musique_peft.py` implement official Hugging Face
+PEFT LoRA for FLAN-T5-Small answer generation. Notebook 15 defaults to loading
+the saved practical adapter without retraining. The practical run selected 96
+train and 96 separate dev questions; it is a sampled experiment, not a full
+development evaluation. Set `RUN_EXPERIMENT = True` for a notebook run, or use
+`python -m evaluation.musique_peft --mode smoke` to check adapter
+save/reload/inference on a small subset. Full mode uses 800 train questions and
+all 2,417 dev questions, with CUDA recommended. Adapters and metrics are saved
+under the ignored `outputs/musique-peft/` directory; attach the practical
+result archive described in [`docs/submission-artifacts.md`](docs/submission-artifacts.md)
+to make the measured adapter available with the submission. The old custom
+cross-encoder LoRA reranker results are retained as historical results in
+Notebook 15; the app's live ranker remains BM25.
 
 ## Held-out retrieval evaluation
 

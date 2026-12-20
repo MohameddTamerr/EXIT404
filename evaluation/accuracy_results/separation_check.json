@@ -1,0 +1,62 @@
+{
+  "dev/holdout": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "dev/historical": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "holdout/historical": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "ranker/dev": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "ranker/holdout": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "ranker/historical": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "decoder_pilot/dev": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "decoder_pilot/holdout": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "decoder_pilot/historical": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "passage_ranker/dev": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "passage_ranker/holdout": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  },
+  "passage_ranker/historical": {
+    "question_ids": 0,
+    "component_ids": 0,
+    "normalized_indexed_passages": 0
+  }
+}

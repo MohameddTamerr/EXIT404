@@ -1,0 +1,2764 @@
+{
+  "configuration": {
+    "method": "cross5",
+    "group": "holdout",
+    "seed": 404,
+    "k": 5,
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "retrieval": "cross5",
+    "answer_model": "google/flan-t5-small",
+    "prompt": "Answer the question using only the context. Give a short, direct answer. If unknown, say unknown.\nContext: {content}\nQuestion: {question}\nAnswer:",
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 40,
+      "max_length": 512
+    },
+    "cpu_threads": 2,
+    "options": {
+      "retrieval": "cross5"
+    },
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2"
+  },
+  "summary": {
+    "total": 40,
+    "counts": {
+      "hop_1_em": 26,
+      "hop_2_em": 15,
+      "final_em": 17,
+      "legacy_final_em": 15,
+      "correct_chain": 13,
+      "hop_1_evidence": 38,
+      "hop_2_evidence": 33,
+      "complete_evidence": 32,
+      "completion": 39
+    },
+    "answered_correct": 17,
+    "token_f1": 0.4642,
+    "mean_seconds": 0.991,
+    "median_seconds": 0.93,
+    "mean_retrieval_calls": 2,
+    "support_mrr": 0.7519,
+    "sampled_peak_rss_mib": 1762,
+    "setup_seconds": 0.59
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__16632_110014",
+      "question": "What year was the person who described the use of bitumen and pitch to tar ships born?",
+      "answer": "1517",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who described the use of bitumen and pitch to tar ships?",
+          "answer": "Pierre Belon",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__16632_110014/10_chunk_0",
+            "musique/dev/2hop__16632_110014/9",
+            "musique/dev/2hop__16632_110014/19_chunk_0",
+            "musique/dev/2hop__16632_110014/8",
+            "musique/dev/2hop__16632_110014/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__16632_110014/10_chunk_0"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "The date of birth for Pierre Belon is what?",
+          "answer": "1517",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__16632_110014/14",
+            "musique/dev/2hop__16632_110014/10_chunk_0",
+            "musique/dev/2hop__16632_110014/13",
+            "musique/dev/2hop__16632_110014/9",
+            "musique/dev/2hop__16632_110014/4_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__16632_110014/14"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.1446,
+      "expected_answer": "1517",
+      "expected_hops": [
+        "Pierre Belon",
+        "1517"
+      ],
+      "expected_paragraphs": [
+        10,
+        14
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__96410_47902",
+      "question": "Who is the actor who plays the title character in The Bourne Betrayal?",
+      "answer": "Matt Damon",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "The The Bourne Betrayal has what character?",
+          "answer": "Jason Bourne",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__96410_47902/17",
+            "musique/dev/2hop__96410_47902/12",
+            "musique/dev/2hop__96410_47902/9",
+            "musique/dev/2hop__96410_47902/0",
+            "musique/dev/2hop__96410_47902/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__96410_47902/17"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who is the actor who plays Jason Bourne",
+          "answer": "Matt Damon",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__96410_47902/13",
+            "musique/dev/2hop__96410_47902/9",
+            "musique/dev/2hop__96410_47902/1",
+            "musique/dev/2hop__96410_47902/2",
+            "musique/dev/2hop__96410_47902/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__96410_47902/13"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8674,
+      "expected_answer": "Matt Damon",
+      "expected_hops": [
+        "Jason Bourne",
+        "Matt Damon"
+      ],
+      "expected_paragraphs": [
+        17,
+        13
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__166820_52835",
+      "question": "Who wrote turn me on, which was performed by the person who also performed Chasing Pirates?",
+      "answer": "The Fall",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Chasing Pirates >> performer",
+          "answer": "Norah Jones",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__166820_52835/19",
+            "musique/dev/2hop__166820_52835/5",
+            "musique/dev/2hop__166820_52835/12",
+            "musique/dev/2hop__166820_52835/9",
+            "musique/dev/2hop__166820_52835/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__166820_52835/19"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who wrote turn me on by Norah Jones",
+          "answer": "The Fall",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__166820_52835/10",
+            "musique/dev/2hop__166820_52835/19",
+            "musique/dev/2hop__166820_52835/15_chunk_1",
+            "musique/dev/2hop__166820_52835/5",
+            "musique/dev/2hop__166820_52835/15_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__166820_52835/19"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.2054,
+      "expected_answer": "John D. Loudermilk",
+      "expected_hops": [
+        "Norah Jones",
+        "John D. Loudermilk"
+      ],
+      "expected_paragraphs": [
+        19,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__53937_92673",
+      "question": "Where is the place where Rudolph the red-nosed reindeer lives on the world map?",
+      "answer": "Santa's sleigh",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "where does rudolph the red nosed reindeer live",
+          "answer": "Santa's ninth reindeer",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__53937_92673/15",
+            "musique/dev/2hop__53937_92673/16",
+            "musique/dev/2hop__53937_92673/3",
+            "musique/dev/2hop__53937_92673/9",
+            "musique/dev/2hop__53937_92673/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__53937_92673/15"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "where is Santa's ninth reindeer on the world map",
+          "answer": "Santa's sleigh",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__53937_92673/15",
+            "musique/dev/2hop__53937_92673/3",
+            "musique/dev/2hop__53937_92673/14",
+            "musique/dev/2hop__53937_92673/9",
+            "musique/dev/2hop__53937_92673/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__53937_92673/15"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.1485,
+      "expected_answer": "latitude 90 ° North",
+      "expected_hops": [
+        "the North Pole",
+        "latitude 90 ° North"
+      ],
+      "expected_paragraphs": [
+        3,
+        5
+      ],
+      "support_rank": [
+        3,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__228_90265",
+      "question": "Who played the artist that influenced Beyonce, in The Jackson 5 American Dream?",
+      "answer": "Lawrence Hilton",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who influenced Beyonce?",
+          "answer": "Michael Jackson",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__228_90265/2",
+            "musique/dev/2hop__228_90265/3",
+            "musique/dev/2hop__228_90265/13",
+            "musique/dev/2hop__228_90265/16_chunk_0",
+            "musique/dev/2hop__228_90265/16_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__228_90265/2"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who played Michael Jackson in the jackson 5 american dream",
+          "answer": "Lawrence Hilton",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__228_90265/16_chunk_0",
+            "musique/dev/2hop__228_90265/11",
+            "musique/dev/2hop__228_90265/0",
+            "musique/dev/2hop__228_90265/16_chunk_1",
+            "musique/dev/2hop__228_90265/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__228_90265/16_chunk_0"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.0561,
+      "expected_answer": "Wylie Draper",
+      "expected_hops": [
+        "Michael Jackson",
+        "Wylie Draper"
+      ],
+      "expected_paragraphs": [
+        2,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__63214_319330",
+      "question": "Who is the child of the president under whom prohibition occurred?",
+      "answer": "Jessie Woodrow Wilson Sayre",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who was president the prohibition of alcohol went into effect",
+          "answer": "Woodrow Wilson",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__63214_319330/17",
+            "musique/dev/2hop__63214_319330/4",
+            "musique/dev/2hop__63214_319330/19",
+            "musique/dev/2hop__63214_319330/5",
+            "musique/dev/2hop__63214_319330/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__63214_319330/17"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Woodrow Wilson >> child",
+          "answer": "Jessie Woodrow Wilson Sayre",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__63214_319330/9",
+            "musique/dev/2hop__63214_319330/13",
+            "musique/dev/2hop__63214_319330/16",
+            "musique/dev/2hop__63214_319330/5",
+            "musique/dev/2hop__63214_319330/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__63214_319330/9"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8809,
+      "expected_answer": "Jessie Woodrow Wilson",
+      "expected_hops": [
+        "Woodrow Wilson",
+        "Jessie Woodrow Wilson"
+      ],
+      "expected_paragraphs": [
+        17,
+        9
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__171254_383727",
+      "question": "Who fathered the father of Alice Clere?",
+      "answer": "Geoffrey Boleyn",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Alice Clere >> father",
+          "answer": "William Boleyn",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__171254_383727/10",
+            "musique/dev/2hop__171254_383727/2",
+            "musique/dev/2hop__171254_383727/16",
+            "musique/dev/2hop__171254_383727/18",
+            "musique/dev/2hop__171254_383727/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__171254_383727/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "William Boleyn >> father",
+          "answer": "Geoffrey Boleyn",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__171254_383727/19",
+            "musique/dev/2hop__171254_383727/10",
+            "musique/dev/2hop__171254_383727/7",
+            "musique/dev/2hop__171254_383727/12",
+            "musique/dev/2hop__171254_383727/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__171254_383727/19"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7917,
+      "expected_answer": "Geoffrey Boleyn",
+      "expected_hops": [
+        "William Boleyn",
+        "Geoffrey Boleyn"
+      ],
+      "expected_paragraphs": [
+        10,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__126188_396277",
+      "question": "The author of Abel's Island wrote what 1982 book featuring a mouse-dentist?",
+      "answer": "Doctor De Soto",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who was Abel's Island illustrated by?",
+          "answer": "William Steig",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__126188_396277/9",
+            "musique/dev/2hop__126188_396277/15",
+            "musique/dev/2hop__126188_396277/16",
+            "musique/dev/2hop__126188_396277/12",
+            "musique/dev/2hop__126188_396277/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__126188_396277/9"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "William Steig >> notable work",
+          "answer": "Doctor De Soto",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__126188_396277/3",
+            "musique/dev/2hop__126188_396277/9",
+            "musique/dev/2hop__126188_396277/1_chunk_0",
+            "musique/dev/2hop__126188_396277/0",
+            "musique/dev/2hop__126188_396277/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__126188_396277/3"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.785,
+      "expected_answer": "Doctor De Soto",
+      "expected_hops": [
+        "William Steig",
+        "Doctor De Soto"
+      ],
+      "expected_paragraphs": [
+        9,
+        3
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__75207_7363",
+      "question": "At what local time does the country where Fuser and Alberto meet the indigenous couple traveling to look for work change their clocks for DST?",
+      "answer": "24:00",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "where do fuser and alberto meet the indigenous couple who were traveling to look for work",
+          "answer": "Chuquicamata copper mine",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__75207_7363/10",
+            "musique/dev/2hop__75207_7363/0",
+            "musique/dev/2hop__75207_7363/18",
+            "musique/dev/2hop__75207_7363/3_chunk_0",
+            "musique/dev/2hop__75207_7363/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__75207_7363/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "At what local time does Chuquicamata copper mine change their clocks for DST?",
+          "answer": "24:00",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__75207_7363/13",
+            "musique/dev/2hop__75207_7363/1",
+            "musique/dev/2hop__75207_7363/16",
+            "musique/dev/2hop__75207_7363/8",
+            "musique/dev/2hop__75207_7363/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__75207_7363/13"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.2144,
+      "expected_answer": "24:00",
+      "expected_hops": [
+        "In Chile",
+        "24:00"
+      ],
+      "expected_paragraphs": [
+        10,
+        13
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__161872_21567",
+      "question": "Who in the14th century introduced musical notation used where Jack later participated in a covert mission?",
+      "answer": "John Kukuzelis",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where did Jack participate in a covert mission?",
+          "answer": "Balkans",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__161872_21567/17",
+            "musique/dev/2hop__161872_21567/10",
+            "musique/dev/2hop__161872_21567/6",
+            "musique/dev/2hop__161872_21567/0",
+            "musique/dev/2hop__161872_21567/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__161872_21567/17"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Who introduced a system of musical notation used in the Balkans in the 14th century?",
+          "answer": "John Kukuzelis",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__161872_21567/2",
+            "musique/dev/2hop__161872_21567/12",
+            "musique/dev/2hop__161872_21567/9",
+            "musique/dev/2hop__161872_21567/5",
+            "musique/dev/2hop__161872_21567/11_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__161872_21567/2"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8834,
+      "expected_answer": "John Kukuzelis",
+      "expected_hops": [
+        "the Balkans",
+        "John Kukuzelis"
+      ],
+      "expected_paragraphs": [
+        17,
+        2
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__826864_17335",
+      "question": "When did the owner of Bucephalus die?",
+      "answer": "1 May 1998",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Bucephalus >> owned by",
+          "answer": "ISIL",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__826864_17335/15",
+            "musique/dev/2hop__826864_17335/7",
+            "musique/dev/2hop__826864_17335/6",
+            "musique/dev/2hop__826864_17335/9",
+            "musique/dev/2hop__826864_17335/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__826864_17335/15"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "When did ISIL die?",
+          "answer": "1 May 1998",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__826864_17335/0",
+            "musique/dev/2hop__826864_17335/11",
+            "musique/dev/2hop__826864_17335/2",
+            "musique/dev/2hop__826864_17335/15",
+            "musique/dev/2hop__826864_17335/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__826864_17335/0"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9077,
+      "expected_answer": "323 BC",
+      "expected_hops": [
+        "Alexander the Great",
+        "323 BC"
+      ],
+      "expected_paragraphs": [
+        7,
+        13
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__107905_110222",
+      "question": "When is the date of birth of the creator of A Burial at Ornans?",
+      "answer": "31 December 1877",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who is the creator of A Burial At Ornans?",
+          "answer": "Gustave Courbet",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__107905_110222/1",
+            "musique/dev/2hop__107905_110222/19",
+            "musique/dev/2hop__107905_110222/13",
+            "musique/dev/2hop__107905_110222/10",
+            "musique/dev/2hop__107905_110222/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__107905_110222/1"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "The date of birth of Gustave Courbet is?",
+          "answer": "31 December 1877",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__107905_110222/8",
+            "musique/dev/2hop__107905_110222/1",
+            "musique/dev/2hop__107905_110222/7",
+            "musique/dev/2hop__107905_110222/2",
+            "musique/dev/2hop__107905_110222/5"
+          ],
+          "sources": [
+            "musique/dev/2hop__107905_110222/8"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9439,
+      "expected_answer": "10 June 1819",
+      "expected_hops": [
+        "Gustave Courbet",
+        "10 June 1819"
+      ],
+      "expected_paragraphs": [
+        1,
+        8
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__29339_40482",
+      "question": "Who did the Huguenots in the state primary Edwards won outside of Georgia buy land from?",
+      "answer": "New York and New Jersey",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Besides Georgia, what other state primary did Edwards win?",
+          "answer": "Vermont",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__29339_40482/0",
+            "musique/dev/2hop__29339_40482/9",
+            "musique/dev/2hop__29339_40482/18_chunk_0",
+            "musique/dev/2hop__29339_40482/10",
+            "musique/dev/2hop__29339_40482/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__29339_40482/0"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "From whom did the Huguenots in Vermont purchase land from?",
+          "answer": "New York and New Jersey",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__29339_40482/16_chunk_0",
+            "musique/dev/2hop__29339_40482/19_chunk_0",
+            "musique/dev/2hop__29339_40482/8_chunk_0",
+            "musique/dev/2hop__29339_40482/8_chunk_1",
+            "musique/dev/2hop__29339_40482/19_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__29339_40482/16_chunk_0"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.0616,
+      "expected_answer": "Edmund Bellinger",
+      "expected_hops": [
+        "South Carolina",
+        "Edmund Bellinger"
+      ],
+      "expected_paragraphs": [
+        0,
+        19
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__93230_319887",
+      "question": "What institute did the actor playing the voice of John Smith in Pocahontas attend?",
+      "answer": "",
+      "status": "insufficient_evidence",
+      "hops": [
+        {
+          "question": "who plays the voice of john smith in pocahontas",
+          "answer": "Irene Bedard",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__93230_319887/13",
+            "musique/dev/2hop__93230_319887/4",
+            "musique/dev/2hop__93230_319887/8_chunk_0",
+            "musique/dev/2hop__93230_319887/0",
+            "musique/dev/2hop__93230_319887/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__93230_319887/13"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Irene Bedard >> educated at",
+          "answer": "",
+          "status": "insufficient_evidence",
+          "retrieved": [
+            "musique/dev/2hop__93230_319887/5",
+            "musique/dev/2hop__93230_319887/2",
+            "musique/dev/2hop__93230_319887/0",
+            "musique/dev/2hop__93230_319887/14",
+            "musique/dev/2hop__93230_319887/11"
+          ],
+          "sources": [],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.8068,
+      "expected_answer": "National Institute of Dramatic Art",
+      "expected_hops": [
+        "Mel Gibson",
+        "National Institute of Dramatic Art"
+      ],
+      "expected_paragraphs": [
+        13,
+        3
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": false
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__301011_820181",
+      "question": "Which county is the birth place of Keith Sebelius located at?",
+      "answer": "Norton County",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Keith Sebelius >> place of birth",
+          "answer": "Norton, Kansas",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__301011_820181/16",
+            "musique/dev/2hop__301011_820181/8",
+            "musique/dev/2hop__301011_820181/2",
+            "musique/dev/2hop__301011_820181/1",
+            "musique/dev/2hop__301011_820181/9_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__301011_820181/16"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Norton, Kansas >> located in the administrative territorial entity",
+          "answer": "Norton County",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__301011_820181/4",
+            "musique/dev/2hop__301011_820181/8",
+            "musique/dev/2hop__301011_820181/16",
+            "musique/dev/2hop__301011_820181/2",
+            "musique/dev/2hop__301011_820181/11_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__301011_820181/4"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9858,
+      "expected_answer": "Norton County",
+      "expected_hops": [
+        "Norton",
+        "Norton County"
+      ],
+      "expected_paragraphs": [
+        16,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__31091_31122",
+      "question": "What century did the author of \"Treatise Concerning the Principles of Human Knowldege\" live in?",
+      "answer": "1753",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who wrote 'Treatise Concerning the Principles of Human Knowledge'?",
+          "answer": "George Berkeley",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__31091_31122/1",
+            "musique/dev/2hop__31091_31122/10",
+            "musique/dev/2hop__31091_31122/12",
+            "musique/dev/2hop__31091_31122/0_chunk_0",
+            "musique/dev/2hop__31091_31122/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__31091_31122/1"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What century did George Berkeley live in?",
+          "answer": "1753",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__31091_31122/10",
+            "musique/dev/2hop__31091_31122/1",
+            "musique/dev/2hop__31091_31122/19",
+            "musique/dev/2hop__31091_31122/5",
+            "musique/dev/2hop__31091_31122/17_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__31091_31122/10"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.2358,
+      "expected_answer": "18th",
+      "expected_hops": [
+        "George Berkeley",
+        "18th"
+      ],
+      "expected_paragraphs": [
+        10,
+        19
+      ],
+      "support_rank": [
+        2,
+        3
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__2416_86208",
+      "question": "When does the river that pumps the engine flood every year?",
+      "answer": "North Canadian River",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "From what river did the engine pump water?",
+          "answer": "Ohio River",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__2416_86208/12",
+            "musique/dev/2hop__2416_86208/11",
+            "musique/dev/2hop__2416_86208/13_chunk_1",
+            "musique/dev/2hop__2416_86208/14",
+            "musique/dev/2hop__2416_86208/13_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__2416_86208/12"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "when does Ohio River flood every year",
+          "answer": "North Canadian River",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__2416_86208/14",
+            "musique/dev/2hop__2416_86208/8",
+            "musique/dev/2hop__2416_86208/4",
+            "musique/dev/2hop__2416_86208/12",
+            "musique/dev/2hop__2416_86208/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__2416_86208/14"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9358,
+      "expected_answer": "August",
+      "expected_hops": [
+        "Nile River",
+        "August"
+      ],
+      "expected_paragraphs": [
+        10,
+        3
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__794999_113442",
+      "question": "When did the creator of Christ in the House of His Parents die?",
+      "answer": "13 August 1896",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Christ in the House of His Parents >> creator",
+          "answer": "John Everett Millais",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__794999_113442/9",
+            "musique/dev/2hop__794999_113442/14",
+            "musique/dev/2hop__794999_113442/4",
+            "musique/dev/2hop__794999_113442/1",
+            "musique/dev/2hop__794999_113442/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__794999_113442/9"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What date did John Everett Millais die?",
+          "answer": "13 August 1896",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__794999_113442/4",
+            "musique/dev/2hop__794999_113442/9",
+            "musique/dev/2hop__794999_113442/14",
+            "musique/dev/2hop__794999_113442/19",
+            "musique/dev/2hop__794999_113442/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__794999_113442/4"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.0031,
+      "expected_answer": "13 August 1896",
+      "expected_hops": [
+        "John Everett Millais",
+        "13 August 1896"
+      ],
+      "expected_paragraphs": [
+        9,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__227791_75487",
+      "question": "Who is the federal leader of the political party Ken Epp belongs to?",
+      "answer": "Andrew Scheer",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Ken Epp >> member of political party",
+          "answer": "Conservative Party of Canada",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__227791_75487/19",
+            "musique/dev/2hop__227791_75487/3",
+            "musique/dev/2hop__227791_75487/2",
+            "musique/dev/2hop__227791_75487/9",
+            "musique/dev/2hop__227791_75487/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__227791_75487/19"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "federal leader of Conservative Party of Canada",
+          "answer": "Andrew Scheer",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__227791_75487/11",
+            "musique/dev/2hop__227791_75487/17",
+            "musique/dev/2hop__227791_75487/0",
+            "musique/dev/2hop__227791_75487/5",
+            "musique/dev/2hop__227791_75487/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__227791_75487/11"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.816,
+      "expected_answer": "Andrew Scheer",
+      "expected_hops": [
+        "Conservative Party of Canada",
+        "Andrew Scheer"
+      ],
+      "expected_paragraphs": [
+        19,
+        11
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__496732_658428",
+      "question": "The territory containing Bansaan Island is located at which island?",
+      "answer": "Bansaan",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Bansaan Island >> located in the administrative territorial entity",
+          "answer": "Talibon",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__496732_658428/17",
+            "musique/dev/2hop__496732_658428/2",
+            "musique/dev/2hop__496732_658428/18",
+            "musique/dev/2hop__496732_658428/11",
+            "musique/dev/2hop__496732_658428/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__496732_658428/17"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Talibon >> located on terrain feature",
+          "answer": "Bansaan",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__496732_658428/17",
+            "musique/dev/2hop__496732_658428/5",
+            "musique/dev/2hop__496732_658428/4",
+            "musique/dev/2hop__496732_658428/7",
+            "musique/dev/2hop__496732_658428/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__496732_658428/17"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.0046,
+      "expected_answer": "Panglao Island",
+      "expected_hops": [
+        "Bohol",
+        "Panglao Island"
+      ],
+      "expected_paragraphs": [
+        17,
+        7
+      ],
+      "support_rank": [
+        1,
+        4
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__655505_110949",
+      "question": "What is the Till dom ensamma performer's birth date?",
+      "answer": "11 September 1962",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Till dom ensamma >> performer",
+          "answer": "Mauro Scocco",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__655505_110949/5",
+            "musique/dev/2hop__655505_110949/3",
+            "musique/dev/2hop__655505_110949/6_chunk_1",
+            "musique/dev/2hop__655505_110949/14",
+            "musique/dev/2hop__655505_110949/9_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__655505_110949/5"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the date of birth for Mauro Scocco ?",
+          "answer": "11 September 1962",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__655505_110949/14",
+            "musique/dev/2hop__655505_110949/5",
+            "musique/dev/2hop__655505_110949/15",
+            "musique/dev/2hop__655505_110949/17",
+            "musique/dev/2hop__655505_110949/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__655505_110949/14"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8087,
+      "expected_answer": "11 September 1962",
+      "expected_hops": [
+        "Mauro Scocco",
+        "11 September 1962"
+      ],
+      "expected_paragraphs": [
+        5,
+        14
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__435184_84856",
+      "question": "When does the new season of the show starring the cast member of Pizza Man start?",
+      "answer": "November 20, 2015",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Pizza Man >> cast member",
+          "answer": "Bill Maher",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__435184_84856/5",
+            "musique/dev/2hop__435184_84856/9",
+            "musique/dev/2hop__435184_84856/2",
+            "musique/dev/2hop__435184_84856/14",
+            "musique/dev/2hop__435184_84856/16_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__435184_84856/5"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "when does the new season of Bill Maher start",
+          "answer": "November 20, 2015",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__435184_84856/0_chunk_0",
+            "musique/dev/2hop__435184_84856/12",
+            "musique/dev/2hop__435184_84856/1",
+            "musique/dev/2hop__435184_84856/16_chunk_1",
+            "musique/dev/2hop__435184_84856/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__435184_84856/0_chunk_0"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.3803,
+      "expected_answer": "January 20, 2017",
+      "expected_hops": [
+        "Bill Maher",
+        "January 20, 2017"
+      ],
+      "expected_paragraphs": [
+        5,
+        0
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.3333333333333333
+    },
+    {
+      "question_id": "2hop__85463_54688",
+      "question": "What type of government did North Korea have during the conflict when UN troops approached the Yalu River?",
+      "answer": "Democratic People's Republic of Korea",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "when did un troops approach the yalu river",
+          "answer": "5 February 1951",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__85463_54688/19",
+            "musique/dev/2hop__85463_54688/10_chunk_0",
+            "musique/dev/2hop__85463_54688/5",
+            "musique/dev/2hop__85463_54688/8",
+            "musique/dev/2hop__85463_54688/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__85463_54688/19"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "what type of government did north korea have during 5 February 1951",
+          "answer": "Democratic People's Republic of Korea",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__85463_54688/1",
+            "musique/dev/2hop__85463_54688/7_chunk_1",
+            "musique/dev/2hop__85463_54688/6",
+            "musique/dev/2hop__85463_54688/2_chunk_0",
+            "musique/dev/2hop__85463_54688/14_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__85463_54688/1"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.2937,
+      "expected_answer": "a communist government",
+      "expected_hops": [
+        "During the Korean War",
+        "a communist government"
+      ],
+      "expected_paragraphs": [
+        5,
+        6
+      ],
+      "support_rank": [
+        3,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__136214_483189",
+      "question": "The person whom Sikyona is named after is part of what?",
+      "answer": "Greek mythology",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Whom is Sikyona named after?",
+          "answer": "Sicyon",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__136214_483189/9",
+            "musique/dev/2hop__136214_483189/19",
+            "musique/dev/2hop__136214_483189/3",
+            "musique/dev/2hop__136214_483189/2",
+            "musique/dev/2hop__136214_483189/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__136214_483189/9"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Sicyon >> part of",
+          "answer": "Greek mythology",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__136214_483189/19",
+            "musique/dev/2hop__136214_483189/9",
+            "musique/dev/2hop__136214_483189/1",
+            "musique/dev/2hop__136214_483189/15",
+            "musique/dev/2hop__136214_483189/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__136214_483189/19"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9483,
+      "expected_answer": "Greek mythology",
+      "expected_hops": [
+        "Sicyon",
+        "Greek mythology"
+      ],
+      "expected_paragraphs": [
+        9,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__451574_120065",
+      "question": "What year did Ludwig Friedrich Otto Baumgarten-Crusius's birthplace end?",
+      "answer": "1738",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Ludwig Friedrich Otto Baumgarten-Crusius >> place of birth",
+          "answer": "Merseburg",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__451574_120065/18",
+            "musique/dev/2hop__451574_120065/15",
+            "musique/dev/2hop__451574_120065/6",
+            "musique/dev/2hop__451574_120065/16",
+            "musique/dev/2hop__451574_120065/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__451574_120065/18"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What year did Merseburg end?",
+          "answer": "1738",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__451574_120065/19",
+            "musique/dev/2hop__451574_120065/18",
+            "musique/dev/2hop__451574_120065/11",
+            "musique/dev/2hop__451574_120065/6",
+            "musique/dev/2hop__451574_120065/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__451574_120065/19"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.6284,
+      "expected_answer": "1738",
+      "expected_hops": [
+        "Merseburg",
+        "1738"
+      ],
+      "expected_paragraphs": [
+        18,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__552607_126089",
+      "question": "Who was in charge of the province which contains Zeevang?",
+      "answer": "Zeevang",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Zeevang >> located in the administrative territorial entity",
+          "answer": "Edam-Volendam",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__552607_126089/10",
+            "musique/dev/2hop__552607_126089/1",
+            "musique/dev/2hop__552607_126089/0",
+            "musique/dev/2hop__552607_126089/18_chunk_1",
+            "musique/dev/2hop__552607_126089/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__552607_126089/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Who was in charge of Edam-Volendam ?",
+          "answer": "Zeevang",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__552607_126089/10",
+            "musique/dev/2hop__552607_126089/13",
+            "musique/dev/2hop__552607_126089/7_chunk_1",
+            "musique/dev/2hop__552607_126089/18_chunk_1",
+            "musique/dev/2hop__552607_126089/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__552607_126089/10"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8044,
+      "expected_answer": "Johan Remkes",
+      "expected_hops": [
+        "North Holland",
+        "Johan Remkes"
+      ],
+      "expected_paragraphs": [
+        10,
+        4
+      ],
+      "support_rank": [
+        1,
+        5
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__846415_88165",
+      "question": "Who did Jokshan's father marry after the death of Sarah?",
+      "answer": "Britta Holmberg",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Jokshan >> father",
+          "answer": "Lena Olin",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__846415_88165/18",
+            "musique/dev/2hop__846415_88165/4",
+            "musique/dev/2hop__846415_88165/8",
+            "musique/dev/2hop__846415_88165/7",
+            "musique/dev/2hop__846415_88165/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__846415_88165/18"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who did Lena Olin marry after the death of sarah",
+          "answer": "Britta Holmberg",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__846415_88165/18",
+            "musique/dev/2hop__846415_88165/0",
+            "musique/dev/2hop__846415_88165/8",
+            "musique/dev/2hop__846415_88165/13",
+            "musique/dev/2hop__846415_88165/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__846415_88165/18"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7552,
+      "expected_answer": "Keturah",
+      "expected_hops": [
+        "Abraham",
+        "Keturah"
+      ],
+      "expected_paragraphs": [
+        17,
+        8
+      ],
+      "support_rank": [
+        null,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__95794_55227",
+      "question": "In Grown Ups, who is married to the actor who also starred in Here Comes the Boom?",
+      "answer": "Maggie Smith",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who has acted in the film Here Comes the Boom?",
+          "answer": "Kevin James",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__95794_55227/14",
+            "musique/dev/2hop__95794_55227/19_chunk_0",
+            "musique/dev/2hop__95794_55227/2",
+            "musique/dev/2hop__95794_55227/8",
+            "musique/dev/2hop__95794_55227/16_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__95794_55227/14"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who plays Kevin James wife in the movie grown ups",
+          "answer": "Maggie Smith",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__95794_55227/8",
+            "musique/dev/2hop__95794_55227/6_chunk_0",
+            "musique/dev/2hop__95794_55227/16_chunk_0",
+            "musique/dev/2hop__95794_55227/6_chunk_1",
+            "musique/dev/2hop__95794_55227/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__95794_55227/8"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.1872,
+      "expected_answer": "Maria Bello",
+      "expected_hops": [
+        "Kevin James",
+        "Maria Bello"
+      ],
+      "expected_paragraphs": [
+        14,
+        6
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__342746_679190",
+      "question": "Who is the spouse of the screenwriter of The Actress?",
+      "answer": "Jennifer Jane Saunders",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "The Actress >> screenwriter",
+          "answer": "Jennifer Jane Saunders",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__342746_679190/6",
+            "musique/dev/2hop__342746_679190/10",
+            "musique/dev/2hop__342746_679190/12",
+            "musique/dev/2hop__342746_679190/15",
+            "musique/dev/2hop__342746_679190/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__342746_679190/6"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Jennifer Jane Saunders >> spouse",
+          "answer": "Jennifer Jane Saunders",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__342746_679190/6",
+            "musique/dev/2hop__342746_679190/16",
+            "musique/dev/2hop__342746_679190/2",
+            "musique/dev/2hop__342746_679190/19",
+            "musique/dev/2hop__342746_679190/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__342746_679190/6"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7502,
+      "expected_answer": "Garson Kanin",
+      "expected_hops": [
+        "Ruth Gordon",
+        "Garson Kanin"
+      ],
+      "expected_paragraphs": [
+        10,
+        0
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__15650_77173",
+      "question": "Where are the Ozark Mountains located within the state where Robert Patton worked in May 2014?",
+      "answer": "Kansas",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What state employed Robert Patton in May 2014?",
+          "answer": "Oklahoma",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__15650_77173/10",
+            "musique/dev/2hop__15650_77173/14",
+            "musique/dev/2hop__15650_77173/6",
+            "musique/dev/2hop__15650_77173/3",
+            "musique/dev/2hop__15650_77173/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__15650_77173/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "where are the ozark mountains located in Oklahoma",
+          "answer": "Kansas",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__15650_77173/16",
+            "musique/dev/2hop__15650_77173/9",
+            "musique/dev/2hop__15650_77173/15",
+            "musique/dev/2hop__15650_77173/1",
+            "musique/dev/2hop__15650_77173/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__15650_77173/16"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8213,
+      "expected_answer": "northeastern Oklahoma",
+      "expected_hops": [
+        "Oklahoma",
+        "northeastern Oklahoma"
+      ],
+      "expected_paragraphs": [
+        10,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__142621_225454",
+      "question": "What is the record label of the co-writer and recording artist of Permission to Fly?",
+      "answer": "Necessary Records",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Which artist is Permission to Fly co-written and recorded by?",
+          "answer": "Jordan Pruitt",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__142621_225454/7",
+            "musique/dev/2hop__142621_225454/9",
+            "musique/dev/2hop__142621_225454/0",
+            "musique/dev/2hop__142621_225454/13",
+            "musique/dev/2hop__142621_225454/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__142621_225454/7"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Jordan Pruitt >> record label",
+          "answer": "Necessary Records",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__142621_225454/2",
+            "musique/dev/2hop__142621_225454/6",
+            "musique/dev/2hop__142621_225454/10",
+            "musique/dev/2hop__142621_225454/5",
+            "musique/dev/2hop__142621_225454/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__142621_225454/2"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8255,
+      "expected_answer": "Hollywood Records",
+      "expected_hops": [
+        "Jordan Pruitt",
+        "Hollywood Records"
+      ],
+      "expected_paragraphs": [
+        7,
+        18
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__445963_6095",
+      "question": "When was the importation of slaves banned in the birthplace of Francis Watson?",
+      "answer": "1792",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Francis Watson >> place of birth",
+          "answer": "Saint Helena",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__445963_6095/10",
+            "musique/dev/2hop__445963_6095/0",
+            "musique/dev/2hop__445963_6095/11",
+            "musique/dev/2hop__445963_6095/17",
+            "musique/dev/2hop__445963_6095/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__445963_6095/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "When was importation of slaves banned in Saint Helena ?",
+          "answer": "1792",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__445963_6095/8",
+            "musique/dev/2hop__445963_6095/13",
+            "musique/dev/2hop__445963_6095/6",
+            "musique/dev/2hop__445963_6095/18",
+            "musique/dev/2hop__445963_6095/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__445963_6095/8"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7113,
+      "expected_answer": "1792",
+      "expected_hops": [
+        "Saint Helena",
+        "1792"
+      ],
+      "expected_paragraphs": [
+        10,
+        8
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__166484_798067",
+      "question": "What is the administrative territorial entity of the administrative territorial entity Zuchang Gymnasium is located?",
+      "answer": "Fujian Province",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Zuchang Gymnasium >> located in the administrative territorial entity",
+          "answer": "Jinjiang",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__166484_798067/8",
+            "musique/dev/2hop__166484_798067/10",
+            "musique/dev/2hop__166484_798067/4",
+            "musique/dev/2hop__166484_798067/15",
+            "musique/dev/2hop__166484_798067/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__166484_798067/8"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Jinjiang >> located in the administrative territorial entity",
+          "answer": "Fujian Province",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__166484_798067/7",
+            "musique/dev/2hop__166484_798067/8",
+            "musique/dev/2hop__166484_798067/5",
+            "musique/dev/2hop__166484_798067/3",
+            "musique/dev/2hop__166484_798067/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__166484_798067/7"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7132,
+      "expected_answer": "Quanzhou",
+      "expected_hops": [
+        "Jinjiang",
+        "Quanzhou"
+      ],
+      "expected_paragraphs": [
+        8,
+        7
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__678516_179720",
+      "question": "Who was married to the creator of Ruby Loftus Screwing a Breech Ring?",
+      "answer": "Harold Knight",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Ruby Loftus Screwing a Breech Ring >> creator",
+          "answer": "Laura Knight",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__678516_179720/14",
+            "musique/dev/2hop__678516_179720/6",
+            "musique/dev/2hop__678516_179720/1",
+            "musique/dev/2hop__678516_179720/13",
+            "musique/dev/2hop__678516_179720/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__678516_179720/14"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Laura Knight >> spouse",
+          "answer": "Harold Knight",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__678516_179720/9",
+            "musique/dev/2hop__678516_179720/14",
+            "musique/dev/2hop__678516_179720/11",
+            "musique/dev/2hop__678516_179720/8",
+            "musique/dev/2hop__678516_179720/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__678516_179720/9"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9263,
+      "expected_answer": "Harold Knight",
+      "expected_hops": [
+        "Laura Knight",
+        "Harold Knight"
+      ],
+      "expected_paragraphs": [
+        14,
+        9
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__6956_192417",
+      "question": "The league the New England Patriots belongs to is an example of what?",
+      "answer": "NFL",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What league do the new England patriots belong to?",
+          "answer": "National Football League",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__6956_192417/4",
+            "musique/dev/2hop__6956_192417/6",
+            "musique/dev/2hop__6956_192417/11",
+            "musique/dev/2hop__6956_192417/14",
+            "musique/dev/2hop__6956_192417/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__6956_192417/4"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "National Football League >> instance of",
+          "answer": "NFL",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__6956_192417/3",
+            "musique/dev/2hop__6956_192417/4",
+            "musique/dev/2hop__6956_192417/6",
+            "musique/dev/2hop__6956_192417/17",
+            "musique/dev/2hop__6956_192417/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__6956_192417/3"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7761,
+      "expected_answer": "sports league",
+      "expected_hops": [
+        "the National Football League",
+        "sports league"
+      ],
+      "expected_paragraphs": [
+        6,
+        15
+      ],
+      "support_rank": [
+        2,
+        5
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__6827_86319",
+      "question": "Who is the CEO of FleetBoston Financial's purchaser?",
+      "answer": "Brian Thomas Moynihan",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who bought FleetBoston Financial?",
+          "answer": "Bank of America",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__6827_86319/12",
+            "musique/dev/2hop__6827_86319/18",
+            "musique/dev/2hop__6827_86319/10",
+            "musique/dev/2hop__6827_86319/2",
+            "musique/dev/2hop__6827_86319/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__6827_86319/12"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who's the ceo of Bank of America",
+          "answer": "Brian Thomas Moynihan",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__6827_86319/15",
+            "musique/dev/2hop__6827_86319/3",
+            "musique/dev/2hop__6827_86319/7",
+            "musique/dev/2hop__6827_86319/6",
+            "musique/dev/2hop__6827_86319/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__6827_86319/15"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9117,
+      "expected_answer": "Brian Thomas Moynihan",
+      "expected_hops": [
+        "Bank of America",
+        "Brian Thomas Moynihan"
+      ],
+      "expected_paragraphs": [
+        18,
+        15
+      ],
+      "support_rank": [
+        2,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__268084_78303",
+      "question": "What was the name of the star of Forced Vengeance in Walter, Texas Ranger?",
+      "answer": "Alex Cahill",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Forced Vengeance >> cast member",
+          "answer": "Johnny Yong Bosch",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__268084_78303/5_chunk_0",
+            "musique/dev/2hop__268084_78303/7",
+            "musique/dev/2hop__268084_78303/5_chunk_1",
+            "musique/dev/2hop__268084_78303/18",
+            "musique/dev/2hop__268084_78303/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__268084_78303/5_chunk_0"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "what was Johnny Yong Bosch name in walker texas ranger",
+          "answer": "Alex Cahill",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__268084_78303/0",
+            "musique/dev/2hop__268084_78303/15",
+            "musique/dev/2hop__268084_78303/17",
+            "musique/dev/2hop__268084_78303/12",
+            "musique/dev/2hop__268084_78303/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__268084_78303/15"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.4124,
+      "expected_answer": "Cordell Walker",
+      "expected_hops": [
+        "Chuck Norris",
+        "Cordell Walker"
+      ],
+      "expected_paragraphs": [
+        7,
+        0
+      ],
+      "support_rank": [
+        2,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__846921_160249",
+      "question": "What years was Aeacides of Epirus's child at war?",
+      "answer": "4th century BC",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Aeacides of Epirus >> child",
+          "answer": "Phthia",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__846921_160249/13",
+            "musique/dev/2hop__846921_160249/0",
+            "musique/dev/2hop__846921_160249/1",
+            "musique/dev/2hop__846921_160249/3_chunk_0",
+            "musique/dev/2hop__846921_160249/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__846921_160249/13"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "In which years did the war with Phthia occur?",
+          "answer": "4th century BC",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__846921_160249/13",
+            "musique/dev/2hop__846921_160249/5",
+            "musique/dev/2hop__846921_160249/8",
+            "musique/dev/2hop__846921_160249/0",
+            "musique/dev/2hop__846921_160249/3_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__846921_160249/13"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9068,
+      "expected_answer": "323–272 BC",
+      "expected_hops": [
+        "Pyrrhus",
+        "323–272 BC"
+      ],
+      "expected_paragraphs": [
+        13,
+        8
+      ],
+      "support_rank": [
+        1,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.4
+    },
+    {
+      "question_id": "2hop__61924_712629",
+      "question": "Who is the spouse of the current queen of England?",
+      "answer": "Elizabeth Alexandra Mary",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "who is the queen right now of england",
+          "answer": "Elizabeth II",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__61924_712629/10",
+            "musique/dev/2hop__61924_712629/8",
+            "musique/dev/2hop__61924_712629/0_chunk_0",
+            "musique/dev/2hop__61924_712629/4",
+            "musique/dev/2hop__61924_712629/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__61924_712629/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Elizabeth II >> spouse",
+          "answer": "Elizabeth Alexandra Mary",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__61924_712629/10",
+            "musique/dev/2hop__61924_712629/2",
+            "musique/dev/2hop__61924_712629/1",
+            "musique/dev/2hop__61924_712629/4",
+            "musique/dev/2hop__61924_712629/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__61924_712629/10"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.9344,
+      "expected_answer": "Philip Mountbatten",
+      "expected_hops": [
+        "Elizabeth II",
+        "Philip Mountbatten"
+      ],
+      "expected_paragraphs": [
+        10,
+        7
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__198650_84856",
+      "question": "When does the new season start for the show starring the author of True Story: A Novel?",
+      "answer": "November 20, 2015",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "True Story: A Novel >> author",
+          "answer": "Bill Maher",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__198650_84856/0",
+            "musique/dev/2hop__198650_84856/19",
+            "musique/dev/2hop__198650_84856/3",
+            "musique/dev/2hop__198650_84856/9",
+            "musique/dev/2hop__198650_84856/11"
+          ],
+          "sources": [
+            "musique/dev/2hop__198650_84856/0"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "when does the new season of Bill Maher start",
+          "answer": "November 20, 2015",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__198650_84856/0",
+            "musique/dev/2hop__198650_84856/17_chunk_0",
+            "musique/dev/2hop__198650_84856/17_chunk_1",
+            "musique/dev/2hop__198650_84856/6",
+            "musique/dev/2hop__198650_84856/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__198650_84856/17_chunk_0"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.4826,
+      "expected_answer": "January 20, 2017",
+      "expected_hops": [
+        "Bill Maher",
+        "January 20, 2017"
+      ],
+      "expected_paragraphs": [
+        0,
+        17
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.3333333333333333
+    }
+  ]
+}

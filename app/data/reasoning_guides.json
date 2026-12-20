@@ -1,68 +1,36 @@
 {
   "001": {
     "e1": [
-      "Start with the vault rule. It divides the code into two parts: M. Vance's birth month, followed by the Vespera tape's cabinet slot.",
-      "The pinned rule tells you how the two records fit together. The birth-month field comes first, and the archive-slot field follows."
+      "The pinned note identifies the archivist's date of birth. The room hint says to use the first four digits shown on that note.",
+      "Use the note's printed digits in their displayed order. The tape box confirms the year but does not add digits to the safe entry."
     ],
     "e2": [
-      "Look up M. Vance in the staff ledger. The birth-month entry supplies the type of information needed for the opening part of the code.",
-      "Use the personnel ledger to find M. Vance's birth month. The vault rule identifies that field as the source for its first part."
+      "The archive box labels Tape 07 as 1987, reel 2. This identifies the catalogued tape described by the room, while the note supplies the safe entry.",
+      "The box confirms the tape identity and year. Keep that catalog detail separate from the four digits printed on the note."
     ],
     "e4": [
-      "Use the Vespera archive box to locate the tape's cabinet slot. The vault rule calls for the destination slot, so distinguish it from the reel and the original shelf.",
-      "The Vespera box documents a transfer. Its cabinet destination supplies the archive-slot field called for by the second part of the rule."
-    ],
-    "e5": [
-      "The maintenance memo concerns dehumidifier service. Its date and settings do not identify Vance's birth month or the Vespera cabinet slot.",
-      "The HVAC memo records facilities maintenance. Its numbers describe equipment service and have no role in this vault's two fields."
-    ],
-    "e6": [
-      "The separate transfer slip refers to tapes other than Vespera. Its cabinet information therefore does not supply the slot named in the vault rule.",
-      "The Reel 1 slip is about other tapes. A cabinet slot on that slip does not establish where the Vespera tape was stored."
+      "The cabinet contains a brass key tagged for the room 001 exit latch. It is an exit item and does not change the note-based safe entry.",
+      "The key is tagged for the exit latch. It is useful for the room exit, not as extra digits for the safe."
     ]
   },
   "002": {
     "e1": [
-      "The authenticity rule requires both a qualifying pressure reading at the recorded water level and the official lot stamp.",
-      "Use the calibration notice as a two-part checklist. A record must meet the water-and-pressure condition as well as the stamp requirement."
+      "The pump log records the stopped pump time and the water line. The room hint says to use the time in hour-then-minute order.",
+      "The log gives the pump stop time as 03:41; the water level is context, not part of the four-digit locker entry."
     ],
     "e2": [
-      "The shift log is one candidate. Check its water and pump readings together, then verify the lot stamp independently.",
-      "For the shift log, compare the pressure at its reported water level with the calibration notice, then check its stamp."
-    ],
-    "e4": [
-      "The crate docket provides another pair of water and pressure readings and a lot stamp. Evaluate it against the same two checks.",
-      "Apply the notice to the crate docket using both its recorded measurements and its stamp."
-    ],
-    "e5": [
-      "The valve telemetry offers a separate set of measurements and a stamp. A plausible reading alone does not establish authenticity.",
-      "Use the telemetry for both checks. Keep the measurement comparison separate from the approval indicated by the lot stamp."
-    ],
-    "e6": [
-      "The thermostat card describes temperature and backup power checks. It contains no seal measurements or approval stamp.",
-      "The cold-room settings and generator test do not provide the pump or stamp information required by the seal audit."
+      "The sealing docket says the store was sealed at 03:41, matching the time in the pump log. It confirms the event time used for the locker.",
+      "The docket corroborates the 03:41 pump-stop time. Use the recorded time rather than the docket date or lot number."
     ]
   },
   "003": {
     "e1": [
-      "The flyleaf identifies the folio incident using a time written in words. Translate the time format before comparing it with the ledger.",
-      "Treat the handwritten phrase as a clock clue. Match its wording to a ledger timestamp for the folio incident."
+      "The book gives a departure time in words. Convert that phrase to a clock time before comparing it with the borrower's card.",
+      "The book gives the time in words; the borrower's card records the matching clock time."
     ],
     "e2": [
-      "The borrower's ledger lists several books and times. Cross-check both the folio description and the flyleaf's time reference.",
-      "Find the circulation entry that agrees with the flyleaf on both the work involved and the time."
-    ],
-    "e4": [
-      "The watchman's log documents the sealing event and explains how the box expects the events to be ordered.",
-      "Use the watchman's record for the lockup timestamp and the rule for arranging the events."
-    ],
-    "e5": [
-      "The desk blotter supplies the opening event and its timestamp. Treat that time as separate from the circulation entries.",
-      "Find the start-of-shift event in the blotter. It records when the room opened rather than when a book changed hands."
-    ],
-    "e6": [
-      "The polishing receipt is from a different day and concerns bookmark upkeep. It does not date one of the events under review.",
-      "The brass receipt describes maintenance outside the timeline. Its timestamp belongs to a separate transaction."
+      "The borrower's card records a return at 11:20 on 12 May 1994, matching the book's phrase.",
+      "The card confirms the time written in words on the book: 11:20."
     ]
   },
   "004": {

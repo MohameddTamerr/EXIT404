@@ -1,0 +1,18 @@
+Final pytest validation (Windows project interpreter)
+Command: .\scripts\test_windows.ps1 -q --tb=short
+Result: 91 passed in 87.48s
+
+Focused reasoning validation
+Command: .\scripts\test_windows.ps1 tests\test_multi_hop.py tests\test_self_correction_integration.py -q
+Result: 3 passed in 81.69s
+
+Focused game validation
+Command: .\scripts\test_windows.ps1 tests\test_first_person.py tests\test_game_rag_integration.py -q --tb=short
+Result: 25 passed in 2.82s
+
+Focused PEFT validation
+Command: .\scripts\test_windows.ps1 tests\test_musique_peft.py -q
+Result: 5 passed in 9.28s
+
+Dependency and app checks: pip check reported no broken requirements; /api/health returned 200 with ok=true; /console returned 200.
+Notebook 10 PEFT handoff cell and all Notebook 15 code cells executed successfully against the saved practical adapter. No training was started.

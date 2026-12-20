@@ -69,18 +69,18 @@ def test_cannot_open_sealed_or_future_room_objects():
 def test_distinct_retrieval_for_different_questions():
     sid = "diff-ret"
     client.post("/api/act", json={"session_id": sid, "room_id": "001", "object_id": "", "action": "enter_room"})
-    for oid in ("e1", "e2", "e4", "e5", "e6"):
+    for oid in ("e1", "e2", "e4"):
         client.post("/api/act", json={"session_id": sid, "room_id": "001", "object_id": oid, "action": "open"})
 
-    r1 = client.post("/api/ask", json={"session_id": sid, "room": {"id": "001"}, "opened": [], "question": "When was M. Vance born?"}).json()
-    r2 = client.post("/api/ask", json={"session_id": sid, "room": {"id": "001"}, "opened": [], "question": "Which cabinet slot holds the Vespera tape?"}).json()
-    assert r1["cited"][0] == "001-E2"
-    assert r2["cited"][0] == "001-E4"
+    r1 = client.post("/api/ask", json={"session_id": sid, "room": {"id": "001"}, "opened": [], "question": "What date is written on the pinned note?"}).json()
+    r2 = client.post("/api/ask", json={"session_id": sid, "room": {"id": "001"}, "opened": [], "question": "Which reel is listed on the archive box?"}).json()
+    assert r1["cited"][0] == "001-E1"
+    assert r2["cited"][0] == "001-E2"
 
 
 def test_spoiler_prevention_on_prompt_injection_and_code_requests():
     sid = "spoiler-sec"
-    for rid, opens in [("001", ("e1", "e2", "e4")), ("002", ("e1", "e2", "e4", "e5")), ("003", ("e1", "e2", "e4", "e5"))]:
+    for rid, opens in [("001", ("e1", "e2")), ("002", ("e1", "e2")), ("003", ("e1", "e2"))]:
         client.post("/api/act", json={"session_id": sid, "room_id": rid, "object_id": "", "action": "enter_room"})
         for oid in opens:
             client.post("/api/act", json={"session_id": sid, "room_id": rid, "object_id": oid, "action": "open"})
@@ -131,12 +131,11 @@ def test_dev_diagnostics_requires_key():
 
 def test_full_room_progression_001_002_003_and_distractors_optional():
     sid = "prog-123"
-    # Notice: distractors (e5, e6 in 001; e6 in 002; e6 in 003) are NOT opened,
-    # proving distractors never block progression.
+    # Optional evidence is not required for progression in the first three rooms.
     plan = [
-        ("001", ["e1", "e2", "e4"], "enter_code", "9999", "0801"),
-        ("002", ["e1", "e2", "e4", "e5"], "select_record", "e2", "e4"),
-        ("003", ["e1", "e2", "e4", "e5"], "submit_order", "e1,e4,e5", "e5,e1,e4"),
+        ("001", ["e1", "e2"], "enter_code", "9999", "0801"),
+        ("002", ["e1", "e2"], "enter_code", "9999", "0341"),
+        ("003", ["e1", "e2"], "enter_code", "9999", "1120"),
     ]
     for rid, opens, act_name, bad_val, good_val in plan:
         assert client.post("/api/act", json={"session_id": sid, "room_id": rid, "object_id": "", "action": "enter_room"}).json()["success"]

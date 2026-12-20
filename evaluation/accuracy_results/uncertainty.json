@@ -1,0 +1,68 @@
+{
+  "cross5": {
+    "final_em": {
+      "gains": 5,
+      "losses": 1,
+      "difference": 0.05,
+      "bootstrap_95": [
+        0.0,
+        0.1125
+      ],
+      "mcnemar_exact_p": 0.21875
+    },
+    "correct_chain": {
+      "gains": 4,
+      "losses": 2,
+      "difference": 0.025,
+      "bootstrap_95": [
+        -0.0375,
+        0.0875
+      ],
+      "mcnemar_exact_p": 0.6875
+    }
+  },
+  "multiquery": {
+    "final_em": {
+      "gains": 6,
+      "losses": 1,
+      "difference": 0.0625,
+      "bootstrap_95": [
+        0.0,
+        0.125
+      ],
+      "mcnemar_exact_p": 0.125
+    },
+    "correct_chain": {
+      "gains": 4,
+      "losses": 2,
+      "difference": 0.025,
+      "bootstrap_95": [
+        -0.0375,
+        0.0875
+      ],
+      "mcnemar_exact_p": 0.6875
+    }
+  },
+  "multiquery_vs_cross5": {
+    "final_em": {
+      "gains": 1,
+      "losses": 0,
+      "difference": 0.0125,
+      "bootstrap_95": [
+        0.0,
+        0.0375
+      ],
+      "mcnemar_exact_p": 1
+    },
+    "correct_chain": {
+      "gains": 0,
+      "losses": 0,
+      "difference": 0.0,
+      "bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_exact_p": 1
+    }
+  }
+}

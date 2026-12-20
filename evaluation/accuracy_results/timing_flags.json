@@ -1,0 +1,26 @@
+{
+  "dev/beam": [
+    {
+      "question_id": "2hop__153573_109006",
+      "wall_seconds": 7200.0881,
+      "process_cpu_seconds": null
+    },
+    {
+      "question_id": "2hop__57638_72467",
+      "wall_seconds": 7202.2781,
+      "process_cpu_seconds": null
+    },
+    {
+      "question_id": "2hop__47071_162399",
+      "wall_seconds": 23385.107,
+      "process_cpu_seconds": null
+    }
+  ],
+  "dev/joint": [
+    {
+      "question_id": "2hop__159903_154896",
+      "wall_seconds": 208.8478,
+      "process_cpu_seconds": null
+    }
+  ]
+}

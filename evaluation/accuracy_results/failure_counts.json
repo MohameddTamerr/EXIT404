@@ -1,0 +1,287 @@
+{
+  "dev/base_context": {
+    "hop 1: abstained": 8,
+    "hop 1: wrong answer from annotated source": 6,
+    "hop 1: annotated passage absent": 4,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: different source selected": 2,
+    "hop 2: abstained": 1,
+    "hop 2: wrong answer from annotated source": 3,
+    "hop 2: annotated passage ranked below chosen source": 1,
+    "hop 1: annotated passage ranked below chosen source": 1
+  },
+  "dev/baseline": {
+    "hop 1: annotated passage absent": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: annotated passage ranked below chosen source": 1,
+    "hop 2: different source selected": 1
+  },
+  "dev/beam": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: different source selected": 7,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 1: wrong answer from annotated source": 3,
+    "hop 2: different source selected": 1
+  },
+  "dev/context2": {
+    "hop 1: abstained": 15,
+    "hop 1: wrong answer from annotated source": 4,
+    "hop 1: annotated passage absent": 5,
+    "hop 2: abstained": 4,
+    "hop 1: different source selected": 5,
+    "hop 2: wrong answer from annotated source": 1,
+    "hop 2: different source selected": 1,
+    "hop 1: annotated passage ranked below chosen source": 1
+  },
+  "dev/cross12": {
+    "hop 1: annotated passage absent": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 7,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/cross5": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 7,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/cross_rank": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: different source selected": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 1: wrong answer from annotated source": 4,
+    "hop 2: different source selected": 2
+  },
+  "dev/cross_second": {
+    "hop 1: annotated passage absent": 4,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 6,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/dense10": {
+    "hop 1: annotated passage absent": 3,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 4,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: annotated passage ranked below chosen source": 1,
+    "hop 2: different source selected": 1
+  },
+  "dev/dense15": {
+    "hop 1: annotated passage ranked below chosen source": 6,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: annotated passage ranked below chosen source": 1,
+    "hop 1: annotated passage absent": 1,
+    "hop 2: different source selected": 1
+  },
+  "dev/dense20": {
+    "hop 1: annotated passage ranked below chosen source": 7,
+    "hop 2: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: different source selected": 1
+  },
+  "dev/dense3": {
+    "hop 1: annotated passage absent": 6,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: annotated passage ranked below chosen source": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: different source selected": 1
+  },
+  "dev/dense_rank": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: different source selected": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 1: wrong answer from annotated source": 3,
+    "hop 2: different source selected": 2
+  },
+  "dev/distil": {
+    "hop 1: different source selected": 13,
+    "hop 1: wrong answer from annotated source": 4,
+    "hop 1: annotated passage absent": 4,
+    "hop 2: annotated passage absent": 1,
+    "hop 2: different source selected": 6,
+    "hop 2: annotated passage ranked below chosen source": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 1
+  },
+  "dev/e5": {
+    "hop 1: annotated passage absent": 3,
+    "hop 1: annotated passage ranked below chosen source": 4,
+    "hop 1: wrong answer from annotated source": 7,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 1: different source selected": 1
+  },
+  "dev/ensemble": {
+    "hop 1: different source selected": 7,
+    "hop 1: annotated passage absent": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 2: different source selected": 2
+  },
+  "dev/fusion": {
+    "hop 1: annotated passage absent": 3,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 8,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/hybrid": {
+    "hop 1: annotated passage absent": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 2: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 1: annotated passage ranked below chosen source": 3,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: different source selected": 1
+  },
+  "dev/joint": {
+    "hop 1: wrong answer from annotated source": 7,
+    "hop 1: annotated passage absent": 5,
+    "hop 1: different source selected": 5,
+    "hop 2: annotated passage absent": 1,
+    "final answer mismatch after both hop matches": 2,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 2: different source selected": 2
+  },
+  "dev/learned": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 7,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/multiquery": {
+    "hop 1: annotated passage absent": 3,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 8,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/multiquery_second": {
+    "hop 1: annotated passage absent": 4,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 6,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/nli": {
+    "hop 1: different source selected": 6,
+    "hop 1: annotated passage absent": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 2: wrong answer from annotated source": 7
+  },
+  "dev/passage_ranker": {
+    "hop 1: annotated passage absent": 4,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 1: annotated passage ranked below chosen source": 3,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: annotated passage ranked below chosen source": 1,
+    "hop 2: different source selected": 1
+  },
+  "dev/retry": {
+    "hop 1: annotated passage absent": 4,
+    "hop 1: different source selected": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 1: wrong answer from annotated source": 4,
+    "hop 2: different source selected": 2
+  },
+  "dev/rewrite_rank": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: different source selected": 6,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 4,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 2: different source selected": 2
+  },
+  "dev/titles": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: annotated passage ranked below chosen source": 2,
+    "hop 1: wrong answer from annotated source": 8,
+    "hop 2: wrong answer from annotated source": 8,
+    "hop 2: different source selected": 1
+  },
+  "dev/tuned": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: different source selected": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 7,
+    "hop 2: different source selected": 2,
+    "hop 1: wrong answer from annotated source": 3
+  },
+  "dev/typed": {
+    "hop 1: annotated passage absent": 5,
+    "hop 1: different source selected": 5,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: annotated passage ranked below chosen source": 1,
+    "hop 2: wrong answer from annotated source": 6,
+    "hop 1: wrong answer from annotated source": 4,
+    "hop 2: different source selected": 2
+  },
+  "dev/windows": {
+    "hop 1: annotated passage absent": 4,
+    "hop 1: different source selected": 7,
+    "hop 2: annotated passage absent": 1,
+    "hop 1: wrong answer from annotated source": 5,
+    "hop 2: different source selected": 3,
+    "hop 2: wrong answer from annotated source": 4
+  },
+  "holdout/baseline": {
+    "hop 1: annotated passage absent": 6,
+    "hop 2: wrong answer from annotated source": 15,
+    "hop 1: annotated passage ranked below chosen source": 17,
+    "hop 1: wrong answer from annotated source": 10,
+    "hop 2: annotated passage absent": 2,
+    "hop 2: annotated passage ranked below chosen source": 9,
+    "hop 2: abstained": 2,
+    "hop 2: different source selected": 1
+  },
+  "holdout/cross5": {
+    "hop 1: annotated passage absent": 5,
+    "hop 2: wrong answer from annotated source": 19,
+    "hop 1: annotated passage ranked below chosen source": 10,
+    "hop 2: annotated passage ranked below chosen source": 8,
+    "hop 1: wrong answer from annotated source": 10,
+    "hop 2: annotated passage absent": 3,
+    "hop 2: abstained": 2,
+    "hop 2: different source selected": 1
+  },
+  "holdout/multiquery": {
+    "hop 1: annotated passage ranked below chosen source": 9,
+    "hop 2: wrong answer from annotated source": 20,
+    "hop 2: annotated passage ranked below chosen source": 8,
+    "hop 1: wrong answer from annotated source": 10,
+    "hop 1: annotated passage absent": 5,
+    "hop 2: annotated passage absent": 3,
+    "hop 2: abstained": 1,
+    "hop 2: different source selected": 1
+  }
+}

@@ -1,0 +1,6407 @@
+[
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 1,
+    "question": "South Canon Bridge >> crosses",
+    "answer": "Glenwood Springs, Colorado",
+    "document_id": "musique/train/2hop__656199_84230/6",
+    "features": [
+      -0.4674704670906067,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 1,
+    "question": "South Canon Bridge >> crosses",
+    "answer": "Thames",
+    "document_id": "musique/train/2hop__656199_84230/10",
+    "features": [
+      -1.2737728357315063,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 1,
+    "question": "South Canon Bridge >> crosses",
+    "answer": "Han River",
+    "document_id": "musique/train/2hop__656199_84230/8",
+    "features": [
+      -0.14198780059814453,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 1,
+    "question": "South Canon Bridge >> crosses",
+    "answer": "La Crosse Rail Bridge",
+    "document_id": "musique/train/2hop__656199_84230/3",
+    "features": [
+      -0.24387583136558533,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 1,
+    "question": "South Canon Bridge >> crosses",
+    "answer": "Battersea Bridge",
+    "document_id": "musique/train/2hop__656199_84230/16",
+    "features": [
+      -0.2761932909488678,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 2,
+    "question": "what is the source of Colorado River",
+    "answer": "La Poudre Pass",
+    "document_id": "musique/train/2hop__656199_84230/1_chunk_0",
+    "features": [
+      -0.16958801448345184,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 2,
+    "question": "what is the source of Colorado River",
+    "answer": "Glenwood Springs",
+    "document_id": "musique/train/2hop__656199_84230/6",
+    "features": [
+      -0.3451831638813019,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 2,
+    "question": "what is the source of Colorado River",
+    "answer": "aja California",
+    "document_id": "musique/train/2hop__656199_84230/1_chunk_1",
+    "features": [
+      -0.9713181853294373,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 2,
+    "question": "what is the source of Colorado River",
+    "answer": "Mississippi River",
+    "document_id": "musique/train/2hop__656199_84230/14",
+    "features": [
+      -1.1361898183822632,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__656199_84230",
+    "hop": 2,
+    "question": "what is the source of Colorado River",
+    "answer": "Effra",
+    "document_id": "musique/train/2hop__656199_84230/0",
+    "features": [
+      -0.4891515374183655,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 1,
+    "question": "What city is Keladi Chennamma from?",
+    "answer": "Karnataka",
+    "document_id": "musique/train/2hop__152980_52794/8",
+    "features": [
+      -0.0645332932472229,
+      1.0,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 1,
+    "question": "What city is Keladi Chennamma from?",
+    "answer": "Sagara",
+    "document_id": "musique/train/2hop__152980_52794/12",
+    "features": [
+      -0.281215637922287,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 1,
+    "question": "What city is Keladi Chennamma from?",
+    "answer": "Karnataka",
+    "document_id": "musique/train/2hop__152980_52794/15",
+    "features": [
+      -0.0349402092397213,
+      0.3333333333333333,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 1,
+    "question": "What city is Keladi Chennamma from?",
+    "answer": "India",
+    "document_id": "musique/train/2hop__152980_52794/17",
+    "features": [
+      -1.2324130535125732,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 2,
+    "question": "who is the minister of Karnataka in 2018",
+    "answer": "Chief Minister",
+    "document_id": "musique/train/2hop__152980_52794/6",
+    "features": [
+      -0.26866447925567627,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 2,
+    "question": "who is the minister of Karnataka in 2018",
+    "answer": "H.D. Kumaraswamy",
+    "document_id": "musique/train/2hop__152980_52794/9",
+    "features": [
+      -0.06355271488428116,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 2,
+    "question": "who is the minister of Karnataka in 2018",
+    "answer": "B.S. Yeddyurappa",
+    "document_id": "musique/train/2hop__152980_52794/7",
+    "features": [
+      -0.12331994622945786,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 2,
+    "question": "who is the minister of Karnataka in 2018",
+    "answer": "Karnataka State Assembly Speaker K.R. Ramesh Kumar",
+    "document_id": "musique/train/2hop__152980_52794/19",
+    "features": [
+      -0.25489434599876404,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.7
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__152980_52794",
+    "hop": 2,
+    "question": "who is the minister of Karnataka in 2018",
+    "answer": "Datuk Alexander Nanta Linggi",
+    "document_id": "musique/train/2hop__152980_52794/16",
+    "features": [
+      -0.06248326599597931,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 1,
+    "question": "who is the highest paid professional athlete in the world",
+    "answer": "Ronaldo",
+    "document_id": "musique/train/2hop__79675_93263/1",
+    "features": [
+      -0.09419099986553192,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 1,
+    "question": "who is the highest paid professional athlete in the world",
+    "answer": "Mistinguett",
+    "document_id": "musique/train/2hop__79675_93263/12",
+    "features": [
+      -0.012122089974582195,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 1,
+    "question": "who is the highest paid professional athlete in the world",
+    "answer": "Igor Mazurenko",
+    "document_id": "musique/train/2hop__79675_93263/13",
+    "features": [
+      -0.016889724880456924,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 1,
+    "question": "who is the highest paid professional athlete in the world",
+    "answer": "Cristiano Ronaldo",
+    "document_id": "musique/train/2hop__79675_93263/9",
+    "features": [
+      -0.5297279357910156,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 1,
+    "question": "who is the highest paid professional athlete in the world",
+    "answer": "Olympic Games",
+    "document_id": "musique/train/2hop__79675_93263/10",
+    "features": [
+      -1.7450213432312012,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 2,
+    "question": "when did Cristiano Ronaldo go to manchester united",
+    "answer": "2009",
+    "document_id": "musique/train/2hop__79675_93263/8_chunk_0",
+    "features": [
+      -1.7435113191604614,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 2,
+    "question": "when did Cristiano Ronaldo go to manchester united",
+    "answer": "2015",
+    "document_id": "musique/train/2hop__79675_93263/1",
+    "features": [
+      -1.9671276807785034,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 2,
+    "question": "when did Cristiano Ronaldo go to manchester united",
+    "answer": "August 2004",
+    "document_id": "musique/train/2hop__79675_93263/17",
+    "features": [
+      -0.49283212423324585,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 2,
+    "question": "when did Cristiano Ronaldo go to manchester united",
+    "answer": "2014",
+    "document_id": "musique/train/2hop__79675_93263/5_chunk_0",
+    "features": [
+      -1.6054264307022095,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__79675_93263",
+    "hop": 2,
+    "question": "when did Cristiano Ronaldo go to manchester united",
+    "answer": "2002",
+    "document_id": "musique/train/2hop__79675_93263/3",
+    "features": [
+      -0.8921229243278503,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 1,
+    "question": "Scharnhorst-class battleship >> operator",
+    "answer": "Gneisenau\" class",
+    "document_id": "musique/train/2hop__393144_32631/5",
+    "features": [
+      -0.42713239789009094,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 1,
+    "question": "Scharnhorst-class battleship >> operator",
+    "answer": "Conqueror",
+    "document_id": "musique/train/2hop__393144_32631/7",
+    "features": [
+      -0.6149815917015076,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 1,
+    "question": "Scharnhorst-class battleship >> operator",
+    "answer": "Weissenburg",
+    "document_id": "musique/train/2hop__393144_32631/8",
+    "features": [
+      -0.49878421425819397,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 1,
+    "question": "Scharnhorst-class battleship >> operator",
+    "answer": "American Iowa",
+    "document_id": "musique/train/2hop__393144_32631/10_chunk_0",
+    "features": [
+      -0.9136039614677429,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 1,
+    "question": "Scharnhorst-class battleship >> operator",
+    "answer": "HMS \"Norfolk",
+    "document_id": "musique/train/2hop__393144_32631/15",
+    "features": [
+      -0.1295340359210968,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 2,
+    "question": "What did Goring believe the Kriegsmarine would gain with further support?",
+    "answer": "control of more Luftwaffe units",
+    "document_id": "musique/train/2hop__393144_32631/9",
+    "features": [
+      -0.0801028236746788,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.5
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 2,
+    "question": "What did Goring believe the Kriegsmarine would gain with further support?",
+    "answer": "German naval rearmament",
+    "document_id": "musique/train/2hop__393144_32631/5",
+    "features": [
+      -0.1749744415283203,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__393144_32631",
+    "hop": 2,
+    "question": "What did Goring believe the Kriegsmarine would gain with further support?",
+    "answer": "Japanese naval power",
+    "document_id": "musique/train/2hop__393144_32631/13",
+    "features": [
+      -0.6179764866828918,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__597354_50788",
+    "hop": 1,
+    "question": "Handigund >> located in the administrative territorial entity",
+    "answer": "Karnataka",
+    "document_id": "musique/train/2hop__597354_50788/18",
+    "features": [
+      -0.020313775166869164,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__597354_50788",
+    "hop": 1,
+    "question": "Handigund >> located in the administrative territorial entity",
+    "answer": "Republic of India",
+    "document_id": "musique/train/2hop__597354_50788/6",
+    "features": [
+      -0.32198044657707214,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__597354_50788",
+    "hop": 1,
+    "question": "Handigund >> located in the administrative territorial entity",
+    "answer": "Burkina Faso",
+    "document_id": "musique/train/2hop__597354_50788/1",
+    "features": [
+      -0.04299734905362129,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__597354_50788",
+    "hop": 1,
+    "question": "Handigund >> located in the administrative territorial entity",
+    "answer": "Italy",
+    "document_id": "musique/train/2hop__597354_50788/9",
+    "features": [
+      -1.489978551864624,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__597354_50788",
+    "hop": 2,
+    "question": "who is the present food minister of Karnataka",
+    "answer": "Ram Vilas Paswan",
+    "document_id": "musique/train/2hop__597354_50788/12",
+    "features": [
+      -0.036060407757759094,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__597354_50788",
+    "hop": 2,
+    "question": "who is the present food minister of Karnataka",
+    "answer": "Rajashekar Patil",
+    "document_id": "musique/train/2hop__597354_50788/17_chunk_1",
+    "features": [
+      -0.6502047777175903,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 1,
+    "question": "Charlie Sprague >> place of death",
+    "answer": "Des Moines, Iowa",
+    "document_id": "musique/train/2hop__517828_368521/8",
+    "features": [
+      -0.20290763676166534,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 1,
+    "question": "Charlie Sprague >> place of death",
+    "answer": "Austria-Hungary",
+    "document_id": "musique/train/2hop__517828_368521/14",
+    "features": [
+      -0.5984240770339966,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 1,
+    "question": "Charlie Sprague >> place of death",
+    "answer": "Norfolk Island",
+    "document_id": "musique/train/2hop__517828_368521/18",
+    "features": [
+      -0.40558743476867676,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 1,
+    "question": "Charlie Sprague >> place of death",
+    "answer": "Treasure Island",
+    "document_id": "musique/train/2hop__517828_368521/11",
+    "features": [
+      -0.70978844165802,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 1,
+    "question": "Charlie Sprague >> place of death",
+    "answer": "Eritrea",
+    "document_id": "musique/train/2hop__517828_368521/3",
+    "features": [
+      -0.8976439833641052,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 2,
+    "question": "Des Moines >> located in the administrative territorial entity",
+    "answer": "Warren County",
+    "document_id": "musique/train/2hop__517828_368521/17",
+    "features": [
+      -0.11779268831014633,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 2,
+    "question": "Des Moines >> located in the administrative territorial entity",
+    "answer": "India",
+    "document_id": "musique/train/2hop__517828_368521/12",
+    "features": [
+      -0.5731550455093384,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 2,
+    "question": "Des Moines >> located in the administrative territorial entity",
+    "answer": "Outaouais",
+    "document_id": "musique/train/2hop__517828_368521/7",
+    "features": [
+      -0.020814551040530205,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 2,
+    "question": "Des Moines >> located in the administrative territorial entity",
+    "answer": "New Guinea",
+    "document_id": "musique/train/2hop__517828_368521/6",
+    "features": [
+      -0.25185173749923706,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__517828_368521",
+    "hop": 2,
+    "question": "Des Moines >> located in the administrative territorial entity",
+    "answer": "Landkreise",
+    "document_id": "musique/train/2hop__517828_368521/0",
+    "features": [
+      -0.2504185140132904,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 1,
+    "question": "Ecstasy >> producer",
+    "answer": "Morales",
+    "document_id": "musique/train/2hop__259572_121880/7",
+    "features": [
+      -0.25906336307525635,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 1,
+    "question": "Ecstasy >> producer",
+    "answer": "Lou Reed",
+    "document_id": "musique/train/2hop__259572_121880/2",
+    "features": [
+      -0.06798166036605835,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 1,
+    "question": "Ecstasy >> producer",
+    "answer": "Ngaio Marsh",
+    "document_id": "musique/train/2hop__259572_121880/0",
+    "features": [
+      -0.09628843516111374,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 1,
+    "question": "Ecstasy >> producer",
+    "answer": "John Fortune",
+    "document_id": "musique/train/2hop__259572_121880/15",
+    "features": [
+      -0.15068724751472473,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 1,
+    "question": "Ecstasy >> producer",
+    "answer": "Alexander Scriabin",
+    "document_id": "musique/train/2hop__259572_121880/9",
+    "features": [
+      -0.04992365837097168,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 2,
+    "question": "What college did Lou Reed go to?",
+    "answer": "Syracuse University",
+    "document_id": "musique/train/2hop__259572_121880/18",
+    "features": [
+      -0.10722222924232483,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 2,
+    "question": "What college did Lou Reed go to?",
+    "answer": "Dartmouth College",
+    "document_id": "musique/train/2hop__259572_121880/6",
+    "features": [
+      -0.07727932184934616,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__259572_121880",
+    "hop": 2,
+    "question": "What college did Lou Reed go to?",
+    "answer": "New York City",
+    "document_id": "musique/train/2hop__259572_121880/5",
+    "features": [
+      -0.7126646637916565,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 1,
+    "question": "Who released Streetlife Serenade album?",
+    "answer": "Columbia Records",
+    "document_id": "musique/train/2hop__143563_228553/13",
+    "features": [
+      -0.03922180458903313,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 1,
+    "question": "Who released Streetlife Serenade album?",
+    "answer": "Bobby Vinton",
+    "document_id": "musique/train/2hop__143563_228553/16",
+    "features": [
+      -0.03729437664151192,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 1,
+    "question": "Who released Streetlife Serenade album?",
+    "answer": "Napalm Records",
+    "document_id": "musique/train/2hop__143563_228553/10",
+    "features": [
+      -0.007952243089675903,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 1,
+    "question": "Who released Streetlife Serenade album?",
+    "answer": "Isobel Campbell",
+    "document_id": "musique/train/2hop__143563_228553/11",
+    "features": [
+      -0.1288924664258957,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 1,
+    "question": "Who released Streetlife Serenade album?",
+    "answer": "Kim Junsu",
+    "document_id": "musique/train/2hop__143563_228553/5",
+    "features": [
+      -0.24525882303714752,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 2,
+    "question": "Billy Joel >> member of",
+    "answer": "The Billy Joel Band",
+    "document_id": "musique/train/2hop__143563_228553/8",
+    "features": [
+      -0.12095246464014053,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 2,
+    "question": "Billy Joel >> member of",
+    "answer": "Columbia Records",
+    "document_id": "musique/train/2hop__143563_228553/13",
+    "features": [
+      -0.2864493727684021,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 2,
+    "question": "Billy Joel >> member of",
+    "answer": "Reprise",
+    "document_id": "musique/train/2hop__143563_228553/1",
+    "features": [
+      -0.8986024260520935,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 2,
+    "question": "Billy Joel >> member of",
+    "answer": "American singer-songwriter Neil Diamond",
+    "document_id": "musique/train/2hop__143563_228553/3",
+    "features": [
+      -0.6025099158287048,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__143563_228553",
+    "hop": 2,
+    "question": "Billy Joel >> member of",
+    "answer": "Tom and Jerry",
+    "document_id": "musique/train/2hop__143563_228553/4",
+    "features": [
+      -0.8759945034980774,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 1,
+    "question": "Around the World >> performer",
+    "answer": "Christina Aguilera",
+    "document_id": "musique/train/2hop__478812_467995/7",
+    "features": [
+      -0.09817980974912643,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 1,
+    "question": "Around the World >> performer",
+    "answer": "Kenny Dorham",
+    "document_id": "musique/train/2hop__478812_467995/9",
+    "features": [
+      -0.008706677705049515,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 1,
+    "question": "Around the World >> performer",
+    "answer": "Ton Koopman",
+    "document_id": "musique/train/2hop__478812_467995/16",
+    "features": [
+      -0.005691391881555319,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 1,
+    "question": "Around the World >> performer",
+    "answer": "Harold G. Hagopian",
+    "document_id": "musique/train/2hop__478812_467995/10",
+    "features": [
+      -0.08009929955005646,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 1,
+    "question": "Around the World >> performer",
+    "answer": "Mal Waldron",
+    "document_id": "musique/train/2hop__478812_467995/1",
+    "features": [
+      -0.14269927144050598,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 2,
+    "question": "Christina Aguilera >> record label",
+    "answer": "RCA Records",
+    "document_id": "musique/train/2hop__478812_467995/0",
+    "features": [
+      -0.09278541058301926,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 2,
+    "question": "Christina Aguilera >> record label",
+    "answer": "Ali Tamposi",
+    "document_id": "musique/train/2hop__478812_467995/7",
+    "features": [
+      -0.6292957067489624,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 2,
+    "question": "Christina Aguilera >> record label",
+    "answer": "VHF Records",
+    "document_id": "musique/train/2hop__478812_467995/2",
+    "features": [
+      -0.031288325786590576,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 2,
+    "question": "Christina Aguilera >> record label",
+    "answer": "Traditional Crossroads",
+    "document_id": "musique/train/2hop__478812_467995/10",
+    "features": [
+      -0.27282053232192993,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__478812_467995",
+    "hop": 2,
+    "question": "Christina Aguilera >> record label",
+    "answer": "French Futura",
+    "document_id": "musique/train/2hop__478812_467995/1",
+    "features": [
+      -0.09863042086362839,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 1,
+    "question": "What company made Mazda Bongo?",
+    "answer": "Mazda",
+    "document_id": "musique/train/2hop__132567_78066/8",
+    "features": [
+      -0.3788917362689972,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 1,
+    "question": "What company made Mazda Bongo?",
+    "answer": "Mazda Production",
+    "document_id": "musique/train/2hop__132567_78066/7",
+    "features": [
+      -1.113629937171936,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 1,
+    "question": "What company made Mazda Bongo?",
+    "answer": "Ford",
+    "document_id": "musique/train/2hop__132567_78066/3",
+    "features": [
+      -0.26984062790870667,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 1,
+    "question": "What company made Mazda Bongo?",
+    "answer": "Pontiac",
+    "document_id": "musique/train/2hop__132567_78066/17",
+    "features": [
+      -0.05788151174783707,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 2,
+    "question": "what was the first year Ford made mustangs",
+    "answer": "1964",
+    "document_id": "musique/train/2hop__132567_78066/11",
+    "features": [
+      -0.954386293888092,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 2,
+    "question": "what was the first year Ford made mustangs",
+    "answer": "1962",
+    "document_id": "musique/train/2hop__132567_78066/2",
+    "features": [
+      -0.27845895290374756,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 2,
+    "question": "what was the first year Ford made mustangs",
+    "answer": "1978",
+    "document_id": "musique/train/2hop__132567_78066/4",
+    "features": [
+      -0.503925621509552,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 2,
+    "question": "what was the first year Ford made mustangs",
+    "answer": "1967",
+    "document_id": "musique/train/2hop__132567_78066/17",
+    "features": [
+      -0.5003119707107544,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132567_78066",
+    "hop": 2,
+    "question": "what was the first year Ford made mustangs",
+    "answer": "2001",
+    "document_id": "musique/train/2hop__132567_78066/14",
+    "features": [
+      -0.24491095542907715,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 1,
+    "question": "Mutthanna >> original language of film or TV show",
+    "answer": "Kannada",
+    "document_id": "musique/train/2hop__623739_88957/6",
+    "features": [
+      -0.6293779015541077,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 1,
+    "question": "Mutthanna >> original language of film or TV show",
+    "answer": "Marathi",
+    "document_id": "musique/train/2hop__623739_88957/13",
+    "features": [
+      -0.22290460765361786,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 1,
+    "question": "Mutthanna >> original language of film or TV show",
+    "answer": "Indian",
+    "document_id": "musique/train/2hop__623739_88957/8",
+    "features": [
+      -1.6496474742889404,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 1,
+    "question": "Mutthanna >> original language of film or TV show",
+    "answer": "Bhojpuri",
+    "document_id": "musique/train/2hop__623739_88957/19",
+    "features": [
+      -0.23161280155181885,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 1,
+    "question": "Mutthanna >> original language of film or TV show",
+    "answer": "The Voice",
+    "document_id": "musique/train/2hop__623739_88957/2",
+    "features": [
+      -0.6713966727256775,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 2,
+    "question": "who is bigg boss winner in season 5 in Kannada",
+    "answer": "Chandan Shetty",
+    "document_id": "musique/train/2hop__623739_88957/15",
+    "features": [
+      -0.13597437739372253,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 2,
+    "question": "who is bigg boss winner in season 5 in Kannada",
+    "answer": "Akul Balaji",
+    "document_id": "musique/train/2hop__623739_88957/0",
+    "features": [
+      -0.18785284459590912,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 2,
+    "question": "who is bigg boss winner in season 5 in Kannada",
+    "answer": "Raja Chaudhary",
+    "document_id": "musique/train/2hop__623739_88957/19",
+    "features": [
+      -0.05049729347229004,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__623739_88957",
+    "hop": 2,
+    "question": "who is bigg boss winner in season 5 in Kannada",
+    "answer": "Mahesh Manjrekar",
+    "document_id": "musique/train/2hop__623739_88957/13",
+    "features": [
+      -0.06806714832782745,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 1,
+    "question": "At what location did Andrzej Strug die?",
+    "answer": "Warsaw",
+    "document_id": "musique/train/2hop__145459_430/1",
+    "features": [
+      -0.2532969117164612,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 1,
+    "question": "At what location did Andrzej Strug die?",
+    "answer": "Vilnius",
+    "document_id": "musique/train/2hop__145459_430/3",
+    "features": [
+      -0.5526432394981384,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 1,
+    "question": "At what location did Andrzej Strug die?",
+    "answer": "Kraków",
+    "document_id": "musique/train/2hop__145459_430/0",
+    "features": [
+      -0.2504851520061493,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 1,
+    "question": "At what location did Andrzej Strug die?",
+    "answer": "Polish ski jumper",
+    "document_id": "musique/train/2hop__145459_430/9",
+    "features": [
+      -1.685925006866455,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 1,
+    "question": "At what location did Andrzej Strug die?",
+    "answer": "Dravinja River",
+    "document_id": "musique/train/2hop__145459_430/12",
+    "features": [
+      -0.20582184195518494,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 2,
+    "question": "When did Chopin's family move to Warsaw ?",
+    "answer": "1830",
+    "document_id": "musique/train/2hop__145459_430/2",
+    "features": [
+      -0.3185437023639679,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 2,
+    "question": "When did Chopin's family move to Warsaw ?",
+    "answer": "October 1810",
+    "document_id": "musique/train/2hop__145459_430/19",
+    "features": [
+      -0.3045625686645508,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__145459_430",
+    "hop": 2,
+    "question": "When did Chopin's family move to Warsaw ?",
+    "answer": "When he was seven months old.",
+    "document_id": "musique/train/2hop__145459_430/11",
+    "features": [
+      -0.20289768278598785,
+      0.3333333333333333,
+      0.6931471805599453,
+      0.0,
+      0.6
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 1,
+    "question": "Where did the torch relay happen in India?",
+    "answer": "India Gate",
+    "document_id": "musique/train/2hop__3756_11140/9_chunk_0",
+    "features": [
+      -0.3638828694820404,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 1,
+    "question": "Where did the torch relay happen in India?",
+    "answer": "China",
+    "document_id": "musique/train/2hop__3756_11140/15",
+    "features": [
+      -1.7676987648010254,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 1,
+    "question": "Where did the torch relay happen in India?",
+    "answer": "Istanbul",
+    "document_id": "musique/train/2hop__3756_11140/3",
+    "features": [
+      -0.18302716314792633,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 1,
+    "question": "Where did the torch relay happen in India?",
+    "answer": "Tibet",
+    "document_id": "musique/train/2hop__3756_11140/9_chunk_1",
+    "features": [
+      -0.19138343632221222,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 1,
+    "question": "Where did the torch relay happen in India?",
+    "answer": "Argentines",
+    "document_id": "musique/train/2hop__3756_11140/4_chunk_1",
+    "features": [
+      -0.8391318917274475,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 2,
+    "question": "What is the name of one government body that oversees the capital of New Delhi ?",
+    "answer": "Central Government of India",
+    "document_id": "musique/train/2hop__3756_11140/11",
+    "features": [
+      -0.03638427332043648,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 2,
+    "question": "What is the name of one government body that oversees the capital of New Delhi ?",
+    "answer": "Central Bank of India",
+    "document_id": "musique/train/2hop__3756_11140/7",
+    "features": [
+      -0.11340994387865067,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 2,
+    "question": "What is the name of one government body that oversees the capital of New Delhi ?",
+    "answer": "India",
+    "document_id": "musique/train/2hop__3756_11140/15",
+    "features": [
+      -1.8837369680404663,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__3756_11140",
+    "hop": 2,
+    "question": "What is the name of one government body that oversees the capital of New Delhi ?",
+    "answer": "Congress",
+    "document_id": "musique/train/2hop__3756_11140/9_chunk_1",
+    "features": [
+      -1.5485432147979736,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 1,
+    "question": "where do they fly to in pretty woman",
+    "answer": "Australia",
+    "document_id": "musique/train/2hop__85441_44760/0",
+    "features": [
+      -1.5119060277938843,
+      1.0,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 1,
+    "question": "where do they fly to in pretty woman",
+    "answer": "Australia",
+    "document_id": "musique/train/2hop__85441_44760/18",
+    "features": [
+      -1.4992913007736206,
+      0.5,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 1,
+    "question": "where do they fly to in pretty woman",
+    "answer": "Hollywood",
+    "document_id": "musique/train/2hop__85441_44760/17",
+    "features": [
+      -0.8105805516242981,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 1,
+    "question": "where do they fly to in pretty woman",
+    "answer": "Kunashir Island",
+    "document_id": "musique/train/2hop__85441_44760/16",
+    "features": [
+      -0.05740977078676224,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 1,
+    "question": "where do they fly to in pretty woman",
+    "answer": "the book",
+    "document_id": "musique/train/2hop__85441_44760/19",
+    "features": [
+      -2.0178308486938477,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 2,
+    "question": "what is the climate like in San Francisco",
+    "answer": "warm - summer Mediterranean climate",
+    "document_id": "musique/train/2hop__85441_44760/1",
+    "features": [
+      -0.254480242729187,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.5
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 2,
+    "question": "what is the climate like in San Francisco",
+    "answer": "Mediterranean",
+    "document_id": "musique/train/2hop__85441_44760/2",
+    "features": [
+      -1.3338712453842163,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 2,
+    "question": "what is the climate like in San Francisco",
+    "answer": "dry summer",
+    "document_id": "musique/train/2hop__85441_44760/14",
+    "features": [
+      -1.0797908306121826,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 2,
+    "question": "what is the climate like in San Francisco",
+    "answer": "humid continental",
+    "document_id": "musique/train/2hop__85441_44760/9",
+    "features": [
+      -0.5125073194503784,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__85441_44760",
+    "hop": 2,
+    "question": "what is the climate like in San Francisco",
+    "answer": "Humid subtropical",
+    "document_id": "musique/train/2hop__85441_44760/15",
+    "features": [
+      -0.5140747427940369,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 1,
+    "question": "Mysore >> located on terrain feature",
+    "answer": "Karnataka state",
+    "document_id": "musique/train/2hop__484115_50788/15",
+    "features": [
+      -0.4555092751979828,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 1,
+    "question": "Mysore >> located on terrain feature",
+    "answer": "Karachi harbour",
+    "document_id": "musique/train/2hop__484115_50788/16",
+    "features": [
+      -0.43889522552490234,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 1,
+    "question": "Mysore >> located on terrain feature",
+    "answer": "Karnataka",
+    "document_id": "musique/train/2hop__484115_50788/19_chunk_1",
+    "features": [
+      -0.16889970004558563,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 1,
+    "question": "Mysore >> located on terrain feature",
+    "answer": "Bangalore",
+    "document_id": "musique/train/2hop__484115_50788/2_chunk_1",
+    "features": [
+      -2.547217845916748,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 2,
+    "question": "who is the present food minister of Karnataka",
+    "answer": "Satyapal Singh",
+    "document_id": "musique/train/2hop__484115_50788/12",
+    "features": [
+      -0.01572561077773571,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 2,
+    "question": "who is the present food minister of Karnataka",
+    "answer": "Ram Vilas Paswan",
+    "document_id": "musique/train/2hop__484115_50788/1",
+    "features": [
+      -0.036060407757759094,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 2,
+    "question": "who is the present food minister of Karnataka",
+    "answer": "D. Devaraj Urs",
+    "document_id": "musique/train/2hop__484115_50788/7",
+    "features": [
+      -0.19005849957466125,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__484115_50788",
+    "hop": 2,
+    "question": "who is the present food minister of Karnataka",
+    "answer": "Rajashekar Patil",
+    "document_id": "musique/train/2hop__484115_50788/2_chunk_1",
+    "features": [
+      -0.6502047777175903,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 1,
+    "question": "Saurimo >> country",
+    "answer": "Angola",
+    "document_id": "musique/train/2hop__747436_297038/4",
+    "features": [
+      -0.05112325772643089,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 1,
+    "question": "Saurimo >> country",
+    "answer": "South Africa",
+    "document_id": "musique/train/2hop__747436_297038/13",
+    "features": [
+      -0.19934618473052979,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 1,
+    "question": "Saurimo >> country",
+    "answer": "ICAN",
+    "document_id": "musique/train/2hop__747436_297038/5",
+    "features": [
+      -1.0640172958374023,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 1,
+    "question": "Saurimo >> country",
+    "answer": "Norway",
+    "document_id": "musique/train/2hop__747436_297038/6",
+    "features": [
+      -1.0904711484909058,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 2,
+    "question": "German campaign in Angola >> location",
+    "answer": "South Africa",
+    "document_id": "musique/train/2hop__747436_297038/15",
+    "features": [
+      -0.9261120557785034,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 2,
+    "question": "German campaign in Angola >> location",
+    "answer": "Togoland",
+    "document_id": "musique/train/2hop__747436_297038/0",
+    "features": [
+      -0.6845225691795349,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 2,
+    "question": "German campaign in Angola >> location",
+    "answer": "Africa",
+    "document_id": "musique/train/2hop__747436_297038/19",
+    "features": [
+      -0.9907821416854858,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 2,
+    "question": "German campaign in Angola >> location",
+    "answer": "Namsos, Norway",
+    "document_id": "musique/train/2hop__747436_297038/6",
+    "features": [
+      -0.2763947546482086,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__747436_297038",
+    "hop": 2,
+    "question": "German campaign in Angola >> location",
+    "answer": "Mora",
+    "document_id": "musique/train/2hop__747436_297038/9",
+    "features": [
+      -0.2663853168487549,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 1,
+    "question": "Harrison and Barrison >> producer",
+    "answer": "Alexander Korda",
+    "document_id": "musique/train/2hop__557882_333904/2",
+    "features": [
+      -0.04607195407152176,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 1,
+    "question": "Harrison and Barrison >> producer",
+    "answer": "George Harrison",
+    "document_id": "musique/train/2hop__557882_333904/10",
+    "features": [
+      -0.2935769557952881,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 1,
+    "question": "Harrison and Barrison >> producer",
+    "answer": "Chris Thomas",
+    "document_id": "musique/train/2hop__557882_333904/11",
+    "features": [
+      -0.010237563401460648,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 1,
+    "question": "Harrison and Barrison >> producer",
+    "answer": "Edward Harrison",
+    "document_id": "musique/train/2hop__557882_333904/19",
+    "features": [
+      -1.0698926448822021,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 1,
+    "question": "Harrison and Barrison >> producer",
+    "answer": "Warner",
+    "document_id": "musique/train/2hop__557882_333904/17",
+    "features": [
+      -0.9891348481178284,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 2,
+    "question": "Alexander Korda >> sibling",
+    "answer": "Alec Su",
+    "document_id": "musique/train/2hop__557882_333904/6",
+    "features": [
+      -0.7112048268318176,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 2,
+    "question": "Alexander Korda >> sibling",
+    "answer": "Waldtraud",
+    "document_id": "musique/train/2hop__557882_333904/17",
+    "features": [
+      -0.23394383490085602,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__557882_333904",
+    "hop": 2,
+    "question": "Alexander Korda >> sibling",
+    "answer": "Caroline Scott Harrison",
+    "document_id": "musique/train/2hop__557882_333904/1",
+    "features": [
+      -0.9432196617126465,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 1,
+    "question": "What company produced AMC 35?",
+    "answer": "Renault ACG-1",
+    "document_id": "musique/train/2hop__132474_464098/11",
+    "features": [
+      -0.06539111584424973,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 1,
+    "question": "What company produced AMC 35?",
+    "answer": "American Motors Corporation",
+    "document_id": "musique/train/2hop__132474_464098/6",
+    "features": [
+      -0.06674809008836746,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 1,
+    "question": "What company produced AMC 35?",
+    "answer": "Ateliers de Mécanique du Centre",
+    "document_id": "musique/train/2hop__132474_464098/16",
+    "features": [
+      -0.07309764623641968,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.5
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 1,
+    "question": "What company produced AMC 35?",
+    "answer": "Bartholomew Company",
+    "document_id": "musique/train/2hop__132474_464098/0",
+    "features": [
+      -0.17213349044322968,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 1,
+    "question": "What company produced AMC 35?",
+    "answer": "Thomas B. Jeffery Company",
+    "document_id": "musique/train/2hop__132474_464098/3",
+    "features": [
+      -0.3861178457736969,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 2,
+    "question": "Renault >> founded by",
+    "answer": "Louis Renault",
+    "document_id": "musique/train/2hop__132474_464098/1",
+    "features": [
+      -0.30192485451698303,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 2,
+    "question": "Renault >> founded by",
+    "answer": "Henry Ford Company",
+    "document_id": "musique/train/2hop__132474_464098/3",
+    "features": [
+      -0.6331155896186829,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 2,
+    "question": "Renault >> founded by",
+    "answer": "John B. Bartholomew",
+    "document_id": "musique/train/2hop__132474_464098/0",
+    "features": [
+      -0.06289990991353989,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 2,
+    "question": "Renault >> founded by",
+    "answer": "Automoto",
+    "document_id": "musique/train/2hop__132474_464098/16",
+    "features": [
+      -0.6003212332725525,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__132474_464098",
+    "hop": 2,
+    "question": "Renault >> founded by",
+    "answer": "NATCO Group",
+    "document_id": "musique/train/2hop__132474_464098/10",
+    "features": [
+      -0.3637166917324066,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 1,
+    "question": "William Doherty >> place of birth",
+    "answer": "Albany, New York",
+    "document_id": "musique/train/2hop__808054_126060/18",
+    "features": [
+      -0.16302721202373505,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 1,
+    "question": "William Doherty >> place of birth",
+    "answer": "Baltimore, Maryland",
+    "document_id": "musique/train/2hop__808054_126060/1",
+    "features": [
+      -1.0631705522537231,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 1,
+    "question": "William Doherty >> place of birth",
+    "answer": "Dochartaigh",
+    "document_id": "musique/train/2hop__808054_126060/7",
+    "features": [
+      -0.12911972403526306,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 1,
+    "question": "William Doherty >> place of birth",
+    "answer": "Victoria's",
+    "document_id": "musique/train/2hop__808054_126060/2_chunk_1",
+    "features": [
+      -0.3680351674556732,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 2,
+    "question": "Who was in charge of Cincinnati ?",
+    "answer": "Harry Black",
+    "document_id": "musique/train/2hop__808054_126060/4",
+    "features": [
+      -0.24571262300014496,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 2,
+    "question": "Who was in charge of Cincinnati ?",
+    "answer": "John Hamilton",
+    "document_id": "musique/train/2hop__808054_126060/8",
+    "features": [
+      -0.5617905259132385,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 2,
+    "question": "Who was in charge of Cincinnati ?",
+    "answer": "William Aramony",
+    "document_id": "musique/train/2hop__808054_126060/9",
+    "features": [
+      -0.052851077169179916,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 2,
+    "question": "Who was in charge of Cincinnati ?",
+    "answer": "James Brudenell",
+    "document_id": "musique/train/2hop__808054_126060/17",
+    "features": [
+      -0.226883202791214,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__808054_126060",
+    "hop": 2,
+    "question": "Who was in charge of Cincinnati ?",
+    "answer": "John Doherty",
+    "document_id": "musique/train/2hop__808054_126060/18",
+    "features": [
+      -0.06449132412672043,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 1,
+    "question": "My Destiny >> performer",
+    "answer": "Lionel Richie",
+    "document_id": "musique/train/2hop__503440_3001/12",
+    "features": [
+      -0.0018813422648236156,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 1,
+    "question": "My Destiny >> performer",
+    "answer": "Taylor Hicks",
+    "document_id": "musique/train/2hop__503440_3001/3",
+    "features": [
+      -0.055963024497032166,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 1,
+    "question": "My Destiny >> performer",
+    "answer": "Aubrey Cleland",
+    "document_id": "musique/train/2hop__503440_3001/8",
+    "features": [
+      -0.09334700554609299,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 1,
+    "question": "My Destiny >> performer",
+    "answer": "Michael Orland",
+    "document_id": "musique/train/2hop__503440_3001/9",
+    "features": [
+      -0.4724717140197754,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 2,
+    "question": "In what season was Lionel Richie a guest judge on American Idol?",
+    "answer": "season two",
+    "document_id": "musique/train/2hop__503440_3001/15",
+    "features": [
+      -0.17294374108314514,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 2,
+    "question": "In what season was Lionel Richie a guest judge on American Idol?",
+    "answer": "sixteenth",
+    "document_id": "musique/train/2hop__503440_3001/19",
+    "features": [
+      -0.22119060158729553,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 2,
+    "question": "In what season was Lionel Richie a guest judge on American Idol?",
+    "answer": "eighth",
+    "document_id": "musique/train/2hop__503440_3001/14",
+    "features": [
+      -0.10928978025913239,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 2,
+    "question": "In what season was Lionel Richie a guest judge on American Idol?",
+    "answer": "fifth",
+    "document_id": "musique/train/2hop__503440_3001/1",
+    "features": [
+      -0.76596599817276,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__503440_3001",
+    "hop": 2,
+    "question": "In what season was Lionel Richie a guest judge on American Idol?",
+    "answer": "thirteenth",
+    "document_id": "musique/train/2hop__503440_3001/13",
+    "features": [
+      -0.3954322040081024,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 1,
+    "question": "Who featured in the film Love at Times Square?",
+    "answer": "Salman Khan and Rishi Kapoor",
+    "document_id": "musique/train/2hop__95645_421693/7",
+    "features": [
+      -0.2458515167236328,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.5
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 1,
+    "question": "Who featured in the film Love at Times Square?",
+    "answer": "Robert Taylor and Virginia Bruce",
+    "document_id": "musique/train/2hop__95645_421693/14",
+    "features": [
+      -0.18289197981357574,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.5
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 1,
+    "question": "Who featured in the film Love at Times Square?",
+    "answer": "Mohsen Makhmalbaf",
+    "document_id": "musique/train/2hop__95645_421693/9",
+    "features": [
+      -0.04603540897369385,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 1,
+    "question": "Who featured in the film Love at Times Square?",
+    "answer": "James Stewart, Margaret Sullavan, and Walter Pidgeon",
+    "document_id": "musique/train/2hop__95645_421693/6",
+    "features": [
+      -0.10282418131828308,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.7
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 1,
+    "question": "Who featured in the film Love at Times Square?",
+    "answer": "Shirley Barrett",
+    "document_id": "musique/train/2hop__95645_421693/16",
+    "features": [
+      -0.08435723930597305,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 2,
+    "question": "Dev Anand >> child",
+    "answer": "Suneil Anand",
+    "document_id": "musique/train/2hop__95645_421693/4",
+    "features": [
+      -0.004457141272723675,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 2,
+    "question": "Dev Anand >> child",
+    "answer": "Love at Times Square",
+    "document_id": "musique/train/2hop__95645_421693/7",
+    "features": [
+      -0.6973321437835693,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 2,
+    "question": "Dev Anand >> child",
+    "answer": "Beyoncé",
+    "document_id": "musique/train/2hop__95645_421693/8",
+    "features": [
+      -0.17679984867572784,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 2,
+    "question": "Dev Anand >> child",
+    "answer": "Karnataka State Film Awards",
+    "document_id": "musique/train/2hop__95645_421693/2",
+    "features": [
+      -0.387978732585907,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__95645_421693",
+    "hop": 2,
+    "question": "Dev Anand >> child",
+    "answer": "Karthik",
+    "document_id": "musique/train/2hop__95645_421693/10",
+    "features": [
+      -0.26851752400398254,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__570534_12907",
+    "hop": 1,
+    "question": "Scone Thoroughbreds >> sport",
+    "answer": "Rugby",
+    "document_id": "musique/train/2hop__570534_12907/4",
+    "features": [
+      -1.123544454574585,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__570534_12907",
+    "hop": 1,
+    "question": "Scone Thoroughbreds >> sport",
+    "answer": "NBC Sports",
+    "document_id": "musique/train/2hop__570534_12907/18",
+    "features": [
+      -0.49635446071624756,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__570534_12907",
+    "hop": 1,
+    "question": "Scone Thoroughbreds >> sport",
+    "answer": "Kentucky Derby",
+    "document_id": "musique/train/2hop__570534_12907/8",
+    "features": [
+      -0.22615499794483185,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__570534_12907",
+    "hop": 2,
+    "question": "What year did rugby league start?",
+    "answer": "1895",
+    "document_id": "musique/train/2hop__570534_12907/19",
+    "features": [
+      -0.058087702840566635,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__570534_12907",
+    "hop": 2,
+    "question": "What year did rugby league start?",
+    "answer": "19th century",
+    "document_id": "musique/train/2hop__570534_12907/12",
+    "features": [
+      -0.38512513041496277,
+      0.5,
+      0.6931471805599453,
+      0.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__570534_12907",
+    "hop": 2,
+    "question": "What year did rugby league start?",
+    "answer": "1968",
+    "document_id": "musique/train/2hop__570534_12907/16",
+    "features": [
+      -0.22792603075504303,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__570534_12907",
+    "hop": 2,
+    "question": "What year did rugby league start?",
+    "answer": "1961",
+    "document_id": "musique/train/2hop__570534_12907/9",
+    "features": [
+      -0.3296678960323334,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__129115_620955",
+    "hop": 1,
+    "question": "In which state is Butterfly Pond located?",
+    "answer": "Rhode Island",
+    "document_id": "musique/train/2hop__129115_620955/16",
+    "features": [
+      -0.03242747113108635,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__129115_620955",
+    "hop": 1,
+    "question": "In which state is Butterfly Pond located?",
+    "answer": "Connecticut",
+    "document_id": "musique/train/2hop__129115_620955/15",
+    "features": [
+      -0.13493496179580688,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__129115_620955",
+    "hop": 1,
+    "question": "In which state is Butterfly Pond located?",
+    "answer": "Maine",
+    "document_id": "musique/train/2hop__129115_620955/3",
+    "features": [
+      -0.09279682487249374,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__129115_620955",
+    "hop": 1,
+    "question": "In which state is Butterfly Pond located?",
+    "answer": "New Hampshire",
+    "document_id": "musique/train/2hop__129115_620955/9",
+    "features": [
+      -0.06595762819051743,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__129115_620955",
+    "hop": 2,
+    "question": "Rhode Island >> contains administrative territorial entity",
+    "answer": "Rhode Island",
+    "document_id": "musique/train/2hop__129115_620955/0",
+    "features": [
+      -0.1738245040178299,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__129115_620955",
+    "hop": 2,
+    "question": "Rhode Island >> contains administrative territorial entity",
+    "answer": "Providence County",
+    "document_id": "musique/train/2hop__129115_620955/16",
+    "features": [
+      -0.24644975364208221,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 1,
+    "question": "Timo Mendes >> present in work",
+    "answer": "Verbotene Liebe",
+    "document_id": "musique/train/2hop__682970_140497/8",
+    "features": [
+      -0.5451948642730713,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 1,
+    "question": "Timo Mendes >> present in work",
+    "answer": "Shawn Mendes",
+    "document_id": "musique/train/2hop__682970_140497/13",
+    "features": [
+      -0.3313312530517578,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 1,
+    "question": "Timo Mendes >> present in work",
+    "answer": "Spectre",
+    "document_id": "musique/train/2hop__682970_140497/6",
+    "features": [
+      -0.8890787959098816,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 1,
+    "question": "Timo Mendes >> present in work",
+    "answer": "Herb Alpert",
+    "document_id": "musique/train/2hop__682970_140497/2",
+    "features": [
+      -0.1461101472377777,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 1,
+    "question": "Timo Mendes >> present in work",
+    "answer": "Tuomo Oskari Suomalainen",
+    "document_id": "musique/train/2hop__682970_140497/18",
+    "features": [
+      -0.04694003239274025,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 2,
+    "question": "What network first aired Verbotene Liebe ?",
+    "answer": "Pay-TV",
+    "document_id": "musique/train/2hop__682970_140497/10",
+    "features": [
+      -0.33263322710990906,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 2,
+    "question": "What network first aired Verbotene Liebe ?",
+    "answer": "American television",
+    "document_id": "musique/train/2hop__682970_140497/5",
+    "features": [
+      -0.23056456446647644,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 2,
+    "question": "What network first aired Verbotene Liebe ?",
+    "answer": "DuMont Television Network",
+    "document_id": "musique/train/2hop__682970_140497/19",
+    "features": [
+      -0.08415362983942032,
+      0.3333333333333333,
+      1.0986122886681098,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 2,
+    "question": "What network first aired Verbotene Liebe ?",
+    "answer": "DuMont Television Network",
+    "document_id": "musique/train/2hop__682970_140497/0",
+    "features": [
+      -0.10155044496059418,
+      0.25,
+      1.0986122886681098,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__682970_140497",
+    "hop": 2,
+    "question": "What network first aired Verbotene Liebe ?",
+    "answer": "Ballantine Books",
+    "document_id": "musique/train/2hop__682970_140497/16",
+    "features": [
+      -0.40723004937171936,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 1,
+    "question": "What city is KLMP located?",
+    "answer": "Rapid City, South Dakota",
+    "document_id": "musique/train/2hop__128395_605235/7",
+    "features": [
+      -0.07773587107658386,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 1,
+    "question": "What city is KLMP located?",
+    "answer": "Khabarovsk",
+    "document_id": "musique/train/2hop__128395_605235/1",
+    "features": [
+      -0.07393503189086914,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 1,
+    "question": "What city is KLMP located?",
+    "answer": "Perm",
+    "document_id": "musique/train/2hop__128395_605235/18",
+    "features": [
+      -0.04847458004951477,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 1,
+    "question": "What city is KLMP located?",
+    "answer": "Surgut",
+    "document_id": "musique/train/2hop__128395_605235/16",
+    "features": [
+      -0.16211050748825073,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 1,
+    "question": "What city is KLMP located?",
+    "answer": "Ap Lo Chun",
+    "document_id": "musique/train/2hop__128395_605235/15",
+    "features": [
+      -0.3987511396408081,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 2,
+    "question": "Rapid City >> located in the administrative territorial entity",
+    "answer": "South Dakota",
+    "document_id": "musique/train/2hop__128395_605235/11",
+    "features": [
+      -0.19629310071468353,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 2,
+    "question": "Rapid City >> located in the administrative territorial entity",
+    "answer": "Bogotá",
+    "document_id": "musique/train/2hop__128395_605235/3",
+    "features": [
+      -0.08046970516443253,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 2,
+    "question": "Rapid City >> located in the administrative territorial entity",
+    "answer": "Perm",
+    "document_id": "musique/train/2hop__128395_605235/18",
+    "features": [
+      -0.06617601215839386,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 2,
+    "question": "Rapid City >> located in the administrative territorial entity",
+    "answer": "Donetsk Oblast",
+    "document_id": "musique/train/2hop__128395_605235/13",
+    "features": [
+      -0.12617842853069305,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__128395_605235",
+    "hop": 2,
+    "question": "Rapid City >> located in the administrative territorial entity",
+    "answer": "Outaouais",
+    "document_id": "musique/train/2hop__128395_605235/10",
+    "features": [
+      -0.037382882088422775,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 1,
+    "question": "Which explorer did Cabot make a mistake similar to?",
+    "answer": "John Cabot",
+    "document_id": "musique/train/2hop__20484_836558/9",
+    "features": [
+      -0.30892524123191833,
+      1.0,
+      1.6094379124341003,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 1,
+    "question": "Which explorer did Cabot make a mistake similar to?",
+    "answer": "John Cabot",
+    "document_id": "musique/train/2hop__20484_836558/5",
+    "features": [
+      -0.21309572458267212,
+      0.5,
+      1.6094379124341003,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 1,
+    "question": "Which explorer did Cabot make a mistake similar to?",
+    "answer": "John Cabot",
+    "document_id": "musique/train/2hop__20484_836558/16",
+    "features": [
+      -0.11626186221837997,
+      0.3333333333333333,
+      1.6094379124341003,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 1,
+    "question": "Which explorer did Cabot make a mistake similar to?",
+    "answer": "Christopher Columbus",
+    "document_id": "musique/train/2hop__20484_836558/11",
+    "features": [
+      -0.23270197212696075,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 1,
+    "question": "Which explorer did Cabot make a mistake similar to?",
+    "answer": "John Cabot",
+    "document_id": "musique/train/2hop__20484_836558/6",
+    "features": [
+      -0.20521420240402222,
+      0.2,
+      1.6094379124341003,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 2,
+    "question": "Christopher Columbus >> location",
+    "answer": "Indiana Statehouse",
+    "document_id": "musique/train/2hop__20484_836558/3",
+    "features": [
+      -0.22238506376743317,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 2,
+    "question": "Christopher Columbus >> location",
+    "answer": "Newfoundland",
+    "document_id": "musique/train/2hop__20484_836558/11",
+    "features": [
+      -0.22286012768745422,
+      0.5,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 2,
+    "question": "Christopher Columbus >> location",
+    "answer": "Newfoundland",
+    "document_id": "musique/train/2hop__20484_836558/5",
+    "features": [
+      -0.28654971718788147,
+      0.3333333333333333,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 2,
+    "question": "Christopher Columbus >> location",
+    "answer": "Cape Bonavista, Newfoundland",
+    "document_id": "musique/train/2hop__20484_836558/9",
+    "features": [
+      -0.2048540860414505,
+      0.25,
+      1.0986122886681098,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__20484_836558",
+    "hop": 2,
+    "question": "Christopher Columbus >> location",
+    "answer": "Cape Bonavista, Newfoundland",
+    "document_id": "musique/train/2hop__20484_836558/16",
+    "features": [
+      -0.18507783114910126,
+      0.2,
+      1.0986122886681098,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 1,
+    "question": "Leader of the Opposition >> country",
+    "answer": "Dominica",
+    "document_id": "musique/train/2hop__681139_160851/14",
+    "features": [
+      -0.31507623195648193,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 1,
+    "question": "Leader of the Opposition >> country",
+    "answer": "Cambodia",
+    "document_id": "musique/train/2hop__681139_160851/13",
+    "features": [
+      -0.856315553188324,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 1,
+    "question": "Leader of the Opposition >> country",
+    "answer": "Zimbabwe",
+    "document_id": "musique/train/2hop__681139_160851/7",
+    "features": [
+      -0.4577617049217224,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 1,
+    "question": "Leader of the Opposition >> country",
+    "answer": "India",
+    "document_id": "musique/train/2hop__681139_160851/8",
+    "features": [
+      -0.12295392155647278,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 1,
+    "question": "Leader of the Opposition >> country",
+    "answer": "Guyana",
+    "document_id": "musique/train/2hop__681139_160851/6",
+    "features": [
+      -0.5177346467971802,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 2,
+    "question": "When did Dominica first compete in Olympic games?",
+    "answer": "1996",
+    "document_id": "musique/train/2hop__681139_160851/0",
+    "features": [
+      -0.03196078911423683,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 2,
+    "question": "When did Dominica first compete in Olympic games?",
+    "answer": "1964",
+    "document_id": "musique/train/2hop__681139_160851/5",
+    "features": [
+      -0.031079793348908424,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 2,
+    "question": "When did Dominica first compete in Olympic games?",
+    "answer": "1980 Summer Olympics",
+    "document_id": "musique/train/2hop__681139_160851/6",
+    "features": [
+      -0.21664805710315704,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 2,
+    "question": "When did Dominica first compete in Olympic games?",
+    "answer": "1952",
+    "document_id": "musique/train/2hop__681139_160851/4",
+    "features": [
+      -0.049455538392066956,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__681139_160851",
+    "hop": 2,
+    "question": "When did Dominica first compete in Olympic games?",
+    "answer": "2000 Summer Olympics",
+    "document_id": "musique/train/2hop__681139_160851/12",
+    "features": [
+      -0.2874777615070343,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130004_64008",
+    "hop": 1,
+    "question": "What is the name of the state where Hālona Blowhole is located?",
+    "answer": "Hawaii",
+    "document_id": "musique/train/2hop__130004_64008/19",
+    "features": [
+      -0.13065560162067413,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__130004_64008",
+    "hop": 1,
+    "question": "What is the name of the state where Hālona Blowhole is located?",
+    "answer": "Utah",
+    "document_id": "musique/train/2hop__130004_64008/16",
+    "features": [
+      -0.24424633383750916,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130004_64008",
+    "hop": 1,
+    "question": "What is the name of the state where Hālona Blowhole is located?",
+    "answer": "Colorado",
+    "document_id": "musique/train/2hop__130004_64008/0",
+    "features": [
+      -0.4934585392475128,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130004_64008",
+    "hop": 1,
+    "question": "What is the name of the state where Hālona Blowhole is located?",
+    "answer": "United States",
+    "document_id": "musique/train/2hop__130004_64008/9",
+    "features": [
+      -0.6599079370498657,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130004_64008",
+    "hop": 1,
+    "question": "What is the name of the state where Hālona Blowhole is located?",
+    "answer": "North Central",
+    "document_id": "musique/train/2hop__130004_64008/4",
+    "features": [
+      -0.6763805150985718,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130004_64008",
+    "hop": 2,
+    "question": "when did Hawaii become a part of the united states",
+    "answer": "2004",
+    "document_id": "musique/train/2hop__130004_64008/8",
+    "features": [
+      -1.224040150642395,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130004_64008",
+    "hop": 2,
+    "question": "when did Hawaii become a part of the united states",
+    "answer": "2010",
+    "document_id": "musique/train/2hop__130004_64008/5",
+    "features": [
+      -0.2081684023141861,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 1,
+    "question": "Which state is Albertis Castle located?",
+    "answer": "Genoa",
+    "document_id": "musique/train/2hop__131166_114112/7",
+    "features": [
+      -0.04103175178170204,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 1,
+    "question": "Which state is Albertis Castle located?",
+    "answer": "Czech Republic",
+    "document_id": "musique/train/2hop__131166_114112/17",
+    "features": [
+      -0.38813135027885437,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 1,
+    "question": "Which state is Albertis Castle located?",
+    "answer": "Ireland",
+    "document_id": "musique/train/2hop__131166_114112/13",
+    "features": [
+      -0.20952817797660828,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 1,
+    "question": "Which state is Albertis Castle located?",
+    "answer": "California",
+    "document_id": "musique/train/2hop__131166_114112/19",
+    "features": [
+      -0.2204674929380417,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 1,
+    "question": "Which state is Albertis Castle located?",
+    "answer": "Kurdistan",
+    "document_id": "musique/train/2hop__131166_114112/0",
+    "features": [
+      -0.13818077743053436,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 2,
+    "question": "What was the date of death of Catherine of Genoa ?",
+    "answer": "15 September 1510",
+    "document_id": "musique/train/2hop__131166_114112/6",
+    "features": [
+      -0.3667321801185608,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 2,
+    "question": "What was the date of death of Catherine of Genoa ?",
+    "answer": "29 December 1543",
+    "document_id": "musique/train/2hop__131166_114112/4",
+    "features": [
+      -0.16850899159908295,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 2,
+    "question": "What was the date of death of Catherine of Genoa ?",
+    "answer": "1932",
+    "document_id": "musique/train/2hop__131166_114112/7",
+    "features": [
+      -0.5491070747375488,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 2,
+    "question": "What was the date of death of Catherine of Genoa ?",
+    "answer": "3 March 1768",
+    "document_id": "musique/train/2hop__131166_114112/10",
+    "features": [
+      -0.09201060235500336,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131166_114112",
+    "hop": 2,
+    "question": "What was the date of death of Catherine of Genoa ?",
+    "answer": "3 February 1716",
+    "document_id": "musique/train/2hop__131166_114112/8",
+    "features": [
+      -0.10729677975177765,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 1,
+    "question": "What state is Eighteenth District School located?",
+    "answer": "Ohio",
+    "document_id": "musique/train/2hop__130619_85808/15",
+    "features": [
+      -0.20612505078315735,
+      1.0,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 1,
+    "question": "What state is Eighteenth District School located?",
+    "answer": "Arkansas",
+    "document_id": "musique/train/2hop__130619_85808/14",
+    "features": [
+      -0.44181206822395325,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 1,
+    "question": "What state is Eighteenth District School located?",
+    "answer": "Ohio",
+    "document_id": "musique/train/2hop__130619_85808/9",
+    "features": [
+      -0.06990277022123337,
+      0.3333333333333333,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 1,
+    "question": "What state is Eighteenth District School located?",
+    "answer": "Pennsylvania",
+    "document_id": "musique/train/2hop__130619_85808/7",
+    "features": [
+      -0.06761480122804642,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 1,
+    "question": "What state is Eighteenth District School located?",
+    "answer": "Georgia",
+    "document_id": "musique/train/2hop__130619_85808/11",
+    "features": [
+      -0.023770704865455627,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 2,
+    "question": "when is the golf tournament in akron Ohio",
+    "answer": "2018",
+    "document_id": "musique/train/2hop__130619_85808/2",
+    "features": [
+      -0.43287813663482666,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 2,
+    "question": "when is the golf tournament in akron Ohio",
+    "answer": "1993 to 2002",
+    "document_id": "musique/train/2hop__130619_85808/17",
+    "features": [
+      -0.39346662163734436,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 2,
+    "question": "when is the golf tournament in akron Ohio",
+    "answer": "1997",
+    "document_id": "musique/train/2hop__130619_85808/19",
+    "features": [
+      -0.7119561433792114,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__130619_85808",
+    "hop": 2,
+    "question": "when is the golf tournament in akron Ohio",
+    "answer": "March 22, 1934",
+    "document_id": "musique/train/2hop__130619_85808/0",
+    "features": [
+      -0.6424497961997986,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 1,
+    "question": "Two >> composer",
+    "answer": "Franz Joseph Haydn",
+    "document_id": "musique/train/2hop__342691_351162/19",
+    "features": [
+      -0.15147222578525543,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 1,
+    "question": "Two >> composer",
+    "answer": "Alois Reiser",
+    "document_id": "musique/train/2hop__342691_351162/9",
+    "features": [
+      -0.04661253094673157,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 1,
+    "question": "Two >> composer",
+    "answer": "Johann",
+    "document_id": "musique/train/2hop__342691_351162/10",
+    "features": [
+      -0.2189943939447403,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 2,
+    "question": "Satyajit Ray >> father",
+    "answer": "Sukumar Ray",
+    "document_id": "musique/train/2hop__342691_351162/4",
+    "features": [
+      -0.006878308020532131,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 2,
+    "question": "Satyajit Ray >> father",
+    "answer": "Indian director",
+    "document_id": "musique/train/2hop__342691_351162/13",
+    "features": [
+      -1.2828013896942139,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 2,
+    "question": "Satyajit Ray >> father",
+    "answer": "Karel Komzák II",
+    "document_id": "musique/train/2hop__342691_351162/6",
+    "features": [
+      -0.09268207103013992,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 2,
+    "question": "Satyajit Ray >> father",
+    "answer": "Qubais Reed Ghazala",
+    "document_id": "musique/train/2hop__342691_351162/18",
+    "features": [
+      -0.13473796844482422,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__342691_351162",
+    "hop": 2,
+    "question": "Satyajit Ray >> father",
+    "answer": "Hieronymus Praetorius",
+    "document_id": "musique/train/2hop__342691_351162/1",
+    "features": [
+      -0.07325436174869537,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 1,
+    "question": "Champness Glacier >> continent",
+    "answer": "Antarctica",
+    "document_id": "musique/train/2hop__864135_14960/10",
+    "features": [
+      -0.5326009392738342,
+      1.0,
+      1.6094379124341003,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 1,
+    "question": "Champness Glacier >> continent",
+    "answer": "Antarctica",
+    "document_id": "musique/train/2hop__864135_14960/4",
+    "features": [
+      -0.3889322578907013,
+      0.5,
+      1.6094379124341003,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 1,
+    "question": "Champness Glacier >> continent",
+    "answer": "Antarctica",
+    "document_id": "musique/train/2hop__864135_14960/1",
+    "features": [
+      -0.3605197072029114,
+      0.3333333333333333,
+      1.6094379124341003,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 1,
+    "question": "Champness Glacier >> continent",
+    "answer": "Montana",
+    "document_id": "musique/train/2hop__864135_14960/12",
+    "features": [
+      -1.062794804573059,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 1,
+    "question": "Champness Glacier >> continent",
+    "answer": "Antarctica",
+    "document_id": "musique/train/2hop__864135_14960/0",
+    "features": [
+      -0.2900356948375702,
+      0.2,
+      1.6094379124341003,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 2,
+    "question": "What is the size of Antarctica ?",
+    "answer": "14,000,000 square kilometres (5,400,000 square miles)",
+    "document_id": "musique/train/2hop__864135_14960/8",
+    "features": [
+      -0.20126020908355713,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.6
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 2,
+    "question": "What is the size of Antarctica ?",
+    "answer": "13,200,000 km2",
+    "document_id": "musique/train/2hop__864135_14960/1",
+    "features": [
+      -0.14244362711906433,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 2,
+    "question": "What is the size of Antarctica ?",
+    "answer": "It is a very cold continent where water is mostly in the form of ice.",
+    "document_id": "musique/train/2hop__864135_14960/0",
+    "features": [
+      -0.24806053936481476,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      1.0
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__864135_14960",
+    "hop": 2,
+    "question": "What is the size of Antarctica ?",
+    "answer": "smallest",
+    "document_id": "musique/train/2hop__864135_14960/15",
+    "features": [
+      -0.7314445376396179,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 1,
+    "question": "SS Gothic >> operator",
+    "answer": "International Mercantile Marine",
+    "document_id": "musique/train/2hop__236133_84477/17",
+    "features": [
+      -0.15263214707374573,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 1,
+    "question": "SS Gothic >> operator",
+    "answer": "White Star Line",
+    "document_id": "musique/train/2hop__236133_84477/8",
+    "features": [
+      -0.057774391025304794,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 1,
+    "question": "SS Gothic >> operator",
+    "answer": "SS.4",
+    "document_id": "musique/train/2hop__236133_84477/18",
+    "features": [
+      -0.8660616874694824,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 1,
+    "question": "SS Gothic >> operator",
+    "answer": "SS-Standartenführer",
+    "document_id": "musique/train/2hop__236133_84477/0",
+    "features": [
+      -0.36907756328582764,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 1,
+    "question": "SS Gothic >> operator",
+    "answer": "Hartel",
+    "document_id": "musique/train/2hop__236133_84477/11",
+    "features": [
+      -1.0125700235366821,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 2,
+    "question": "when did White Star Line go out of business",
+    "answer": "1845",
+    "document_id": "musique/train/2hop__236133_84477/14",
+    "features": [
+      -0.3328477144241333,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 2,
+    "question": "when did White Star Line go out of business",
+    "answer": "1933",
+    "document_id": "musique/train/2hop__236133_84477/8",
+    "features": [
+      -0.08172371983528137,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 2,
+    "question": "when did White Star Line go out of business",
+    "answer": "1893",
+    "document_id": "musique/train/2hop__236133_84477/17",
+    "features": [
+      -0.3349621891975403,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__236133_84477",
+    "hop": 2,
+    "question": "when did White Star Line go out of business",
+    "answer": "1964",
+    "document_id": "musique/train/2hop__236133_84477/2",
+    "features": [
+      -0.4092836380004883,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 1,
+    "question": "Which state is George Island Light located?",
+    "answer": "Manitoba",
+    "document_id": "musique/train/2hop__131373_53519/7",
+    "features": [
+      -0.07289640605449677,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 1,
+    "question": "Which state is George Island Light located?",
+    "answer": "Michigan",
+    "document_id": "musique/train/2hop__131373_53519/13",
+    "features": [
+      -0.019869690760970116,
+      0.5,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 1,
+    "question": "Which state is George Island Light located?",
+    "answer": "New Jersey",
+    "document_id": "musique/train/2hop__131373_53519/0",
+    "features": [
+      -0.13533221185207367,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 1,
+    "question": "Which state is George Island Light located?",
+    "answer": "Michigan",
+    "document_id": "musique/train/2hop__131373_53519/11",
+    "features": [
+      -0.2518629729747772,
+      0.25,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 1,
+    "question": "Which state is George Island Light located?",
+    "answer": "Hamilton",
+    "document_id": "musique/train/2hop__131373_53519/19",
+    "features": [
+      -2.0958595275878906,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 2,
+    "question": "what is the most common source of electricity in Manitoba",
+    "answer": "natural gas",
+    "document_id": "musique/train/2hop__131373_53519/9",
+    "features": [
+      -0.5054529905319214,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 2,
+    "question": "what is the most common source of electricity in Manitoba",
+    "answer": "voltaic pile",
+    "document_id": "musique/train/2hop__131373_53519/2",
+    "features": [
+      -0.1029328927397728,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 2,
+    "question": "what is the most common source of electricity in Manitoba",
+    "answer": "Lake Winnipeg",
+    "document_id": "musique/train/2hop__131373_53519/7",
+    "features": [
+      -0.7882587909698486,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__131373_53519",
+    "hop": 2,
+    "question": "what is the most common source of electricity in Manitoba",
+    "answer": "generators",
+    "document_id": "musique/train/2hop__131373_53519/17",
+    "features": [
+      -1.0105093717575073,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__532644_84477",
+    "hop": 1,
+    "question": "RMS Oceanic >> operator",
+    "answer": "O&O",
+    "document_id": "musique/train/2hop__532644_84477/15",
+    "features": [
+      -0.4401548206806183,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__532644_84477",
+    "hop": 1,
+    "question": "RMS Oceanic >> operator",
+    "answer": "SS Servia",
+    "document_id": "musique/train/2hop__532644_84477/7",
+    "features": [
+      -0.4013173282146454,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__532644_84477",
+    "hop": 1,
+    "question": "RMS Oceanic >> operator",
+    "answer": "Queen Mary 2",
+    "document_id": "musique/train/2hop__532644_84477/1_chunk_0",
+    "features": [
+      -0.204400435090065,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__532644_84477",
+    "hop": 1,
+    "question": "RMS Oceanic >> operator",
+    "answer": "Titanic",
+    "document_id": "musique/train/2hop__532644_84477/18",
+    "features": [
+      -0.2599121332168579,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__532644_84477",
+    "hop": 2,
+    "question": "when did White Star Line go out of business",
+    "answer": "1845",
+    "document_id": "musique/train/2hop__532644_84477/14",
+    "features": [
+      -0.3328477144241333,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__532644_84477",
+    "hop": 2,
+    "question": "when did White Star Line go out of business",
+    "answer": "1895",
+    "document_id": "musique/train/2hop__532644_84477/15",
+    "features": [
+      -0.16438351571559906,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__532644_84477",
+    "hop": 2,
+    "question": "when did White Star Line go out of business",
+    "answer": "September of that year",
+    "document_id": "musique/train/2hop__532644_84477/17",
+    "features": [
+      -1.2083443403244019,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 1,
+    "question": "No Ordinary World >> performer",
+    "answer": "Joe Cocker",
+    "document_id": "musique/train/2hop__343692_86874/7",
+    "features": [
+      -0.04250792786478996,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 1,
+    "question": "No Ordinary World >> performer",
+    "answer": "Albert Einstein",
+    "document_id": "musique/train/2hop__343692_86874/0",
+    "features": [
+      -0.3117313086986542,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 1,
+    "question": "No Ordinary World >> performer",
+    "answer": "James Brown",
+    "document_id": "musique/train/2hop__343692_86874/15",
+    "features": [
+      -1.208636999130249,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 2,
+    "question": "when did Joe Cocker record with a little help from my friends",
+    "answer": "1969",
+    "document_id": "musique/train/2hop__343692_86874/2",
+    "features": [
+      -0.10381538420915604,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 2,
+    "question": "when did Joe Cocker record with a little help from my friends",
+    "answer": "June 1967",
+    "document_id": "musique/train/2hop__343692_86874/5",
+    "features": [
+      -0.4377189576625824,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 2,
+    "question": "when did Joe Cocker record with a little help from my friends",
+    "answer": "1967",
+    "document_id": "musique/train/2hop__343692_86874/13",
+    "features": [
+      -0.03685421124100685,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 2,
+    "question": "when did Joe Cocker record with a little help from my friends",
+    "answer": "9 September 1999",
+    "document_id": "musique/train/2hop__343692_86874/7",
+    "features": [
+      -0.38513851165771484,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__343692_86874",
+    "hop": 2,
+    "question": "when did Joe Cocker record with a little help from my friends",
+    "answer": "1951",
+    "document_id": "musique/train/2hop__343692_86874/15",
+    "features": [
+      -0.7950077652931213,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 1,
+    "question": "Shihlin Electric >> headquarters location",
+    "answer": "Taipei, Taiwan",
+    "document_id": "musique/train/2hop__700114_542971/7",
+    "features": [
+      -0.17318202555179596,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 1,
+    "question": "Shihlin Electric >> headquarters location",
+    "answer": "Jacksonville, Arkansas",
+    "document_id": "musique/train/2hop__700114_542971/16",
+    "features": [
+      -0.07515237480401993,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 1,
+    "question": "Shihlin Electric >> headquarters location",
+    "answer": "Nela Park, East Cleveland, Ohio",
+    "document_id": "musique/train/2hop__700114_542971/5",
+    "features": [
+      -0.13617150485515594,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.5
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 1,
+    "question": "Shihlin Electric >> headquarters location",
+    "answer": "Dallas",
+    "document_id": "musique/train/2hop__700114_542971/9",
+    "features": [
+      -0.3849090337753296,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 1,
+    "question": "Shihlin Electric >> headquarters location",
+    "answer": "Nteje",
+    "document_id": "musique/train/2hop__700114_542971/3",
+    "features": [
+      -0.023214006796479225,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 2,
+    "question": "Fantasy Land Tour 2004 in Taipei >> performer",
+    "answer": "S.H.E",
+    "document_id": "musique/train/2hop__700114_542971/1",
+    "features": [
+      -0.07602369040250778,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 2,
+    "question": "Fantasy Land Tour 2004 in Taipei >> performer",
+    "answer": "Sarah Brightman",
+    "document_id": "musique/train/2hop__700114_542971/18",
+    "features": [
+      -0.09178625792264938,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 2,
+    "question": "Fantasy Land Tour 2004 in Taipei >> performer",
+    "answer": "George Thorogood and the Destroyers",
+    "document_id": "musique/train/2hop__700114_542971/19",
+    "features": [
+      -0.08499939739704132,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.5
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__700114_542971",
+    "hop": 2,
+    "question": "Fantasy Land Tour 2004 in Taipei >> performer",
+    "answer": "Catherine Johnson",
+    "document_id": "musique/train/2hop__700114_542971/4_chunk_0",
+    "features": [
+      -1.6613340377807617,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 1,
+    "question": "The song Catch You was by whom?",
+    "answer": "Sophie Ellis-Bextor",
+    "document_id": "musique/train/2hop__141869_135045/7",
+    "features": [
+      -0.03544098883867264,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 1,
+    "question": "The song Catch You was by whom?",
+    "answer": "David Ball",
+    "document_id": "musique/train/2hop__141869_135045/10",
+    "features": [
+      -0.0360073447227478,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 1,
+    "question": "The song Catch You was by whom?",
+    "answer": "Alice Cooper",
+    "document_id": "musique/train/2hop__141869_135045/19",
+    "features": [
+      -0.010293858125805855,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 1,
+    "question": "The song Catch You was by whom?",
+    "answer": "Stefan Andersson",
+    "document_id": "musique/train/2hop__141869_135045/0",
+    "features": [
+      -0.1929638832807541,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 1,
+    "question": "The song Catch You was by whom?",
+    "answer": "Gary Morris",
+    "document_id": "musique/train/2hop__141869_135045/2",
+    "features": [
+      -0.08610425889492035,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 2,
+    "question": "Which lady gave birth to Sophie Ellis-Bextor ?",
+    "answer": "Janet Ellis",
+    "document_id": "musique/train/2hop__141869_135045/18",
+    "features": [
+      -0.1346568465232849,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 2,
+    "question": "Which lady gave birth to Sophie Ellis-Bextor ?",
+    "answer": "Sophie Ellis-Bextor",
+    "document_id": "musique/train/2hop__141869_135045/7",
+    "features": [
+      -0.16851992905139923,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 2,
+    "question": "Which lady gave birth to Sophie Ellis-Bextor ?",
+    "answer": "Emma Griffiths",
+    "document_id": "musique/train/2hop__141869_135045/3",
+    "features": [
+      -0.1526612788438797,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 2,
+    "question": "Which lady gave birth to Sophie Ellis-Bextor ?",
+    "answer": "Beyoncé",
+    "document_id": "musique/train/2hop__141869_135045/5",
+    "features": [
+      -0.12995317578315735,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__141869_135045",
+    "hop": 2,
+    "question": "Which lady gave birth to Sophie Ellis-Bextor ?",
+    "answer": "Holker",
+    "document_id": "musique/train/2hop__141869_135045/11",
+    "features": [
+      -0.5041540861129761,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 1,
+    "question": "who is the tree in a monster calls",
+    "answer": "Conor",
+    "document_id": "musique/train/2hop__72741_78168/8",
+    "features": [
+      -0.08435630053281784,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 1,
+    "question": "who is the tree in a monster calls",
+    "answer": "Alastair Sim",
+    "document_id": "musique/train/2hop__72741_78168/4",
+    "features": [
+      -0.189520925283432,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 1,
+    "question": "who is the tree in a monster calls",
+    "answer": "Richard Cardella",
+    "document_id": "musique/train/2hop__72741_78168/16",
+    "features": [
+      -0.2780653238296509,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 1,
+    "question": "who is the tree in a monster calls",
+    "answer": "goblins",
+    "document_id": "musique/train/2hop__72741_78168/19",
+    "features": [
+      -0.6421927809715271,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 1,
+    "question": "who is the tree in a monster calls",
+    "answer": "Mavis",
+    "document_id": "musique/train/2hop__72741_78168/17",
+    "features": [
+      -0.7475989460945129,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 2,
+    "question": "who did Liam Neeson play in star wars",
+    "answer": "Qui - Gon Jinn",
+    "document_id": "musique/train/2hop__72741_78168/7",
+    "features": [
+      -0.03531929478049278,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 2,
+    "question": "who did Liam Neeson play in star wars",
+    "answer": "Anakin Skywalker",
+    "document_id": "musique/train/2hop__72741_78168/5",
+    "features": [
+      -0.040846407413482666,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 2,
+    "question": "who did Liam Neeson play in star wars",
+    "answer": "Peter Cushing",
+    "document_id": "musique/train/2hop__72741_78168/10",
+    "features": [
+      -0.6542157530784607,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 2,
+    "question": "who did Liam Neeson play in star wars",
+    "answer": "Zuri",
+    "document_id": "musique/train/2hop__72741_78168/0",
+    "features": [
+      -0.5344245433807373,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__72741_78168",
+    "hop": 2,
+    "question": "who did Liam Neeson play in star wars",
+    "answer": "Star Wars: Episode III",
+    "document_id": "musique/train/2hop__72741_78168/13",
+    "features": [
+      -0.4944242835044861,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 1,
+    "question": "Senoko >> country",
+    "answer": "Singapore",
+    "document_id": "musique/train/2hop__610368_91789/18",
+    "features": [
+      -0.11185824871063232,
+      1.0,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 1,
+    "question": "Senoko >> country",
+    "answer": "Singapore",
+    "document_id": "musique/train/2hop__610368_91789/1",
+    "features": [
+      -0.06566212326288223,
+      0.5,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 1,
+    "question": "Senoko >> country",
+    "answer": "Finland",
+    "document_id": "musique/train/2hop__610368_91789/19",
+    "features": [
+      -0.10240351408720016,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 1,
+    "question": "Senoko >> country",
+    "answer": "Srivijaya",
+    "document_id": "musique/train/2hop__610368_91789/15",
+    "features": [
+      -0.21107998490333557,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 2,
+    "question": "when did sang nila utama came to Singapore",
+    "answer": "1299",
+    "document_id": "musique/train/2hop__610368_91789/15",
+    "features": [
+      -0.20575717091560364,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 2,
+    "question": "when did sang nila utama came to Singapore",
+    "answer": "16 November 1936",
+    "document_id": "musique/train/2hop__610368_91789/3",
+    "features": [
+      -0.6157755851745605,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 2,
+    "question": "when did sang nila utama came to Singapore",
+    "answer": "1985",
+    "document_id": "musique/train/2hop__610368_91789/19",
+    "features": [
+      -1.050268530845642,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__610368_91789",
+    "hop": 2,
+    "question": "when did sang nila utama came to Singapore",
+    "answer": "1976",
+    "document_id": "musique/train/2hop__610368_91789/1",
+    "features": [
+      -0.46892526745796204,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 1,
+    "question": "who has won the most football league titles in england",
+    "answer": "Manchester United",
+    "document_id": "musique/train/2hop__81683_85807/7",
+    "features": [
+      -0.14431756734848022,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 1,
+    "question": "who has won the most football league titles in england",
+    "answer": "Arsenal Football Club",
+    "document_id": "musique/train/2hop__81683_85807/4",
+    "features": [
+      -0.20210903882980347,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 1,
+    "question": "who has won the most football league titles in england",
+    "answer": "Arsenal",
+    "document_id": "musique/train/2hop__81683_85807/15",
+    "features": [
+      -0.08594430983066559,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 1,
+    "question": "who has won the most football league titles in england",
+    "answer": "Liverpool Football Club",
+    "document_id": "musique/train/2hop__81683_85807/6",
+    "features": [
+      -0.059082671999931335,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 1,
+    "question": "who has won the most football league titles in england",
+    "answer": "Northern Football League",
+    "document_id": "musique/train/2hop__81683_85807/18",
+    "features": [
+      -0.6227962970733643,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 2,
+    "question": "chilean footballer who joined Manchester United from arsenal in 2018",
+    "answer": "Alexis Alejandro Sánchez",
+    "document_id": "musique/train/2hop__81683_85807/1_chunk_0",
+    "features": [
+      -0.11099892854690552,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 2,
+    "question": "chilean footballer who joined Manchester United from arsenal in 2018",
+    "answer": "Robin van Persie",
+    "document_id": "musique/train/2hop__81683_85807/10_chunk_0",
+    "features": [
+      -0.19745762646198273,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 2,
+    "question": "chilean footballer who joined Manchester United from arsenal in 2018",
+    "answer": "Arsenal",
+    "document_id": "musique/train/2hop__81683_85807/10_chunk_1",
+    "features": [
+      -2.1494956016540527,
+      0.3333333333333333,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 2,
+    "question": "chilean footballer who joined Manchester United from arsenal in 2018",
+    "answer": "Arsenal",
+    "document_id": "musique/train/2hop__81683_85807/4",
+    "features": [
+      -1.8481218814849854,
+      0.25,
+      1.0986122886681098,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__81683_85807",
+    "hop": 2,
+    "question": "chilean footballer who joined Manchester United from arsenal in 2018",
+    "answer": "Alex Ferguson",
+    "document_id": "musique/train/2hop__81683_85807/7",
+    "features": [
+      -0.19854342937469482,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 1,
+    "question": "Mark Kriski >> place of birth",
+    "answer": "Nova Scotia",
+    "document_id": "musique/train/2hop__472520_776856/17",
+    "features": [
+      -0.10799559205770493,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 1,
+    "question": "Mark Kriski >> place of birth",
+    "answer": "3202 Woolworth Avenue",
+    "document_id": "musique/train/2hop__472520_776856/16",
+    "features": [
+      -0.2976231873035431,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 1,
+    "question": "Mark Kriski >> place of birth",
+    "answer": "Hong Kong",
+    "document_id": "musique/train/2hop__472520_776856/4",
+    "features": [
+      -0.30292001366615295,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 1,
+    "question": "Mark Kriski >> place of birth",
+    "answer": "Khabarovsk",
+    "document_id": "musique/train/2hop__472520_776856/19",
+    "features": [
+      -0.1722574084997177,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 2,
+    "question": "LaHave, Nova Scotia >> located in the administrative territorial entity",
+    "answer": "Lunenburg County",
+    "document_id": "musique/train/2hop__472520_776856/10",
+    "features": [
+      -0.14115634560585022,
+      1.0,
+      1.0986122886681098,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 2,
+    "question": "LaHave, Nova Scotia >> located in the administrative territorial entity",
+    "answer": "Lunenburg County",
+    "document_id": "musique/train/2hop__472520_776856/13",
+    "features": [
+      -0.21059714257717133,
+      0.5,
+      1.0986122886681098,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 2,
+    "question": "LaHave, Nova Scotia >> located in the administrative territorial entity",
+    "answer": "Outaouais",
+    "document_id": "musique/train/2hop__472520_776856/8",
+    "features": [
+      -0.03130914643406868,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 2,
+    "question": "LaHave, Nova Scotia >> located in the administrative territorial entity",
+    "answer": "Bogotá",
+    "document_id": "musique/train/2hop__472520_776856/11",
+    "features": [
+      -0.09445776790380478,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__472520_776856",
+    "hop": 2,
+    "question": "LaHave, Nova Scotia >> located in the administrative territorial entity",
+    "answer": "Antwerp",
+    "document_id": "musique/train/2hop__472520_776856/5",
+    "features": [
+      -0.11521854251623154,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 1,
+    "question": "Where did Eliška Kleinová live when he died?",
+    "answer": "Prague",
+    "document_id": "musique/train/2hop__147148_63766/9",
+    "features": [
+      -0.09312824159860611,
+      1.0,
+      1.3862943611198906,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 1,
+    "question": "Where did Eliška Kleinová live when he died?",
+    "answer": "Prague",
+    "document_id": "musique/train/2hop__147148_63766/3",
+    "features": [
+      -0.033060166984796524,
+      0.5,
+      1.3862943611198906,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 1,
+    "question": "Where did Eliška Kleinová live when he died?",
+    "answer": "Castle Chaslay",
+    "document_id": "musique/train/2hop__147148_63766/4",
+    "features": [
+      -0.16899390518665314,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 1,
+    "question": "Where did Eliška Kleinová live when he died?",
+    "answer": "Barnard Castle",
+    "document_id": "musique/train/2hop__147148_63766/15",
+    "features": [
+      -0.06236328184604645,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 1,
+    "question": "Where did Eliška Kleinová live when he died?",
+    "answer": "Prague",
+    "document_id": "musique/train/2hop__147148_63766/14",
+    "features": [
+      -0.23712483048439026,
+      0.2,
+      1.3862943611198906,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 2,
+    "question": "what is the name of the castle in Prague",
+    "answer": "Prague Castle",
+    "document_id": "musique/train/2hop__147148_63766/14",
+    "features": [
+      -0.08637715876102448,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 2,
+    "question": "what is the name of the castle in Prague",
+    "answer": "Peqin Castle",
+    "document_id": "musique/train/2hop__147148_63766/2",
+    "features": [
+      -0.16543899476528168,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 2,
+    "question": "what is the name of the castle in Prague",
+    "answer": "Rosenburg",
+    "document_id": "musique/train/2hop__147148_63766/6",
+    "features": [
+      -0.01127350702881813,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 2,
+    "question": "what is the name of the castle in Prague",
+    "answer": "Viborg and Nyslott",
+    "document_id": "musique/train/2hop__147148_63766/19",
+    "features": [
+      -0.11929484456777573,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__147148_63766",
+    "hop": 2,
+    "question": "what is the name of the castle in Prague",
+    "answer": "Krumau",
+    "document_id": "musique/train/2hop__147148_63766/7",
+    "features": [
+      -0.06503471732139587,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 1,
+    "question": "Turtle Dreams >> performer",
+    "answer": "Meredith Monk",
+    "document_id": "musique/train/2hop__538056_171224/3",
+    "features": [
+      -0.005318754818290472,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 1,
+    "question": "Turtle Dreams >> performer",
+    "answer": "Roy Orbison",
+    "document_id": "musique/train/2hop__538056_171224/12",
+    "features": [
+      -0.0017392871668562293,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 1,
+    "question": "Turtle Dreams >> performer",
+    "answer": "Jason Biggs",
+    "document_id": "musique/train/2hop__538056_171224/11_chunk_0",
+    "features": [
+      -0.7043412327766418,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 1,
+    "question": "Turtle Dreams >> performer",
+    "answer": "Kevin Eastman",
+    "document_id": "musique/train/2hop__538056_171224/15",
+    "features": [
+      -0.15544818341732025,
+      0.25,
+      1.0986122886681098,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 1,
+    "question": "Turtle Dreams >> performer",
+    "answer": "Kevin Eastman",
+    "document_id": "musique/train/2hop__538056_171224/19",
+    "features": [
+      -0.15251246094703674,
+      0.2,
+      1.0986122886681098,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 2,
+    "question": "Meredith Monk >> genre",
+    "answer": "American composer and vocalist",
+    "document_id": "musique/train/2hop__538056_171224/3",
+    "features": [
+      -0.6182599663734436,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 2,
+    "question": "Meredith Monk >> genre",
+    "answer": "opera",
+    "document_id": "musique/train/2hop__538056_171224/8",
+    "features": [
+      -0.6955268383026123,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 2,
+    "question": "Meredith Monk >> genre",
+    "answer": "pop rock",
+    "document_id": "musique/train/2hop__538056_171224/16",
+    "features": [
+      -0.5131519436836243,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 2,
+    "question": "Meredith Monk >> genre",
+    "answer": "science fiction",
+    "document_id": "musique/train/2hop__538056_171224/0",
+    "features": [
+      -0.20629094541072845,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__538056_171224",
+    "hop": 2,
+    "question": "Meredith Monk >> genre",
+    "answer": "Nickelodeon",
+    "document_id": "musique/train/2hop__538056_171224/11_chunk_1",
+    "features": [
+      -0.43461349606513977,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 1,
+    "question": "Raise >> part of",
+    "answer": "English Lake District",
+    "document_id": "musique/train/2hop__814687_44637/0",
+    "features": [
+      -0.28294751048088074,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 1,
+    "question": "Raise >> part of",
+    "answer": "Secret Garden",
+    "document_id": "musique/train/2hop__814687_44637/12",
+    "features": [
+      -0.21100758016109467,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 1,
+    "question": "Raise >> part of",
+    "answer": "124th Brigade",
+    "document_id": "musique/train/2hop__814687_44637/3",
+    "features": [
+      -0.2186594009399414,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 1,
+    "question": "Raise >> part of",
+    "answer": "bowel cancer research",
+    "document_id": "musique/train/2hop__814687_44637/7",
+    "features": [
+      -0.6922183036804199,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 1,
+    "question": "Raise >> part of",
+    "answer": "BBC One",
+    "document_id": "musique/train/2hop__814687_44637/5",
+    "features": [
+      -0.48238614201545715,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 2,
+    "question": "where is Lake District located in the uk",
+    "answer": "English Lake District",
+    "document_id": "musique/train/2hop__814687_44637/0",
+    "features": [
+      -0.4222143888473511,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 2,
+    "question": "where is Lake District located in the uk",
+    "answer": "Cumbria",
+    "document_id": "musique/train/2hop__814687_44637/18",
+    "features": [
+      -0.09705576300621033,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 2,
+    "question": "where is Lake District located in the uk",
+    "answer": "New Hampshire",
+    "document_id": "musique/train/2hop__814687_44637/6",
+    "features": [
+      -0.5266717672348022,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 2,
+    "question": "where is Lake District located in the uk",
+    "answer": "Leeds",
+    "document_id": "musique/train/2hop__814687_44637/2",
+    "features": [
+      -0.8185611367225647,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__814687_44637",
+    "hop": 2,
+    "question": "where is Lake District located in the uk",
+    "answer": "Waldburg-Wurzach",
+    "document_id": "musique/train/2hop__814687_44637/15",
+    "features": [
+      -0.17640173435211182,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 1,
+    "question": "Out the Gate >> narrative location",
+    "answer": "Atlanta",
+    "document_id": "musique/train/2hop__376129_44537/0",
+    "features": [
+      -2.3826711177825928,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 1,
+    "question": "Out the Gate >> narrative location",
+    "answer": "Yemen",
+    "document_id": "musique/train/2hop__376129_44537/9",
+    "features": [
+      -1.497933268547058,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 1,
+    "question": "Out the Gate >> narrative location",
+    "answer": "Seoul",
+    "document_id": "musique/train/2hop__376129_44537/7",
+    "features": [
+      -1.8234325647354126,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 1,
+    "question": "Out the Gate >> narrative location",
+    "answer": "Amsterdamse Poort",
+    "document_id": "musique/train/2hop__376129_44537/18",
+    "features": [
+      -0.04917844012379646,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 2,
+    "question": "who is the leader of opposition in Jamaica",
+    "answer": "Peter Phillips",
+    "document_id": "musique/train/2hop__376129_44537/13",
+    "features": [
+      -0.1196407675743103,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 2,
+    "question": "who is the leader of opposition in Jamaica",
+    "answer": "Hector John",
+    "document_id": "musique/train/2hop__376129_44537/11",
+    "features": [
+      -0.014540222473442554,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 2,
+    "question": "who is the leader of opposition in Jamaica",
+    "answer": "Leader of the House",
+    "document_id": "musique/train/2hop__376129_44537/10",
+    "features": [
+      -0.3983972370624542,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.4
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 2,
+    "question": "who is the leader of opposition in Jamaica",
+    "answer": "Warren McCall",
+    "document_id": "musique/train/2hop__376129_44537/14",
+    "features": [
+      -0.010914378799498081,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__376129_44537",
+    "hop": 2,
+    "question": "who is the leader of opposition in Jamaica",
+    "answer": "John Boehner",
+    "document_id": "musique/train/2hop__376129_44537/19",
+    "features": [
+      -0.4588790535926819,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 1,
+    "question": "Where is the American Theatre Company based?",
+    "answer": "Washington, United States",
+    "document_id": "musique/train/2hop__26975_85063/3",
+    "features": [
+      -0.14534702897071838,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 1,
+    "question": "Where is the American Theatre Company based?",
+    "answer": "Oklahoma",
+    "document_id": "musique/train/2hop__26975_85063/5",
+    "features": [
+      -0.09754342585802078,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 1,
+    "question": "Where is the American Theatre Company based?",
+    "answer": "New York",
+    "document_id": "musique/train/2hop__26975_85063/19",
+    "features": [
+      -0.03785646706819534,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 1,
+    "question": "Where is the American Theatre Company based?",
+    "answer": "Queensland",
+    "document_id": "musique/train/2hop__26975_85063/4",
+    "features": [
+      -0.9309797286987305,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 1,
+    "question": "Where is the American Theatre Company based?",
+    "answer": "New York City",
+    "document_id": "musique/train/2hop__26975_85063/6",
+    "features": [
+      -0.5375955700874329,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 2,
+    "question": "when did the admiral twin open in Tulsa",
+    "answer": "1998",
+    "document_id": "musique/train/2hop__26975_85063/16",
+    "features": [
+      -0.7452026009559631,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 2,
+    "question": "when did the admiral twin open in Tulsa",
+    "answer": "May 21, 2017",
+    "document_id": "musique/train/2hop__26975_85063/12",
+    "features": [
+      -0.17863810062408447,
+      0.5,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__26975_85063",
+    "hop": 2,
+    "question": "when did the admiral twin open in Tulsa",
+    "answer": "21 January 1862",
+    "document_id": "musique/train/2hop__26975_85063/10",
+    "features": [
+      -0.3178267478942871,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.3
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__212964_65151",
+    "hop": 1,
+    "question": "Wilfredo Maisonave >> country of citizenship",
+    "answer": "Puerto Rico",
+    "document_id": "musique/train/2hop__212964_65151/9",
+    "features": [
+      -0.0347878634929657,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.2
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__212964_65151",
+    "hop": 1,
+    "question": "Wilfredo Maisonave >> country of citizenship",
+    "answer": "Honduras",
+    "document_id": "musique/train/2hop__212964_65151/8",
+    "features": [
+      -0.15350331366062164,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__212964_65151",
+    "hop": 2,
+    "question": "when was Puerto Rico declared a us territory",
+    "answer": "1898",
+    "document_id": "musique/train/2hop__212964_65151/12",
+    "features": [
+      -0.19563499093055725,
+      1.0,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 1
+  },
+  {
+    "scope_id": "2hop__212964_65151",
+    "hop": 2,
+    "question": "when was Puerto Rico declared a us territory",
+    "answer": "1942",
+    "document_id": "musique/train/2hop__212964_65151/7",
+    "features": [
+      -0.1471988707780838,
+      0.3333333333333333,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__212964_65151",
+    "hop": 2,
+    "question": "when was Puerto Rico declared a us territory",
+    "answer": "1999",
+    "document_id": "musique/train/2hop__212964_65151/6",
+    "features": [
+      -0.386827290058136,
+      0.25,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  },
+  {
+    "scope_id": "2hop__212964_65151",
+    "hop": 2,
+    "question": "when was Puerto Rico declared a us territory",
+    "answer": "1950s",
+    "document_id": "musique/train/2hop__212964_65151/0",
+    "features": [
+      -0.6948385238647461,
+      0.2,
+      0.6931471805599453,
+      1.0,
+      0.1
+    ],
+    "target": 0
+  }
+]

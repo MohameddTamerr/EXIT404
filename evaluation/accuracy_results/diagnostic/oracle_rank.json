@@ -1,0 +1,1957 @@
+{
+  "configuration": {
+    "method": "oracle_rank",
+    "group": "diagnostic",
+    "k": 5,
+    "seed": 2404,
+    "reader": "google/flan-t5-small",
+    "additional_model": null,
+    "reranker": null,
+    "prompt": "Answer the question using only the context. Give a short, direct answer. If unknown, say unknown.\nContext: {content}\nQuestion: {question}\nAnswer:",
+    "joint_prompt": null,
+    "shared_development_cache": false,
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 40
+    },
+    "options": {
+      "oracle": "rank"
+    },
+    "utc": "2026-12-19T10:29:22.520198+00:00",
+    "repo_head": "a60b99bd7920912b06fce4834ac1f2618f7b813e",
+    "experimental_source_sha256": "fea0b0b92c1b3760b307b9a2214b2a3da6f5af4193e85ae319642073cf4a89ed"
+  },
+  "summary": {
+    "total": 20,
+    "counts": {
+      "hop_1_em": 9,
+      "hop_2_em": 13,
+      "final_em": 14,
+      "legacy_final_em": 13,
+      "correct_chain": 7,
+      "hop_1_evidence": 20,
+      "hop_2_evidence": 17,
+      "complete_evidence": 19,
+      "completion": 20
+    },
+    "answered_correct": 14,
+    "token_f1": 0.7333,
+    "mean_seconds": 1.124,
+    "median_seconds": 1.071,
+    "mean_retrieval_calls": 2,
+    "support_mrr": 0.925,
+    "sampled_peak_rss_mib": 1643,
+    "setup_seconds": 2.421,
+    "mean_process_cpu_seconds": 2.124,
+    "support_ndcg": 0.925,
+    "profile_mean_seconds": {
+      "retrieval": 0.071,
+      "generation": 1.053,
+      "verification": 0.0
+    },
+    "candidate_cache_hits": 0,
+    "median_seconds_with_reused_cost": 1.071
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__482757_12019",
+      "question": "When was the institute that owned The Collegian founded?",
+      "answer": "1960",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__482757_12019/9"
+      ],
+      "hops": [
+        {
+          "question": "The Collegian >> owned by",
+          "answer": "Houston Baptist University",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__482757_12019/5",
+            "musique/train/2hop__482757_12019/6",
+            "musique/train/2hop__482757_12019/2",
+            "musique/train/2hop__482757_12019/11",
+            "musique/train/2hop__482757_12019/7"
+          ],
+          "sources": [
+            "musique/train/2hop__482757_12019/5"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Houston Baptist University",
+              "document": "musique/train/2hop__482757_12019/5",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was Houston Baptist University founded?",
+          "answer": "1960",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__482757_12019/9",
+            "musique/train/2hop__482757_12019/5",
+            "musique/train/2hop__482757_12019/11",
+            "musique/train/2hop__482757_12019/6",
+            "musique/train/2hop__482757_12019/16"
+          ],
+          "sources": [
+            "musique/train/2hop__482757_12019/9"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1960",
+              "document": "musique/train/2hop__482757_12019/9",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.6845,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 1.3438,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0639,
+        "generation": 0.6205,
+        "verification": 0.0
+      },
+      "expected_answer": "1960",
+      "expected_hops": [
+        "Houston Baptist University",
+        "1960"
+      ],
+      "expected_paragraphs": [
+        5,
+        9
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__129292_160863",
+      "question": "What year saw the creation of the region where the county of Hertfordshire is located?",
+      "answer": "1999",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__129292_160863/10"
+      ],
+      "hops": [
+        {
+          "question": "In which state is Hertfordshire located?",
+          "answer": "England",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__129292_160863/6",
+            "musique/train/2hop__129292_160863/3",
+            "musique/train/2hop__129292_160863/15",
+            "musique/train/2hop__129292_160863/10",
+            "musique/train/2hop__129292_160863/12"
+          ],
+          "sources": [
+            "musique/train/2hop__129292_160863/6"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "England",
+              "document": "musique/train/2hop__129292_160863/6",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was England birthed?",
+          "answer": "1999",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__129292_160863/10",
+            "musique/train/2hop__129292_160863/2_chunk_1",
+            "musique/train/2hop__129292_160863/2_chunk_0",
+            "musique/train/2hop__129292_160863/5",
+            "musique/train/2hop__129292_160863/16"
+          ],
+          "sources": [
+            "musique/train/2hop__129292_160863/10"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1999",
+              "document": "musique/train/2hop__129292_160863/10",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.6264,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 1.1719,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0724,
+        "generation": 0.5539,
+        "verification": 0.0
+      },
+      "expected_answer": "1994",
+      "expected_hops": [
+        "East of England",
+        "1994"
+      ],
+      "expected_paragraphs": [
+        6,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__679261_120616",
+      "question": "When was the abolishment of the studio that distributed The Game?",
+      "answer": "1999",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__679261_120616/0"
+      ],
+      "hops": [
+        {
+          "question": "The Game >> distributed by",
+          "answer": "PolyGram Filmed Entertainment",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__679261_120616/17",
+            "musique/train/2hop__679261_120616/7",
+            "musique/train/2hop__679261_120616/13",
+            "musique/train/2hop__679261_120616/14",
+            "musique/train/2hop__679261_120616/1"
+          ],
+          "sources": [
+            "musique/train/2hop__679261_120616/17"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "PolyGram Filmed Entertainment",
+              "document": "musique/train/2hop__679261_120616/17",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was PolyGram Filmed Entertainment abolished?",
+          "answer": "1999",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__679261_120616/0",
+            "musique/train/2hop__679261_120616/12",
+            "musique/train/2hop__679261_120616/9",
+            "musique/train/2hop__679261_120616/3",
+            "musique/train/2hop__679261_120616/17"
+          ],
+          "sources": [
+            "musique/train/2hop__679261_120616/0"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1999",
+              "document": "musique/train/2hop__679261_120616/0",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.1002,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.0156,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.065,
+        "generation": 1.0351,
+        "verification": 0.0
+      },
+      "expected_answer": "1999",
+      "expected_hops": [
+        "PolyGram Filmed Entertainment",
+        "1999"
+      ],
+      "expected_paragraphs": [
+        17,
+        0
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__813857_127131",
+      "question": "When was the publisher of Crux launched?",
+      "answer": "1998",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__813857_127131/12"
+      ],
+      "hops": [
+        {
+          "question": "Crux >> publisher",
+          "answer": "CrossGen Entertainment",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__813857_127131/17",
+            "musique/train/2hop__813857_127131/13",
+            "musique/train/2hop__813857_127131/1",
+            "musique/train/2hop__813857_127131/5",
+            "musique/train/2hop__813857_127131/14"
+          ],
+          "sources": [
+            "musique/train/2hop__813857_127131/17"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "CrossGen Entertainment",
+              "document": "musique/train/2hop__813857_127131/17",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was CrossGen Entertainment launched?",
+          "answer": "1998",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__813857_127131/12",
+            "musique/train/2hop__813857_127131/17",
+            "musique/train/2hop__813857_127131/19",
+            "musique/train/2hop__813857_127131/16",
+            "musique/train/2hop__813857_127131/2"
+          ],
+          "sources": [
+            "musique/train/2hop__813857_127131/12"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1998",
+              "document": "musique/train/2hop__813857_127131/12",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.7253,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 1.3594,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0597,
+        "generation": 0.6654,
+        "verification": 0.0
+      },
+      "expected_answer": "1998",
+      "expected_hops": [
+        "CrossGen",
+        "1998"
+      ],
+      "expected_paragraphs": [
+        17,
+        12
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__144408_215084",
+      "question": "Jan Šindel's was born in what country?",
+      "answer": "Czech Republic",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__144408_215084/11"
+      ],
+      "hops": [
+        {
+          "question": "What is Jan Šindel's birthplace?",
+          "answer": "Hradec Králové",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__144408_215084/3",
+            "musique/train/2hop__144408_215084/17",
+            "musique/train/2hop__144408_215084/13",
+            "musique/train/2hop__144408_215084/14",
+            "musique/train/2hop__144408_215084/0"
+          ],
+          "sources": [
+            "musique/train/2hop__144408_215084/3"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Hradec Králové",
+              "document": "musique/train/2hop__144408_215084/3",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Hradec Králové >> country",
+          "answer": "Czech Republic",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__144408_215084/11",
+            "musique/train/2hop__144408_215084/12",
+            "musique/train/2hop__144408_215084/2",
+            "musique/train/2hop__144408_215084/14",
+            "musique/train/2hop__144408_215084/13"
+          ],
+          "sources": [
+            "musique/train/2hop__144408_215084/11"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Czech Republic",
+              "document": "musique/train/2hop__144408_215084/11",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.1514,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.1406,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0596,
+        "generation": 1.0917,
+        "verification": 0.0
+      },
+      "expected_answer": "Czech Republic",
+      "expected_hops": [
+        "Hradec Králové",
+        "Czech Republic"
+      ],
+      "expected_paragraphs": [
+        3,
+        11
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__63119_153058",
+      "question": "What city is the person who broadened the doctrine of philosophy of language from?",
+      "answer": "Stanford",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__63119_153058/13"
+      ],
+      "hops": [
+        {
+          "question": "who broadened the doctrine of philosophy of language",
+          "answer": "Professor Taylor",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__63119_153058/14",
+            "musique/train/2hop__63119_153058/13",
+            "musique/train/2hop__63119_153058/5",
+            "musique/train/2hop__63119_153058/16",
+            "musique/train/2hop__63119_153058/11_chunk_1"
+          ],
+          "sources": [
+            "musique/train/2hop__63119_153058/13"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Professor Taylor",
+              "document": "musique/train/2hop__63119_153058/13",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What city is Professor Taylor from?",
+          "answer": "Stanford",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__63119_153058/13",
+            "musique/train/2hop__63119_153058/7",
+            "musique/train/2hop__63119_153058/12",
+            "musique/train/2hop__63119_153058/9",
+            "musique/train/2hop__63119_153058/2"
+          ],
+          "sources": [
+            "musique/train/2hop__63119_153058/13"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Stanford",
+              "document": "musique/train/2hop__63119_153058/13",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.6898,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 3.2344,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0701,
+        "generation": 1.6195,
+        "verification": 0.0
+      },
+      "expected_answer": "Copenhagen",
+      "expected_hops": [
+        "Søren Kierkegaard",
+        "Copenhagen"
+      ],
+      "expected_paragraphs": [
+        14,
+        11
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__63593_126904",
+      "question": "When was the baseball team winning the world series in 2015 baseball created?",
+      "answer": "1969",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__63593_126904/5"
+      ],
+      "hops": [
+        {
+          "question": "who won the world series in 2015 baseball",
+          "answer": "The Royals",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__63593_126904/10",
+            "musique/train/2hop__63593_126904/0",
+            "musique/train/2hop__63593_126904/12",
+            "musique/train/2hop__63593_126904/8",
+            "musique/train/2hop__63593_126904/1"
+          ],
+          "sources": [
+            "musique/train/2hop__63593_126904/10"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "The Royals",
+              "document": "musique/train/2hop__63593_126904/10",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was The Royals created?",
+          "answer": "1969",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__63593_126904/5",
+            "musique/train/2hop__63593_126904/10",
+            "musique/train/2hop__63593_126904/9",
+            "musique/train/2hop__63593_126904/1",
+            "musique/train/2hop__63593_126904/16"
+          ],
+          "sources": [
+            "musique/train/2hop__63593_126904/5"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1969",
+              "document": "musique/train/2hop__63593_126904/5",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.9656,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 1.8594,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0722,
+        "generation": 0.8933,
+        "verification": 0.0
+      },
+      "expected_answer": "1969",
+      "expected_hops": [
+        "Kansas City Royals",
+        "1969"
+      ],
+      "expected_paragraphs": [
+        10,
+        5
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__125960_675104",
+      "question": "Where did the Baldevins bryllup director die?",
+      "answer": "Copenhagen",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__125960_675104/10"
+      ],
+      "hops": [
+        {
+          "question": "Who directed Baldevins bryllup?",
+          "answer": "George Schnéevoigt",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__125960_675104/0",
+            "musique/train/2hop__125960_675104/10",
+            "musique/train/2hop__125960_675104/2",
+            "musique/train/2hop__125960_675104/16",
+            "musique/train/2hop__125960_675104/12"
+          ],
+          "sources": [
+            "musique/train/2hop__125960_675104/0"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "George Schnéevoigt",
+              "document": "musique/train/2hop__125960_675104/0",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "George Schnéevoigt >> place of death",
+          "answer": "Copenhagen",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__125960_675104/10",
+            "musique/train/2hop__125960_675104/9",
+            "musique/train/2hop__125960_675104/15",
+            "musique/train/2hop__125960_675104/11",
+            "musique/train/2hop__125960_675104/13"
+          ],
+          "sources": [
+            "musique/train/2hop__125960_675104/10"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Copenhagen",
+              "document": "musique/train/2hop__125960_675104/10",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.0022,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 1.8906,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0797,
+        "generation": 0.9224,
+        "verification": 0.0
+      },
+      "expected_answer": "Copenhagen",
+      "expected_hops": [
+        "George Schnéevoigt",
+        "Copenhagen"
+      ],
+      "expected_paragraphs": [
+        0,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__86989_14904",
+      "question": "Who was thee first president of the association that wrote the code of ethics for psychology?",
+      "answer": "G. Stanley Hall",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__86989_14904/8_chunk_0"
+      ],
+      "hops": [
+        {
+          "question": "who wrote the code of ethics for psychology",
+          "answer": "The APA",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__86989_14904/14",
+            "musique/train/2hop__86989_14904/17",
+            "musique/train/2hop__86989_14904/11",
+            "musique/train/2hop__86989_14904/13",
+            "musique/train/2hop__86989_14904/15"
+          ],
+          "sources": [
+            "musique/train/2hop__86989_14904/14"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "The APA",
+              "document": "musique/train/2hop__86989_14904/14",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Who was the first president of The APA ?",
+          "answer": "G. Stanley Hall",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__86989_14904/8_chunk_0",
+            "musique/train/2hop__86989_14904/5",
+            "musique/train/2hop__86989_14904/4",
+            "musique/train/2hop__86989_14904/14",
+            "musique/train/2hop__86989_14904/12"
+          ],
+          "sources": [
+            "musique/train/2hop__86989_14904/8_chunk_0"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "G. Stanley Hall",
+              "document": "musique/train/2hop__86989_14904/8_chunk_0",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.3513,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.625,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.073,
+        "generation": 1.2781,
+        "verification": 0.0
+      },
+      "expected_answer": "G. Stanley Hall",
+      "expected_hops": [
+        "The American Psychological Association",
+        "G. Stanley Hall"
+      ],
+      "expected_paragraphs": [
+        14,
+        8
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__28482_46077",
+      "question": "Which major Russian city borders the body of water in which Saaremaa is located?",
+      "answer": "Saint Petersburg",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__28482_46077/4"
+      ],
+      "hops": [
+        {
+          "question": "Where is Saaremaa located?",
+          "answer": "Baltic Sea",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__28482_46077/17",
+            "musique/train/2hop__28482_46077/5",
+            "musique/train/2hop__28482_46077/10_chunk_0",
+            "musique/train/2hop__28482_46077/16",
+            "musique/train/2hop__28482_46077/14"
+          ],
+          "sources": [
+            "musique/train/2hop__28482_46077/17"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Baltic Sea",
+              "document": "musique/train/2hop__28482_46077/17",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "which major russian city borders Baltic Sea",
+          "answer": "Saint Petersburg",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__28482_46077/4",
+            "musique/train/2hop__28482_46077/12_chunk_1",
+            "musique/train/2hop__28482_46077/12_chunk_0",
+            "musique/train/2hop__28482_46077/19",
+            "musique/train/2hop__28482_46077/13_chunk_0"
+          ],
+          "sources": [
+            "musique/train/2hop__28482_46077/4"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Saint Petersburg",
+              "document": "musique/train/2hop__28482_46077/4",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.9117,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 1.625,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0933,
+        "generation": 0.8182,
+        "verification": 0.0
+      },
+      "expected_answer": "Saint Petersburg",
+      "expected_hops": [
+        "the Baltic Sea",
+        "Saint Petersburg"
+      ],
+      "expected_paragraphs": [
+        17,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__465230_21416",
+      "question": "When was the employer of John J. Collins established?",
+      "answer": "1822",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__465230_21416/2"
+      ],
+      "hops": [
+        {
+          "question": "John J. Collins >> employer",
+          "answer": "Yale Divinity School",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__465230_21416/16",
+            "musique/train/2hop__465230_21416/17",
+            "musique/train/2hop__465230_21416/6",
+            "musique/train/2hop__465230_21416/1",
+            "musique/train/2hop__465230_21416/10"
+          ],
+          "sources": [
+            "musique/train/2hop__465230_21416/16"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Yale Divinity School",
+              "document": "musique/train/2hop__465230_21416/16",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was Yale Divinity School established?",
+          "answer": "1822",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__465230_21416/2",
+            "musique/train/2hop__465230_21416/7",
+            "musique/train/2hop__465230_21416/18",
+            "musique/train/2hop__465230_21416/16",
+            "musique/train/2hop__465230_21416/1"
+          ],
+          "sources": [
+            "musique/train/2hop__465230_21416/2"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1822",
+              "document": "musique/train/2hop__465230_21416/2",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.544,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.4375,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.069,
+        "generation": 1.4748,
+        "verification": 0.0
+      },
+      "expected_answer": "1822",
+      "expected_hops": [
+        "Yale Divinity School",
+        "1822"
+      ],
+      "expected_paragraphs": [
+        16,
+        2
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__30913_30900",
+      "question": "When did Bush declare the war causing Kerry to criticize him during the 2004 campaign?",
+      "answer": "2003",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__30913_30900/16_chunk_0"
+      ],
+      "hops": [
+        {
+          "question": "Why did Kerry criticize Bush during the 2004 campaign?",
+          "answer": "Iraq War",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__30913_30900/0",
+            "musique/train/2hop__30913_30900/7",
+            "musique/train/2hop__30913_30900/16_chunk_0",
+            "musique/train/2hop__30913_30900/10_chunk_0",
+            "musique/train/2hop__30913_30900/8_chunk_0"
+          ],
+          "sources": [
+            "musique/train/2hop__30913_30900/0"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Iraq War",
+              "document": "musique/train/2hop__30913_30900/0",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When did Bush declare Iraq War ?",
+          "answer": "2003",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__30913_30900/16_chunk_0",
+            "musique/train/2hop__30913_30900/4_chunk_1",
+            "musique/train/2hop__30913_30900/4_chunk_0",
+            "musique/train/2hop__30913_30900/0",
+            "musique/train/2hop__30913_30900/11"
+          ],
+          "sources": [
+            "musique/train/2hop__30913_30900/16_chunk_0"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "2003",
+              "document": "musique/train/2hop__30913_30900/16_chunk_0",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.0804,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.0781,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0668,
+        "generation": 1.0134,
+        "verification": 0.0
+      },
+      "expected_answer": "2003",
+      "expected_hops": [
+        "for the Iraq War",
+        "2003"
+      ],
+      "expected_paragraphs": [
+        0,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__121758_211071",
+      "question": "What is the college Francis Walsingham attended an instance of?",
+      "answer": "University of Cambridge",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__121758_211071/13"
+      ],
+      "hops": [
+        {
+          "question": "What college did Francis Walsingham go to?",
+          "answer": "King's College, Cambridge",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__121758_211071/11",
+            "musique/train/2hop__121758_211071/14",
+            "musique/train/2hop__121758_211071/9",
+            "musique/train/2hop__121758_211071/2",
+            "musique/train/2hop__121758_211071/17"
+          ],
+          "sources": [
+            "musique/train/2hop__121758_211071/11"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "King's College, Cambridge",
+              "document": "musique/train/2hop__121758_211071/11",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "King's College, Cambridge >> instance of",
+          "answer": "University of Cambridge",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__121758_211071/13",
+            "musique/train/2hop__121758_211071/11",
+            "musique/train/2hop__121758_211071/9",
+            "musique/train/2hop__121758_211071/17",
+            "musique/train/2hop__121758_211071/2"
+          ],
+          "sources": [
+            "musique/train/2hop__121758_211071/13"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "University of Cambridge",
+              "document": "musique/train/2hop__121758_211071/13",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.057,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.0938,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0702,
+        "generation": 0.9867,
+        "verification": 0.0
+      },
+      "expected_answer": "college of the University of Cambridge",
+      "expected_hops": [
+        "King's College",
+        "college of the University of Cambridge"
+      ],
+      "expected_paragraphs": [
+        11,
+        13
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__121445_444063",
+      "question": "What type of university is the college Kyeon Mi-ri attended?",
+      "answer": "Sejong University",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__121445_444063/3"
+      ],
+      "hops": [
+        {
+          "question": "The college Kyeon Mi-ri attended was what?",
+          "answer": "Seoul Traditional Arts High School",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__121445_444063/15",
+            "musique/train/2hop__121445_444063/1",
+            "musique/train/2hop__121445_444063/3",
+            "musique/train/2hop__121445_444063/17",
+            "musique/train/2hop__121445_444063/9"
+          ],
+          "sources": [
+            "musique/train/2hop__121445_444063/15"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Seoul Traditional Arts High School",
+              "document": "musique/train/2hop__121445_444063/15",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Seoul Traditional Arts High School >> instance of",
+          "answer": "Sejong University",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__121445_444063/3",
+            "musique/train/2hop__121445_444063/15",
+            "musique/train/2hop__121445_444063/1",
+            "musique/train/2hop__121445_444063/11",
+            "musique/train/2hop__121445_444063/13"
+          ],
+          "sources": [
+            "musique/train/2hop__121445_444063/3"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Sejong University",
+              "document": "musique/train/2hop__121445_444063/3",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.1083,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.1875,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0682,
+        "generation": 1.04,
+        "verification": 0.0
+      },
+      "expected_answer": "private university",
+      "expected_hops": [
+        "Sejong University",
+        "private university"
+      ],
+      "expected_paragraphs": [
+        15,
+        3
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "question_id": "2hop__446183_21489",
+      "question": "In what year was the author of The Insider's Guide to the Colleges established?",
+      "answer": "1962",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__446183_21489/2"
+      ],
+      "hops": [
+        {
+          "question": "The Insider's Guide to the Colleges >> author",
+          "answer": "The Insider's Guide to the Colleges",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__446183_21489/17",
+            "musique/train/2hop__446183_21489/5",
+            "musique/train/2hop__446183_21489/2",
+            "musique/train/2hop__446183_21489/10",
+            "musique/train/2hop__446183_21489/7"
+          ],
+          "sources": [
+            "musique/train/2hop__446183_21489/17"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "The Insider's Guide to the Colleges",
+              "document": "musique/train/2hop__446183_21489/17",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "In what year was The Insider's Guide to the Colleges established?",
+          "answer": "1962",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__446183_21489/17",
+            "musique/train/2hop__446183_21489/2",
+            "musique/train/2hop__446183_21489/5",
+            "musique/train/2hop__446183_21489/11",
+            "musique/train/2hop__446183_21489/7"
+          ],
+          "sources": [
+            "musique/train/2hop__446183_21489/2"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1962",
+              "document": "musique/train/2hop__446183_21489/2",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.6293,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 3.1094,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0769,
+        "generation": 1.5523,
+        "verification": 0.0
+      },
+      "expected_answer": "1878",
+      "expected_hops": [
+        "Yale Daily News",
+        "1878"
+      ],
+      "expected_paragraphs": [
+        17,
+        18
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__7483_160863",
+      "question": "When was the territory covered by RIBA's Cambridge branch office created?",
+      "answer": "1999",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__7483_160863/12"
+      ],
+      "hops": [
+        {
+          "question": "What territory did RIBA's Cambridge branch office cover?",
+          "answer": "East of England",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__7483_160863/17",
+            "musique/train/2hop__7483_160863/19",
+            "musique/train/2hop__7483_160863/9",
+            "musique/train/2hop__7483_160863/5",
+            "musique/train/2hop__7483_160863/0"
+          ],
+          "sources": [
+            "musique/train/2hop__7483_160863/17"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "East of England",
+              "document": "musique/train/2hop__7483_160863/17",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "When was East of England birthed?",
+          "answer": "1999",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__7483_160863/12",
+            "musique/train/2hop__7483_160863/17",
+            "musique/train/2hop__7483_160863/16",
+            "musique/train/2hop__7483_160863/6",
+            "musique/train/2hop__7483_160863/13"
+          ],
+          "sources": [
+            "musique/train/2hop__7483_160863/12"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1999",
+              "document": "musique/train/2hop__7483_160863/12",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.7144,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 1.4062,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0678,
+        "generation": 0.6464,
+        "verification": 0.0
+      },
+      "expected_answer": "1994",
+      "expected_hops": [
+        "the East of England",
+        "1994"
+      ],
+      "expected_paragraphs": [
+        17,
+        12
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__2946_2741",
+      "question": "What's the meaning of the name of the school that does not include the Mahayava scriptures in its canon?",
+      "answer": "The School of the Elders",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__2946_2741/17"
+      ],
+      "hops": [
+        {
+          "question": "What school does not include the Mahayava scriptures in its canon?",
+          "answer": "Theravada",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__2946_2741/15",
+            "musique/train/2hop__2946_2741/17",
+            "musique/train/2hop__2946_2741/14_chunk_1",
+            "musique/train/2hop__2946_2741/6_chunk_1",
+            "musique/train/2hop__2946_2741/6_chunk_0"
+          ],
+          "sources": [
+            "musique/train/2hop__2946_2741/15"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Theravada",
+              "document": "musique/train/2hop__2946_2741/15",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Theravada means what?",
+          "answer": "The School of the Elders",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__2946_2741/17",
+            "musique/train/2hop__2946_2741/15",
+            "musique/train/2hop__2946_2741/7",
+            "musique/train/2hop__2946_2741/11",
+            "musique/train/2hop__2946_2741/14_chunk_1"
+          ],
+          "sources": [
+            "musique/train/2hop__2946_2741/17"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "The School of the Elders",
+              "document": "musique/train/2hop__2946_2741/17",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.2917,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.5625,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.073,
+        "generation": 1.2186,
+        "verification": 0.0
+      },
+      "expected_answer": "The School of the Elders",
+      "expected_hops": [
+        "the Theravada",
+        "The School of the Elders"
+      ],
+      "expected_paragraphs": [
+        15,
+        17
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__607476_26791",
+      "question": "Where did the director who provided the lyrics to A Time for Singing attend school?",
+      "answer": "Northwestern's School of Communication",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__607476_26791/4_chunk_0"
+      ],
+      "hops": [
+        {
+          "question": "A Time for Singing >> lyrics by",
+          "answer": "Gerald Freedman and John Morris",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__607476_26791/13",
+            "musique/train/2hop__607476_26791/11",
+            "musique/train/2hop__607476_26791/10",
+            "musique/train/2hop__607476_26791/17",
+            "musique/train/2hop__607476_26791/1"
+          ],
+          "sources": [
+            "musique/train/2hop__607476_26791/13"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Gerald Freedman and John Morris",
+              "document": "musique/train/2hop__607476_26791/13",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Where did director Gerald Freedman and John Morris attend school?",
+          "answer": "Northwestern's School of Communication",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__607476_26791/4_chunk_0",
+            "musique/train/2hop__607476_26791/6",
+            "musique/train/2hop__607476_26791/8",
+            "musique/train/2hop__607476_26791/5",
+            "musique/train/2hop__607476_26791/18"
+          ],
+          "sources": [
+            "musique/train/2hop__607476_26791/4_chunk_0"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Northwestern's School of Communication",
+              "document": "musique/train/2hop__607476_26791/4_chunk_0",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.7408,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 3.2031,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0814,
+        "generation": 1.6592,
+        "verification": 0.0
+      },
+      "expected_answer": "Northwestern's School of Communication",
+      "expected_hops": [
+        "Gerald Freedman",
+        "Northwestern's School of Communication"
+      ],
+      "expected_paragraphs": [
+        13,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__46304_83854",
+      "question": "When did the country formerly known as Zaire become independent?",
+      "answer": "1960",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__46304_83854/8"
+      ],
+      "hops": [
+        {
+          "question": "zaire is the former name of which african nation",
+          "answer": "Congo",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__46304_83854/14",
+            "musique/train/2hop__46304_83854/8",
+            "musique/train/2hop__46304_83854/19",
+            "musique/train/2hop__46304_83854/6",
+            "musique/train/2hop__46304_83854/1"
+          ],
+          "sources": [
+            "musique/train/2hop__46304_83854/14"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Congo",
+              "document": "musique/train/2hop__46304_83854/14",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "when did Congo become independent",
+          "answer": "1960",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__46304_83854/8",
+            "musique/train/2hop__46304_83854/14",
+            "musique/train/2hop__46304_83854/1",
+            "musique/train/2hop__46304_83854/6",
+            "musique/train/2hop__46304_83854/11"
+          ],
+          "sources": [
+            "musique/train/2hop__46304_83854/8"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "1960",
+              "document": "musique/train/2hop__46304_83854/8",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.0622,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.0938,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.068,
+        "generation": 0.994,
+        "verification": 0.0
+      },
+      "expected_answer": "1960",
+      "expected_hops": [
+        "the Democratic Republic of the Congo",
+        "1960"
+      ],
+      "expected_paragraphs": [
+        14,
+        8
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__94429_480639",
+      "question": "Where did Peter and Paul Fortress' designer die?",
+      "answer": "Venice",
+      "status": "answered",
+      "final_sources": [
+        "musique/train/2hop__94429_480639/0"
+      ],
+      "hops": [
+        {
+          "question": "Who designed Peter and Paul Fortress?",
+          "answer": "Domenico Trezzini",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__94429_480639/9",
+            "musique/train/2hop__94429_480639/15",
+            "musique/train/2hop__94429_480639/3",
+            "musique/train/2hop__94429_480639/2",
+            "musique/train/2hop__94429_480639/14"
+          ],
+          "sources": [
+            "musique/train/2hop__94429_480639/9"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Domenico Trezzini",
+              "document": "musique/train/2hop__94429_480639/9",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "Domenico Trezzini >> place of death",
+          "answer": "Venice",
+          "status": "answered",
+          "retrieved": [
+            "musique/train/2hop__94429_480639/0",
+            "musique/train/2hop__94429_480639/6",
+            "musique/train/2hop__94429_480639/9",
+            "musique/train/2hop__94429_480639/14",
+            "musique/train/2hop__94429_480639/2"
+          ],
+          "sources": [
+            "musique/train/2hop__94429_480639/0"
+          ],
+          "confidence": 0.0,
+          "candidates": [
+            {
+              "answer": "Venice",
+              "document": "musique/train/2hop__94429_480639/0",
+              "score": 0.0,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.0469,
+      "retrieval_calls": 2,
+      "process_cpu_seconds": 2.0469,
+      "candidate_cache_hits": 0,
+      "reused_generation_seconds": 0.0,
+      "profile": {
+        "retrieval": 0.0778,
+        "generation": 0.9689,
+        "verification": 0.0
+      },
+      "expected_answer": "Saint Petersburg",
+      "expected_hops": [
+        "Domenico Trezzini",
+        "Saint Petersburg"
+      ],
+      "expected_paragraphs": [
+        9,
+        3
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    }
+  ]
+}

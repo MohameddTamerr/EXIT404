@@ -1,0 +1,34 @@
+{
+  "experiment": "target_prompt_base",
+  "final_em": {
+    "gains": 6,
+    "losses": 3,
+    "difference": 0.046875,
+    "bootstrap_95": [
+      -0.046875,
+      0.140625
+    ],
+    "mcnemar_exact_p": 0.5078125
+  },
+  "correct_chain": {
+    "gains": 4,
+    "losses": 2,
+    "difference": 0.03125,
+    "bootstrap_95": [
+      -0.046875,
+      0.109375
+    ],
+    "mcnemar_exact_p": 0.6875
+  },
+  "one_per_component_group": {
+    "questions": 51,
+    "gains": 5,
+    "losses": 2,
+    "difference": 0.058823529411764705,
+    "bootstrap_95": [
+      -0.0392156862745098,
+      0.1568627450980392
+    ],
+    "mcnemar_exact_p": 0.453125
+  }
+}

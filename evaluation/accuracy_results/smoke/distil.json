@@ -1,0 +1,321 @@
+{
+  "configuration": {
+    "method": "distil",
+    "group": "smoke",
+    "k": 5,
+    "seed": 2404,
+    "reader": "distilbert/distilbert-base-cased-distilled-squad",
+    "additional_model": null,
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "prompt": null,
+    "joint_prompt": null,
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 40
+    },
+    "options": {
+      "retrieval": "cross",
+      "reader": "distil"
+    },
+    "utc": "2026-12-18T23:36:32.780618+00:00",
+    "repo_head": "a60b99bd7920912b06fce4834ac1f2618f7b813e",
+    "experimental_source_sha256": "82a518e4da62f9186cdea12eb7dbc5b572b59d630dcf07ec5ca18d6d055c277a"
+  },
+  "summary": {
+    "total": 2,
+    "counts": {
+      "hop_1_em": 0,
+      "hop_2_em": 0,
+      "final_em": 0,
+      "legacy_final_em": 0,
+      "correct_chain": 0,
+      "hop_1_evidence": 2,
+      "hop_2_evidence": 2,
+      "complete_evidence": 2,
+      "completion": 2
+    },
+    "answered_correct": 0,
+    "token_f1": 0.25,
+    "mean_seconds": 1.702,
+    "median_seconds": 1.702,
+    "mean_retrieval_calls": 2,
+    "support_mrr": 0.8125,
+    "sampled_peak_rss_mib": 2406,
+    "support_ndcg": 0.8577,
+    "profile_mean_seconds": {
+      "retrieval": 0.394,
+      "generation": 1.308,
+      "verification": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__60229_38663",
+      "question": "What was the percentage the Dow Jones fell during the time the first cake mix come out?",
+      "answer": "15.34%",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__60229_38663/10_chunk_1"
+      ],
+      "hops": [
+        {
+          "question": "when did the first cake mix come out",
+          "answer": "December 6, 1956",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__60229_38663/7",
+            "musique/dev/2hop__60229_38663/11",
+            "musique/dev/2hop__60229_38663/8",
+            "musique/dev/2hop__60229_38663/2",
+            "musique/dev/2hop__60229_38663/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__60229_38663/8"
+          ],
+          "confidence": 0.9714868386586507,
+          "candidates": [
+            {
+              "answer": "December 6, 1956",
+              "document": "musique/dev/2hop__60229_38663/8",
+              "score": 0.9714868386586507,
+              "entailment": null
+            },
+            {
+              "answer": "During the Great Depression",
+              "document": "musique/dev/2hop__60229_38663/7",
+              "score": 0.7503509283065796,
+              "entailment": null
+            },
+            {
+              "answer": "nineteenth-century Scotland",
+              "document": "musique/dev/2hop__60229_38663/11",
+              "score": 0.5678628563880921,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "What was the percentage the Dow Jones fell in December 6, 1956 ?",
+          "answer": "15.34%",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__60229_38663/19",
+            "musique/dev/2hop__60229_38663/9",
+            "musique/dev/2hop__60229_38663/16",
+            "musique/dev/2hop__60229_38663/10_chunk_0",
+            "musique/dev/2hop__60229_38663/10_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__60229_38663/10_chunk_1"
+          ],
+          "confidence": 0.859077353477478,
+          "candidates": [
+            {
+              "answer": "15.34%",
+              "document": "musique/dev/2hop__60229_38663/10_chunk_1",
+              "score": 0.859077353477478,
+              "entailment": null
+            },
+            {
+              "answer": "22.61%",
+              "document": "musique/dev/2hop__60229_38663/16",
+              "score": 0.6856867392857869,
+              "entailment": null
+            },
+            {
+              "answer": "15.34%",
+              "document": "musique/dev/2hop__60229_38663/10_chunk_0",
+              "score": 0.6108368277549744,
+              "entailment": null
+            },
+            {
+              "answer": "22.61%",
+              "document": "musique/dev/2hop__60229_38663/9",
+              "score": 0.45879443287849425,
+              "entailment": null
+            },
+            {
+              "answer": "50%",
+              "document": "musique/dev/2hop__60229_38663/19",
+              "score": 0.3232296913862228,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 2.4354,
+      "retrieval_calls": 2,
+      "profile": {
+        "retrieval": 0.5703,
+        "generation": 1.865,
+        "verification": 0.0
+      },
+      "expected_answer": "54.7%",
+      "expected_hops": [
+        "During the Great Depression",
+        "54.7%"
+      ],
+      "expected_paragraphs": [
+        7,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__390055_82341",
+      "question": "Where in florida did Rosalie King die?",
+      "answer": "Jacksonville, Florida",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__390055_82341/1"
+      ],
+      "hops": [
+        {
+          "question": "Rosalie King >> place of death",
+          "answer": "Rosalie",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390055_82341/1",
+            "musique/dev/2hop__390055_82341/16",
+            "musique/dev/2hop__390055_82341/0",
+            "musique/dev/2hop__390055_82341/12",
+            "musique/dev/2hop__390055_82341/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__390055_82341/0"
+          ],
+          "confidence": 0.7237693985303243,
+          "candidates": [
+            {
+              "answer": "Rosalie",
+              "document": "musique/dev/2hop__390055_82341/0",
+              "score": 0.7237693985303243,
+              "entailment": null
+            },
+            {
+              "answer": "King Township",
+              "document": "musique/dev/2hop__390055_82341/12",
+              "score": 0.5231028139591217,
+              "entailment": null
+            },
+            {
+              "answer": "Celebration",
+              "document": "musique/dev/2hop__390055_82341/18",
+              "score": 0.5006744158267975,
+              "entailment": null
+            },
+            {
+              "answer": "Nevele",
+              "document": "musique/dev/2hop__390055_82341/16",
+              "score": 0.3958271324634552,
+              "entailment": null
+            },
+            {
+              "answer": "June 11, 1997",
+              "document": "musique/dev/2hop__390055_82341/1",
+              "score": 0.35691083073616026,
+              "entailment": null
+            }
+          ]
+        },
+        {
+          "question": "where is Rosalie in the state of florida",
+          "answer": "Jacksonville, Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390055_82341/1",
+            "musique/dev/2hop__390055_82341/0",
+            "musique/dev/2hop__390055_82341/13",
+            "musique/dev/2hop__390055_82341/5",
+            "musique/dev/2hop__390055_82341/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__390055_82341/1"
+          ],
+          "confidence": 0.7882925033569336,
+          "candidates": [
+            {
+              "answer": "Jacksonville, Florida",
+              "document": "musique/dev/2hop__390055_82341/1",
+              "score": 0.7882925033569336,
+              "entailment": null
+            },
+            {
+              "answer": "Northern Florida",
+              "document": "musique/dev/2hop__390055_82341/5",
+              "score": 0.7377736210823059,
+              "entailment": null
+            },
+            {
+              "answer": "Pasco County",
+              "document": "musique/dev/2hop__390055_82341/13",
+              "score": 0.4811449964841207,
+              "entailment": null
+            },
+            {
+              "answer": "Pinellas County",
+              "document": "musique/dev/2hop__390055_82341/15",
+              "score": 0.47721834897994997,
+              "entailment": null
+            },
+            {
+              "answer": "Thurston County, Nebraska",
+              "document": "musique/dev/2hop__390055_82341/0",
+              "score": 0.28021548986434935,
+              "entailment": null
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 0.9693,
+      "retrieval_calls": 2,
+      "profile": {
+        "retrieval": 0.2184,
+        "generation": 0.7509,
+        "verification": 0.0
+      },
+      "expected_answer": "in Northern Florida",
+      "expected_hops": [
+        "Ocala",
+        "in Northern Florida"
+      ],
+      "expected_paragraphs": [
+        1,
+        5
+      ],
+      "support_rank": [
+        1,
+        4
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.5
+    }
+  ]
+}

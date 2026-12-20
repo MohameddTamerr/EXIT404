@@ -1,0 +1,1677 @@
+{
+  "configuration": {
+    "method": "rewrite",
+    "group": "dev",
+    "seed": 404,
+    "k": 5,
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "retrieval": "dense",
+    "answer_model": "google/flan-t5-small",
+    "prompt": "Answer the question using only the context. Give a short, direct answer. If unknown, say unknown.\nContext: {content}\nQuestion: {question}\nAnswer:",
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 40,
+      "max_length": 512
+    },
+    "cpu_threads": 2,
+    "options": {
+      "rewrite": true
+    }
+  },
+  "summary": {
+    "total": 24,
+    "counts": {
+      "hop_1_em": 11,
+      "hop_2_em": 4,
+      "final_em": 5,
+      "legacy_final_em": 4,
+      "correct_chain": 2,
+      "hop_1_evidence": 22,
+      "hop_2_evidence": 20,
+      "complete_evidence": 20,
+      "completion": 24
+    },
+    "answered_correct": 5,
+    "token_f1": 0.2475,
+    "mean_seconds": 0.531,
+    "median_seconds": 0.47,
+    "mean_retrieval_calls": 2,
+    "support_mrr": 0.6892,
+    "sampled_peak_rss_mib": 1755,
+    "setup_seconds": 0.092
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__460946_294723",
+      "question": "Who is the spouse of the Green performer?",
+      "answer": "Steve Hillage",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the performer of Green?",
+          "answer": "Joni Mitchell",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__460946_294723/11",
+            "musique/dev/2hop__460946_294723/12",
+            "musique/dev/2hop__460946_294723/10",
+            "musique/dev/2hop__460946_294723/0",
+            "musique/dev/2hop__460946_294723/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__460946_294723/11"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the spouse of Joni Mitchell?",
+          "answer": "Steve Hillage",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__460946_294723/11",
+            "musique/dev/2hop__460946_294723/1",
+            "musique/dev/2hop__460946_294723/5",
+            "musique/dev/2hop__460946_294723/19",
+            "musique/dev/2hop__460946_294723/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__460946_294723/5"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7906,
+      "expected_answer": "Miquette Giraudy",
+      "expected_hops": [
+        "Steve Hillage",
+        "Miquette Giraudy"
+      ],
+      "expected_paragraphs": [
+        10,
+        5
+      ],
+      "support_rank": [
+        3,
+        3
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__252311_366220",
+      "question": "Who founded the company that distributed the film UHF?",
+      "answer": "Clint Black",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who distributed UHF?",
+          "answer": "United States",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__252311_366220/17",
+            "musique/dev/2hop__252311_366220/14",
+            "musique/dev/2hop__252311_366220/19",
+            "musique/dev/2hop__252311_366220/2",
+            "musique/dev/2hop__252311_366220/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__252311_366220/17"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Who founded United States?",
+          "answer": "Clint Black",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__252311_366220/16",
+            "musique/dev/2hop__252311_366220/18",
+            "musique/dev/2hop__252311_366220/2",
+            "musique/dev/2hop__252311_366220/9",
+            "musique/dev/2hop__252311_366220/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__252311_366220/16"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.3306,
+      "expected_answer": "Mike Medavoy",
+      "expected_hops": [
+        "Orion Pictures",
+        "Mike Medavoy"
+      ],
+      "expected_paragraphs": [
+        10,
+        6
+      ],
+      "support_rank": [
+        null,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__701895_752697",
+      "question": "What administrative territorial entity is the owner of Ciudad Deportiva located?",
+      "answer": "Ciudad Deportiva",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who owned Ciudad Deportiva?",
+          "answer": "Tecolotes de Nuevo Laredo Mexican Baseball League team",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__701895_752697/11",
+            "musique/dev/2hop__701895_752697/16_chunk_0",
+            "musique/dev/2hop__701895_752697/9",
+            "musique/dev/2hop__701895_752697/16_chunk_1",
+            "musique/dev/2hop__701895_752697/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__701895_752697/11"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the located in the administrative territorial entity of Tecolotes de Nuevo Laredo Mexican Baseball League team?",
+          "answer": "Ciudad Deportiva",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__701895_752697/11",
+            "musique/dev/2hop__701895_752697/3",
+            "musique/dev/2hop__701895_752697/8",
+            "musique/dev/2hop__701895_752697/9",
+            "musique/dev/2hop__701895_752697/16_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__701895_752697/11"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.7621,
+      "expected_answer": "Tamaulipas",
+      "expected_hops": [
+        "Nuevo Laredo",
+        "Tamaulipas"
+      ],
+      "expected_paragraphs": [
+        11,
+        3
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__259228_793698",
+      "question": "Where is Ulrich Walter's employer headquartered?",
+      "answer": "GE Building",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the employer of Ulrich Walter?",
+          "answer": "American architect",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__259228_793698/19",
+            "musique/dev/2hop__259228_793698/18",
+            "musique/dev/2hop__259228_793698/17",
+            "musique/dev/2hop__259228_793698/14",
+            "musique/dev/2hop__259228_793698/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__259228_793698/19"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the headquarters location of American architect?",
+          "answer": "GE Building",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__259228_793698/10",
+            "musique/dev/2hop__259228_793698/18",
+            "musique/dev/2hop__259228_793698/6",
+            "musique/dev/2hop__259228_793698/19",
+            "musique/dev/2hop__259228_793698/0"
+          ],
+          "sources": [
+            "musique/dev/2hop__259228_793698/10"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.3326,
+      "expected_answer": "Cologne",
+      "expected_hops": [
+        "German Aerospace Center",
+        "Cologne"
+      ],
+      "expected_paragraphs": [
+        14,
+        11
+      ],
+      "support_rank": [
+        4,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__481349_302087",
+      "question": "Which company owns the manufacturer of Learjet 60?",
+      "answer": "Aerojet Rocketdyne",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the manufacturer of Learjet 60?",
+          "answer": "Bombardier Aerospace",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__481349_302087/10",
+            "musique/dev/2hop__481349_302087/14",
+            "musique/dev/2hop__481349_302087/2",
+            "musique/dev/2hop__481349_302087/5",
+            "musique/dev/2hop__481349_302087/9"
+          ],
+          "sources": [
+            "musique/dev/2hop__481349_302087/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Who owned Bombardier Aerospace?",
+          "answer": "Aerojet Rocketdyne",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__481349_302087/14",
+            "musique/dev/2hop__481349_302087/5",
+            "musique/dev/2hop__481349_302087/10",
+            "musique/dev/2hop__481349_302087/4",
+            "musique/dev/2hop__481349_302087/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__481349_302087/14"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.5293,
+      "expected_answer": "Bombardier Inc.",
+      "expected_hops": [
+        "Bombardier Aerospace",
+        "Bombardier Inc."
+      ],
+      "expected_paragraphs": [
+        10,
+        5
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__697790_864352",
+      "question": "Who is the child of Caroline LeRoy's spouse?",
+      "answer": "Fletcher Webster",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the spouse of Caroline LeRoy?",
+          "answer": "Daniel Webster",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__697790_864352/10",
+            "musique/dev/2hop__697790_864352/4",
+            "musique/dev/2hop__697790_864352/5",
+            "musique/dev/2hop__697790_864352/3",
+            "musique/dev/2hop__697790_864352/16"
+          ],
+          "sources": [
+            "musique/dev/2hop__697790_864352/10"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the child of Daniel Webster?",
+          "answer": "Fletcher Webster",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__697790_864352/0",
+            "musique/dev/2hop__697790_864352/10",
+            "musique/dev/2hop__697790_864352/3",
+            "musique/dev/2hop__697790_864352/15",
+            "musique/dev/2hop__697790_864352/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__697790_864352/0"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4656,
+      "expected_answer": "Fletcher Webster",
+      "expected_hops": [
+        "Daniel Webster",
+        "Fletcher Webster"
+      ],
+      "expected_paragraphs": [
+        10,
+        0
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__207476_625987",
+      "question": "Who is the grandmother of Philippe, Duke of Orléans?",
+      "answer": "Marie Amalie of Bourbon-Sicilies",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the father of Philippe, Duke of Orléans?",
+          "answer": "François-Ferdinand-Philippe-Louis-Marie d'Orléans",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__207476_625987/11",
+            "musique/dev/2hop__207476_625987/8",
+            "musique/dev/2hop__207476_625987/17",
+            "musique/dev/2hop__207476_625987/16_chunk_0",
+            "musique/dev/2hop__207476_625987/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__207476_625987/11"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the mother of François-Ferdinand-Philippe-Louis-Marie d'Orléans of France?",
+          "answer": "Marie Amalie of Bourbon-Sicilies",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__207476_625987/11",
+            "musique/dev/2hop__207476_625987/17",
+            "musique/dev/2hop__207476_625987/8",
+            "musique/dev/2hop__207476_625987/14",
+            "musique/dev/2hop__207476_625987/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__207476_625987/11"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 1.0116,
+      "expected_answer": "Marie de' Medici",
+      "expected_hops": [
+        "Louis XIII",
+        "Marie de' Medici"
+      ],
+      "expected_paragraphs": [
+        8,
+        14
+      ],
+      "support_rank": [
+        2,
+        4
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.2857142857142857
+    },
+    {
+      "question_id": "2hop__390947_232243",
+      "question": "What is the goal of the group that European Movement Germany is a member of?",
+      "answer": "European Movement",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the member of of European Movement Germany?",
+          "answer": "Bernd Hüttemann",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390947_232243/17",
+            "musique/dev/2hop__390947_232243/4",
+            "musique/dev/2hop__390947_232243/2",
+            "musique/dev/2hop__390947_232243/16",
+            "musique/dev/2hop__390947_232243/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__390947_232243/4"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the movement of Bernd Hüttemann?",
+          "answer": "European Movement",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390947_232243/4",
+            "musique/dev/2hop__390947_232243/1",
+            "musique/dev/2hop__390947_232243/7",
+            "musique/dev/2hop__390947_232243/15",
+            "musique/dev/2hop__390947_232243/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__390947_232243/4"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.5345,
+      "expected_answer": "European integration",
+      "expected_hops": [
+        "European Movement International",
+        "European integration"
+      ],
+      "expected_paragraphs": [
+        4,
+        17
+      ],
+      "support_rank": [
+        2,
+        null
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.5
+    },
+    {
+      "question_id": "2hop__354635_174222",
+      "question": "What company succeeded the owner of Empire Sports Network?",
+      "answer": "Empire Sports Network",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Who owned Empire Sports Network?",
+          "answer": "Adelphia Communications Corporation",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__354635_174222/2",
+            "musique/dev/2hop__354635_174222/5",
+            "musique/dev/2hop__354635_174222/7",
+            "musique/dev/2hop__354635_174222/11",
+            "musique/dev/2hop__354635_174222/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__354635_174222/2"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the followed by of Adelphia Communications Corporation?",
+          "answer": "Empire Sports Network",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__354635_174222/2",
+            "musique/dev/2hop__354635_174222/16",
+            "musique/dev/2hop__354635_174222/7",
+            "musique/dev/2hop__354635_174222/5",
+            "musique/dev/2hop__354635_174222/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__354635_174222/2"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4129,
+      "expected_answer": "Time Warner Cable",
+      "expected_hops": [
+        "Adelphia Communications Corporation",
+        "Time Warner Cable"
+      ],
+      "expected_paragraphs": [
+        2,
+        16
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__635187_861533",
+      "question": "What province shares a border with the province where Lago District is located?",
+      "answer": "Lake Niassa Reserve",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the located in the administrative territorial entity of Lago District?",
+          "answer": "Niassa Province",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__635187_861533/16",
+            "musique/dev/2hop__635187_861533/10",
+            "musique/dev/2hop__635187_861533/17",
+            "musique/dev/2hop__635187_861533/12",
+            "musique/dev/2hop__635187_861533/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__635187_861533/16"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the shares border with of Niassa Province?",
+          "answer": "Lake Niassa Reserve",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__635187_861533/0",
+            "musique/dev/2hop__635187_861533/16",
+            "musique/dev/2hop__635187_861533/17",
+            "musique/dev/2hop__635187_861533/15",
+            "musique/dev/2hop__635187_861533/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__635187_861533/0"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.576,
+      "expected_answer": "Cabo Delgado Province",
+      "expected_hops": [
+        "Niassa Province",
+        "Cabo Delgado Province"
+      ],
+      "expected_paragraphs": [
+        16,
+        0
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__166824_185403",
+      "question": "What league does the team that plays in Stadio Ciro Vigorito play for?",
+      "answer": "Stadio Leonardo Garilli",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the occupant of Stadio Ciro Vigorito?",
+          "answer": "Benevento Calcio",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__166824_185403/11",
+            "musique/dev/2hop__166824_185403/10",
+            "musique/dev/2hop__166824_185403/6",
+            "musique/dev/2hop__166824_185403/4",
+            "musique/dev/2hop__166824_185403/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__166824_185403/11"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the league of Benevento Calcio?",
+          "answer": "Stadio Leonardo Garilli",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__166824_185403/11",
+            "musique/dev/2hop__166824_185403/1",
+            "musique/dev/2hop__166824_185403/13",
+            "musique/dev/2hop__166824_185403/19",
+            "musique/dev/2hop__166824_185403/10"
+          ],
+          "sources": [
+            "musique/dev/2hop__166824_185403/1"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.6806,
+      "expected_answer": "Lega Pro Prima Divisione",
+      "expected_hops": [
+        "Benevento Calcio",
+        "Lega Pro Prima Divisione"
+      ],
+      "expected_paragraphs": [
+        11,
+        13
+      ],
+      "support_rank": [
+        1,
+        3
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__698577_851686",
+      "question": "What is a notable work written by the author of The Timothy files?",
+      "answer": "The Timothy Files",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the author of The Timothy Files?",
+          "answer": "Lawrence Sanders",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__698577_851686/3",
+            "musique/dev/2hop__698577_851686/0",
+            "musique/dev/2hop__698577_851686/18",
+            "musique/dev/2hop__698577_851686/9",
+            "musique/dev/2hop__698577_851686/11_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__698577_851686/3"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the notable work of Lawrence Sanders?",
+          "answer": "The Timothy Files",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__698577_851686/3",
+            "musique/dev/2hop__698577_851686/15",
+            "musique/dev/2hop__698577_851686/8",
+            "musique/dev/2hop__698577_851686/0",
+            "musique/dev/2hop__698577_851686/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__698577_851686/3"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4155,
+      "expected_answer": "Anderson Tapes",
+      "expected_hops": [
+        "Lawrence Sanders",
+        "Anderson Tapes"
+      ],
+      "expected_paragraphs": [
+        3,
+        15
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__362107_652514",
+      "question": "In which borough was Callum McManaman born?",
+      "answer": "Metropolitan Borough of Knowsley",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the place of birth of Callum McManaman?",
+          "answer": "Whiston, Merseyside",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__362107_652514/17",
+            "musique/dev/2hop__362107_652514/8",
+            "musique/dev/2hop__362107_652514/4",
+            "musique/dev/2hop__362107_652514/18",
+            "musique/dev/2hop__362107_652514/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__362107_652514/17"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the located in the administrative territorial entity of Whiston, Merseyside?",
+          "answer": "Metropolitan Borough of Knowsley",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__362107_652514/18",
+            "musique/dev/2hop__362107_652514/16",
+            "musique/dev/2hop__362107_652514/19",
+            "musique/dev/2hop__362107_652514/12_chunk_0",
+            "musique/dev/2hop__362107_652514/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__362107_652514/18"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.5294,
+      "expected_answer": "Knowsley",
+      "expected_hops": [
+        "Whiston",
+        "Knowsley"
+      ],
+      "expected_paragraphs": [
+        17,
+        18
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__402530_774333",
+      "question": "What other county does the county where Imperial is located share a border with?",
+      "answer": "Fort Lancaster",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the located in the administrative territorial entity of Imperial?",
+          "answer": "Pecos County",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__402530_774333/17",
+            "musique/dev/2hop__402530_774333/1_chunk_0",
+            "musique/dev/2hop__402530_774333/7",
+            "musique/dev/2hop__402530_774333/13",
+            "musique/dev/2hop__402530_774333/18_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__402530_774333/17"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the shares border with of Pecos County?",
+          "answer": "Fort Lancaster",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__402530_774333/12",
+            "musique/dev/2hop__402530_774333/2",
+            "musique/dev/2hop__402530_774333/15",
+            "musique/dev/2hop__402530_774333/8",
+            "musique/dev/2hop__402530_774333/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__402530_774333/12"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.3745,
+      "expected_answer": "Crockett County",
+      "expected_hops": [
+        "Pecos County",
+        "Crockett County"
+      ],
+      "expected_paragraphs": [
+        17,
+        12
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__195917_575657",
+      "question": "In what county is William W. Blair's birthplace located?",
+      "answer": "Rochester Metropolitan Statistical Area",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the place of birth of William W. Blair?",
+          "answer": "Holley, New York",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__195917_575657/15",
+            "musique/dev/2hop__195917_575657/13",
+            "musique/dev/2hop__195917_575657/8",
+            "musique/dev/2hop__195917_575657/2",
+            "musique/dev/2hop__195917_575657/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__195917_575657/15"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the located in the administrative territorial entity of Holley, New York?",
+          "answer": "Rochester Metropolitan Statistical Area",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__195917_575657/17",
+            "musique/dev/2hop__195917_575657/2",
+            "musique/dev/2hop__195917_575657/0_chunk_1",
+            "musique/dev/2hop__195917_575657/14",
+            "musique/dev/2hop__195917_575657/5_chunk_0"
+          ],
+          "sources": [
+            "musique/dev/2hop__195917_575657/17"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4467,
+      "expected_answer": "Orleans County",
+      "expected_hops": [
+        "Holley",
+        "Orleans County"
+      ],
+      "expected_paragraphs": [
+        15,
+        17
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__683835_709167",
+      "question": "What award did the author of The Red Tree receive?",
+      "answer": "First Prize for his Piano Quartet",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the author of The Red Tree?",
+          "answer": "Shaun Tan",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__683835_709167/13",
+            "musique/dev/2hop__683835_709167/12",
+            "musique/dev/2hop__683835_709167/0",
+            "musique/dev/2hop__683835_709167/15",
+            "musique/dev/2hop__683835_709167/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__683835_709167/13"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the award received of Shaun Tan?",
+          "answer": "First Prize for his Piano Quartet",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__683835_709167/9",
+            "musique/dev/2hop__683835_709167/0",
+            "musique/dev/2hop__683835_709167/13",
+            "musique/dev/2hop__683835_709167/16",
+            "musique/dev/2hop__683835_709167/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__683835_709167/9"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4332,
+      "expected_answer": "Academy Award for Best Animated Short Film",
+      "expected_hops": [
+        "Shaun Tan",
+        "Academy Award for Best Animated Short Film"
+      ],
+      "expected_paragraphs": [
+        13,
+        4
+      ],
+      "support_rank": [
+        1,
+        null
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": false,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.15384615384615385
+    },
+    {
+      "question_id": "2hop__197470_271394",
+      "question": "Where was Tyler MacDuff's child educated?",
+      "answer": "Blair High School",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the child of Tyler MacDuff?",
+          "answer": "Brandon R. MacDuff",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__197470_271394/8",
+            "musique/dev/2hop__197470_271394/15",
+            "musique/dev/2hop__197470_271394/14",
+            "musique/dev/2hop__197470_271394/12",
+            "musique/dev/2hop__197470_271394/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__197470_271394/8"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the educated at of Brandon R. MacDuff?",
+          "answer": "Blair High School",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__197470_271394/8",
+            "musique/dev/2hop__197470_271394/14",
+            "musique/dev/2hop__197470_271394/19",
+            "musique/dev/2hop__197470_271394/17",
+            "musique/dev/2hop__197470_271394/12"
+          ],
+          "sources": [
+            "musique/dev/2hop__197470_271394/8"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4122,
+      "expected_answer": "Blair High School",
+      "expected_hops": [
+        "Dana MacDuff",
+        "Blair High School"
+      ],
+      "expected_paragraphs": [
+        14,
+        8
+      ],
+      "support_rank": [
+        3,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__458131_174974",
+      "question": "Who is the spouse of the Rabbit Hole's producer?",
+      "answer": "Aaron Eckhart",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the producer of Rabbit Hole?",
+          "answer": "Nicole Kidman",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__458131_174974/9",
+            "musique/dev/2hop__458131_174974/7",
+            "musique/dev/2hop__458131_174974/15",
+            "musique/dev/2hop__458131_174974/6",
+            "musique/dev/2hop__458131_174974/2"
+          ],
+          "sources": [
+            "musique/dev/2hop__458131_174974/9"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the spouse of Nicole Kidman?",
+          "answer": "Aaron Eckhart",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__458131_174974/9",
+            "musique/dev/2hop__458131_174974/3",
+            "musique/dev/2hop__458131_174974/13",
+            "musique/dev/2hop__458131_174974/10",
+            "musique/dev/2hop__458131_174974/7"
+          ],
+          "sources": [
+            "musique/dev/2hop__458131_174974/9"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4737,
+      "expected_answer": "Keith Urban",
+      "expected_hops": [
+        "Nicole Kidman",
+        "Keith Urban"
+      ],
+      "expected_paragraphs": [
+        9,
+        3
+      ],
+      "support_rank": [
+        1,
+        2
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__299142_347613",
+      "question": "Who is the child of Sigrid Eskilsdotter's child?",
+      "answer": "Martha",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the child of Sigrid Eskilsdotter?",
+          "answer": "Svante Stensson Sture",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__299142_347613/15",
+            "musique/dev/2hop__299142_347613/4",
+            "musique/dev/2hop__299142_347613/7",
+            "musique/dev/2hop__299142_347613/18",
+            "musique/dev/2hop__299142_347613/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__299142_347613/4"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the child of Svante Stensson Sture?",
+          "answer": "Martha",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__299142_347613/4",
+            "musique/dev/2hop__299142_347613/15",
+            "musique/dev/2hop__299142_347613/7",
+            "musique/dev/2hop__299142_347613/1",
+            "musique/dev/2hop__299142_347613/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__299142_347613/4"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.8734,
+      "expected_answer": "Svante Stensson Sture",
+      "expected_hops": [
+        "Christina Gyllenstierna",
+        "Svante Stensson Sture"
+      ],
+      "expected_paragraphs": [
+        15,
+        4
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__528263_865831",
+      "question": "In which county is Kimbrough Memorial Stadium located?",
+      "answer": "Randall County",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the located in the administrative territorial entity of Kimbrough Memorial Stadium?",
+          "answer": "Canyon, Texas",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__528263_865831/4",
+            "musique/dev/2hop__528263_865831/11",
+            "musique/dev/2hop__528263_865831/6",
+            "musique/dev/2hop__528263_865831/17",
+            "musique/dev/2hop__528263_865831/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__528263_865831/4"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "What is the located in the administrative territorial entity of Canyon, Texas?",
+          "answer": "Randall County",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__528263_865831/16",
+            "musique/dev/2hop__528263_865831/4",
+            "musique/dev/2hop__528263_865831/15",
+            "musique/dev/2hop__528263_865831/14_chunk_0",
+            "musique/dev/2hop__528263_865831/3"
+          ],
+          "sources": [
+            "musique/dev/2hop__528263_865831/16"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4115,
+      "expected_answer": "Randall County",
+      "expected_hops": [
+        "Canyon",
+        "Randall County"
+      ],
+      "expected_paragraphs": [
+        4,
+        16
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__160292_23241",
+      "question": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+      "answer": "49.3",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What religion are most of the workers?",
+          "answer": "Hinduism",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__160292_23241/2",
+            "musique/dev/2hop__160292_23241/11",
+            "musique/dev/2hop__160292_23241/10_chunk_1",
+            "musique/dev/2hop__160292_23241/12",
+            "musique/dev/2hop__160292_23241/14"
+          ],
+          "sources": [
+            "musique/dev/2hop__160292_23241/2"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "According to Pew, in 2010, what percent of Nigeria's population was Hinduism ?",
+          "answer": "49.3",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__160292_23241/15",
+            "musique/dev/2hop__160292_23241/8",
+            "musique/dev/2hop__160292_23241/2",
+            "musique/dev/2hop__160292_23241/19",
+            "musique/dev/2hop__160292_23241/1"
+          ],
+          "sources": [
+            "musique/dev/2hop__160292_23241/15"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4977,
+      "expected_answer": "48.8 percent",
+      "expected_hops": [
+        "Muslim",
+        "48.8 percent"
+      ],
+      "expected_paragraphs": [
+        5,
+        15
+      ],
+      "support_rank": [
+        null,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": false,
+        "hop_2_evidence": true,
+        "complete_evidence": false,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__646573_83769",
+      "question": "Who did the creator of Push, Nevada play in Dazed and Confused?",
+      "answer": "Sabrina",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What is the creator of Push, Nevada?",
+          "answer": "American mystery television series",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__646573_83769/16",
+            "musique/dev/2hop__646573_83769/8",
+            "musique/dev/2hop__646573_83769/5",
+            "musique/dev/2hop__646573_83769/9",
+            "musique/dev/2hop__646573_83769/17"
+          ],
+          "sources": [
+            "musique/dev/2hop__646573_83769/16"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who did American mystery television series play in dazed and confused",
+          "answer": "Sabrina",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__646573_83769/18",
+            "musique/dev/2hop__646573_83769/14",
+            "musique/dev/2hop__646573_83769/1",
+            "musique/dev/2hop__646573_83769/4",
+            "musique/dev/2hop__646573_83769/15"
+          ],
+          "sources": [
+            "musique/dev/2hop__646573_83769/18"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4425,
+      "expected_answer": "Fred O'Bannion",
+      "expected_hops": [
+        "Ben Affleck",
+        "Fred O'Bannion"
+      ],
+      "expected_paragraphs": [
+        8,
+        4
+      ],
+      "support_rank": [
+        2,
+        4
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    },
+    {
+      "question_id": "2hop__10515_21567",
+      "question": "Who introduced a system of musical notation in the 14th century that is used in the area where most of the invasion of the eastern Roman Empire took place?",
+      "answer": "John Kukuzelis",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "Where did most of the invasion in the Eastern Roman Empire take place?",
+          "answer": "Balkans",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__10515_21567/15_chunk_0",
+            "musique/dev/2hop__10515_21567/17",
+            "musique/dev/2hop__10515_21567/9",
+            "musique/dev/2hop__10515_21567/3_chunk_1",
+            "musique/dev/2hop__10515_21567/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__10515_21567/15_chunk_0"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "Who introduced a system of musical notation used in the Balkans in the 14th century?",
+          "answer": "John Kukuzelis",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__10515_21567/1",
+            "musique/dev/2hop__10515_21567/12",
+            "musique/dev/2hop__10515_21567/0_chunk_0",
+            "musique/dev/2hop__10515_21567/6",
+            "musique/dev/2hop__10515_21567/4"
+          ],
+          "sources": [
+            "musique/dev/2hop__10515_21567/1"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.5882,
+      "expected_answer": "John Kukuzelis",
+      "expected_hops": [
+        "the Balkans",
+        "John Kukuzelis"
+      ],
+      "expected_paragraphs": [
+        15,
+        1
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": true,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__80_59409",
+      "question": "Who was the artist who did a duet with Beyonce in the single \"Deja Vu\" talking about in the song \"Cry\"?",
+      "answer": "Bill Maher",
+      "status": "answered",
+      "hops": [
+        {
+          "question": "What artist did Beyonce duet with in the single, \"Deja Vu''?",
+          "answer": "Jay Z",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__80_59409/11",
+            "musique/dev/2hop__80_59409/10",
+            "musique/dev/2hop__80_59409/2",
+            "musique/dev/2hop__80_59409/3",
+            "musique/dev/2hop__80_59409/8"
+          ],
+          "sources": [
+            "musique/dev/2hop__80_59409/11"
+          ],
+          "confidence": null
+        },
+        {
+          "question": "who was Jay Z talking about in song cry",
+          "answer": "Bill Maher",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__80_59409/10",
+            "musique/dev/2hop__80_59409/4",
+            "musique/dev/2hop__80_59409/7",
+            "musique/dev/2hop__80_59409/18",
+            "musique/dev/2hop__80_59409/19"
+          ],
+          "sources": [
+            "musique/dev/2hop__80_59409/10"
+          ],
+          "confidence": null
+        }
+      ],
+      "alternatives": [],
+      "retrieval_calls": 2,
+      "seconds": 0.4133,
+      "expected_answer": "three different relationships he had in the past",
+      "expected_hops": [
+        "Jay Z",
+        "three different relationships he had in the past"
+      ],
+      "expected_paragraphs": [
+        11,
+        10
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": true,
+        "hop_2_em": false,
+        "final_em": false,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 0.0
+    }
+  ]
+}

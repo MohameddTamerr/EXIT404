@@ -13,19 +13,19 @@ client = TestClient(app)
 API = "/api/first-person/session"
 
 MULTI_HOP = (
-    "How are M. Vance's birth record, the Vespera archive box, and the vault sequence rule connected? "
-    "Explain the reasoning step by step, cite all relevant evidence, but do not reveal the final code."
+    "How do the pinned note and archive box connect to the room 001 safe? "
+    "Explain the reasoning step by step and cite all relevant evidence."
 )
 COMPARISON = (
-    "Which of the documents I opened are relevant to the vault puzzle, and which are unrelated? "
-    "Explain why without revealing the solution."
+    "Which of the opened documents are relevant to the safe clues, and which is unrelated? "
+    "Explain why."
 )
 THREE_CLUE_WALKTHROUGH = (
-    "Explain how these three documents connect. What does each document contribute to the puzzle? "
-    "Do not calculate or reveal the final code."
+    "Explain how these two documents connect. What does each document contribute to the safe clues? "
+    "Explain the clues without solving the safe."
 )
-ARCHIVE_REQUIRED = {"001-E1", "001-E2", "001-E4"}
-ARCHIVE_DISTRACTORS = {"001-E5", "001-E6"}
+ARCHIVE_REQUIRED = {"001-E1", "001-E2"}
+ARCHIVE_DISTRACTORS = {"001-E4"}
 
 
 def start():
@@ -46,8 +46,11 @@ def ask(path, room_id, question, mode="local_rag", **extra):
 
 
 def open_archive(path):
-    for object_id in ("e1", "e2", "e4", "e5", "e6"):
+    for object_id in ("e1", "e4"):
         assert act(path, "001", "inspect", object_id).json()["success"]
+    search = act(path, "001", "inspect", "e2").json()
+    assert search["success"] and search["archive_search"]
+    assert act(path, "001", "search_archive", "e2", "audio").json()["success"]
 
 
 def assert_archive_answer(payload, question):
@@ -58,11 +61,11 @@ def assert_archive_answer(payload, question):
     assert payload["cited"] == payload["player_trace"]["contributing_sources"]
     retrieved = {d["id"] for d in payload["player_trace"]["retrieved_sources"]}
     assert ARCHIVE_REQUIRED <= retrieved <= ARCHIVE_REQUIRED | ARCHIVE_DISTRACTORS
-    assert "vance" in answer and "vespera" in answer
-    assert "month" in answer and "slot" in answer
+    assert "note" in answer and "tape" in answer
+    assert "date" in answer or "digits" in answer
     if question == COMPARISON:
         assert set(payload["cited"]) == retrieved == ARCHIVE_REQUIRED | ARCHIVE_DISTRACTORS
-        assert ("hvac" in answer or "dehumidifier" in answer) and "helios" in answer
+        assert "exit latch" in answer
         assert any(term in answer for term in ("unrelated", "irrelevant", "does not", "do not", "distractor"))
     code = load_solutions()["001"]["objects"]["e3"]
     if code in answer:
@@ -83,8 +86,11 @@ def start_legacy_room(room_number):
     solutions = load_solutions()
     for number in range(1, room_number):
         room_id = f"{number:03}"
-        for object_id in catalog[room_id]["code"]["from"]:
-            assert act(path, room_id, "inspect", object_id).json()["success"]
+        if room_id == "001":
+            open_archive(path)
+        else:
+            for object_id in catalog[room_id]["code"]["from"]:
+                assert act(path, room_id, "inspect", object_id).json()["success"]
         assert act(path, room_id, catalog[room_id]["puzzleType"], "e3", solutions[room_id]["objects"]["e3"]).json()["success"]
         assert act(path, room_id, "advance").json()["state"]["room"]["id"] == f"{number + 1:03}"
     return path
@@ -92,29 +98,29 @@ def start_legacy_room(room_number):
 
 def test_cold_storage_comparison_explains_rules_with_player_visible_sources():
     path = start_legacy_room(2)
-    for object_id in ("e1", "e2", "e4", "e5", "e6"):
+    for object_id in ("e1", "e2"):
         assert act(path, "002", "inspect", object_id).json()["success"]
-    payload = ask(path, "002", "How should I compare the opened audit records with the pump rule without revealing the answer?").json()
+    payload = ask(path, "002", "How do the pump log and sealing docket connect? Explain step by step.").json()
     answer = payload["answer"].lower()
     assert payload["evaluation_result"]["is_sufficient"]
-    assert "002-E1" in payload["cited"]
-    assert set(payload["cited"]) <= {"002-E1", "002-E2", "002-E4", "002-E5", "002-E6"}
-    assert "pressure" in answer and "lot" in answer
-    direct = ask(path, "002", "Which record should I select?").json()
+    assert set(payload["cited"]) == {"002-E1", "002-E2"}
+    assert "[solution withheld]" in answer and "docket" in answer
+    direct = ask(path, "002", "What is the code for the locker?").json()
     assert direct["player_trace"]["status"] == "spoiler_blocked"
 
 
 def test_reading_room_timeline_guidance_does_not_submit_the_order():
     path = start_legacy_room(3)
-    for object_id in ("e1", "e2", "e4", "e5", "e6"):
+    for object_id in ("e1", "e2"):
         assert act(path, "003", "inspect", object_id).json()["success"]
-    question = "Which documents are relevant to reconstructing the timeline, and which are unrelated? Do not reveal the final sequence."
+    question = "How do these two documents connect, the book and borrower's card? Explain the time clue."
     payload = ask(path, "003", question).json()
-    assert payload["player_trace"]["status"] == "grounded"
-    assert set(payload["cited"]) == {f"003-E{i}" for i in (1, 2, 4, 5, 6)}
-    assert "polishing" in payload["answer"].lower()
-    assert "folio" in payload["answer"].lower()
-    direct = ask(path, "003", "Give me the final order.").json()
+    assert payload["player_trace"]["status"] == "spoiler_blocked"
+    assert payload["redacted"]
+    assert "1120" not in payload["answer"]
+    assert set(payload["cited"]) == {"003-E1", "003-E2"}
+    assert "[solution withheld]" in payload["answer"]
+    direct = ask(path, "003", "What is the code for the lock box?").json()
     assert direct["player_trace"]["status"] == "spoiler_blocked"
 
 
@@ -156,7 +162,9 @@ def test_single_room_launch_preserves_same_room_evidence_without_changing_campai
         })
         assert response.json()["success"]
 
+    legacy_action("001", "", action="enter_room")
     legacy_action("001", "e1")
+    legacy_action("002", "", action="enter_room")
     legacy_action("002", "e2")
     legacy_action("002", "e3", console, solution)
     launch = {"room_id": "002", "legacy_session_id": legacy_id}
@@ -171,14 +179,14 @@ def test_single_room_launch_preserves_same_room_evidence_without_changing_campai
     assert act(path, "003", "inspect", "e1").status_code == 409
     assert not act(path, "002", "advance").json()["success"]
 
-    assert act(path, "002", "inspect", "e5").json()["success"]
+    assert act(path, "002", "inspect", "e1").json()["success"]
     legacy_action("002", "e1")
     resumed = client.post(API, json={**launch, "resume_session_id": room["session_id"]}).json()
     assert resumed["session_id"] == room["session_id"]
-    assert resumed["opened_ids"] == ["e1", "e2", "e5"]
+    assert resumed["opened_ids"] == ["e1", "e2"]
     other = client.post(API, json={"room_id": "003", "resume_session_id": room["session_id"]}).json()
     assert other["session_id"] != room["session_id"] and other["opened_ids"] == []
-    assert client.post(API, json={"room_id": "004"}).status_code == 422
+    assert client.post(API, json={"room_id": "004"}).json()["room"]["id"] == "004"
 
     for object_id in case["code"]["from"]:
         assert act(path, "002", "inspect", object_id).json()["success"]
@@ -283,6 +291,7 @@ def test_live_model_accepts_grounded_paraphrases_for_original_questions(monkeypa
     assert_archive_answer(payload, question)
     assert payload["mode"] == "live_api"
     assert payload["player_trace"]["status"] == "grounded"
+    assert not payload["redacted"]
     assert not payload["player_trace"]["fallback"]
     assert len(model.calls) == 1
     sent_question, _, guide, retry = model.calls[0]
@@ -296,12 +305,11 @@ def test_live_model_accepts_grounded_paraphrases_for_original_questions(monkeypa
 def test_three_clue_walkthrough_with_coordinated_negation_reaches_live_model(monkeypatch):
     model = install_live_model(monkeypatch, accepted_guide, ARCHIVE_REQUIRED)
     path, _ = start()
-    for object_id in ("e1", "e2", "e4"):
-        assert act(path, "001", "inspect", object_id).json()["success"]
+    open_archive(path)
 
     payload = ask(path, "001", THREE_CLUE_WALKTHROUGH, "live_api").json()
     assert_archive_answer(payload, THREE_CLUE_WALKTHROUGH)
-    assert payload["cited"] == ["001-E1", "001-E2", "001-E4"]
+    assert payload["cited"] == ["001-E1", "001-E2"]
     assert payload["player_trace"]["status"] == "grounded"
     assert not payload["player_trace"]["fallback"]
     assert len(model.calls) == 1 and model.calls[0][0] == THREE_CLUE_WALKTHROUGH
@@ -372,22 +380,22 @@ def test_live_comparison_uses_grounded_fallback_after_two_invalid_responses(monk
 def test_live_model_only_gets_opened_sources_and_cannot_forge_a_citation(monkeypatch):
     def reply(documents, _guide, retry):
         contents = {doc["document_id"]: doc["content"] for doc in documents}
-        quote = contents["001-E1"][:75].strip()
-        source = "008-E6" if retry or len(model.calls) > 1 else "001-E1"
+        quote = contents["001-E2"][:75].strip()
+        source = "008-E6" if retry or len(model.calls) > 1 else "001-E2"
         return json.dumps({"focus": "rule", "evidence": [{"id": source, "quote": quote}]})
 
-    model = install_live_model(monkeypatch, reply, {"001-E1"})
+    model = install_live_model(monkeypatch, reply, {"001-E2"})
     path, _ = start()
-    query = "What does the vault sequence rule describe?"
+    query = "Which reel is listed on the archive box?"
     empty = ask(path, "001", query, "live_api").json()
     assert not empty["cited"]
     assert empty["player_trace"]["status"] == "insufficient_evidence"
     assert len(model.calls) == 0
-    act(path, "001", "inspect", "e1")
+    open_archive(path)
     response = ask(path, "001", query, "live_api").json()
     assert response["mode"] == "live_api"
-    assert "[001-E1" in response["answer"]
-    assert response["player_trace"]["contributing_sources"] == response["cited"] == ["001-E1"]
+    assert "[001-E2" in response["answer"]
+    assert response["player_trace"]["contributing_sources"] == response["cited"] == ["001-E2"]
     assert len(model.calls) == 1
 
     direct = ask(path, "001", "What should I enter?", "live_api").json()
@@ -399,7 +407,7 @@ def test_live_model_only_gets_opened_sources_and_cannot_forge_a_citation(monkeyp
     assert response["player_trace"]["fallback"]
     assert response["evaluation_result"]["is_sufficient"]
     assert "008-E6" not in response["answer"]
-    assert response["player_trace"]["contributing_sources"] == response["cited"] == ["001-E1"]
+    assert response["player_trace"]["contributing_sources"] == response["cited"] == ["001-E2"]
 
 
 def test_provider_failure_and_retrieval_failure_are_distinct(monkeypatch):
@@ -409,7 +417,7 @@ def test_provider_failure_and_retrieval_failure_are_distinct(monkeypatch):
     model = install_live_model(monkeypatch, provider_unavailable)
     path, _ = start()
     open_archive(path)
-    provider_failure = ask(path, "001", MULTI_HOP, "live_api").json()
+    provider_failure = ask(path, "001", "Which reel is listed on the archive box?", "live_api").json()
     assert provider_failure["player_trace"]["status"] == "provider_failure"
     assert provider_failure["evaluation_result"]["is_sufficient"]
     assert model.calls
@@ -421,6 +429,6 @@ def test_provider_failure_and_retrieval_failure_are_distinct(monkeypatch):
 
     previous_calls = len(model.calls)
     monkeypatch.setattr(RoomMultiQueryRetriever, "retrieve_with_diagnostics", retrieval_unavailable)
-    retrieval_failure = ask(path, "001", MULTI_HOP, "live_api").json()
+    retrieval_failure = ask(path, "001", "Which reel is listed on the archive box?", "live_api").json()
     assert retrieval_failure["player_trace"]["status"] == "retrieval_failed"
     assert len(model.calls) == previous_calls

@@ -1,0 +1,285 @@
+{
+  "configuration": {
+    "method": "nli",
+    "group": "smoke",
+    "k": 5,
+    "seed": 2404,
+    "reader": "google/flan-t5-small",
+    "additional_model": "cross-encoder/nli-deberta-v3-xsmall",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "prompt": "Answer the question using only the context. Give a short, direct answer. If unknown, say unknown.\nContext: {content}\nQuestion: {question}\nAnswer:",
+    "joint_prompt": null,
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 40
+    },
+    "options": {
+      "retrieval": "cross",
+      "reader": "nli"
+    },
+    "utc": "2026-12-18T23:36:16.186783+00:00",
+    "repo_head": "a60b99bd7920912b06fce4834ac1f2618f7b813e",
+    "experimental_source_sha256": "82a518e4da62f9186cdea12eb7dbc5b572b59d630dcf07ec5ca18d6d055c277a"
+  },
+  "summary": {
+    "total": 2,
+    "counts": {
+      "hop_1_em": 0,
+      "hop_2_em": 1,
+      "final_em": 2,
+      "legacy_final_em": 1,
+      "correct_chain": 0,
+      "hop_1_evidence": 2,
+      "hop_2_evidence": 2,
+      "complete_evidence": 2,
+      "completion": 2
+    },
+    "answered_correct": 2,
+    "token_f1": 1.0,
+    "mean_seconds": 2.34,
+    "median_seconds": 2.34,
+    "mean_retrieval_calls": 2,
+    "support_mrr": 1.0,
+    "sampled_peak_rss_mib": 2242,
+    "support_ndcg": 1.0,
+    "profile_mean_seconds": {
+      "retrieval": 0.393,
+      "generation": 1.369,
+      "verification": 0.577
+    }
+  },
+  "predictions": [
+    {
+      "question_id": "2hop__60229_38663",
+      "question": "What was the percentage the Dow Jones fell during the time the first cake mix come out?",
+      "answer": "54.7%",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__60229_38663/19"
+      ],
+      "hops": [
+        {
+          "question": "when did the first cake mix come out",
+          "answer": "December 6, 1956",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__60229_38663/7",
+            "musique/dev/2hop__60229_38663/11",
+            "musique/dev/2hop__60229_38663/8",
+            "musique/dev/2hop__60229_38663/2",
+            "musique/dev/2hop__60229_38663/6"
+          ],
+          "sources": [
+            "musique/dev/2hop__60229_38663/8"
+          ],
+          "confidence": -0.07234931216808037,
+          "candidates": [
+            {
+              "answer": "December 6, 1956",
+              "document": "musique/dev/2hop__60229_38663/8",
+              "score": -0.07234931216808037,
+              "entailment": 0.0019108339911326766
+            }
+          ]
+        },
+        {
+          "question": "What was the percentage the Dow Jones fell in December 6, 1956 ?",
+          "answer": "54.7%",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__60229_38663/19",
+            "musique/dev/2hop__60229_38663/9",
+            "musique/dev/2hop__60229_38663/16",
+            "musique/dev/2hop__60229_38663/10_chunk_0",
+            "musique/dev/2hop__60229_38663/10_chunk_1"
+          ],
+          "sources": [
+            "musique/dev/2hop__60229_38663/19"
+          ],
+          "confidence": -0.16112576470477508,
+          "candidates": [
+            {
+              "answer": "54.7%",
+              "document": "musique/dev/2hop__60229_38663/19",
+              "score": -0.16112576470477508,
+              "entailment": 0.0011909628519788384
+            },
+            {
+              "answer": "15.34%",
+              "document": "musique/dev/2hop__60229_38663/10_chunk_0",
+              "score": -0.6008219972252846,
+              "entailment": 0.003188498318195343
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 2.7588,
+      "retrieval_calls": 2,
+      "profile": {
+        "retrieval": 0.54,
+        "generation": 1.6916,
+        "verification": 0.5272
+      },
+      "expected_answer": "54.7%",
+      "expected_hops": [
+        "During the Great Depression",
+        "54.7%"
+      ],
+      "expected_paragraphs": [
+        7,
+        19
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": true,
+        "final_em": true,
+        "legacy_final_em": true,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    },
+    {
+      "question_id": "2hop__390055_82341",
+      "question": "Where in florida did Rosalie King die?",
+      "answer": "Northern Florida",
+      "status": "answered",
+      "final_sources": [
+        "musique/dev/2hop__390055_82341/5"
+      ],
+      "hops": [
+        {
+          "question": "Rosalie King >> place of death",
+          "answer": "Ocala, Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390055_82341/1",
+            "musique/dev/2hop__390055_82341/16",
+            "musique/dev/2hop__390055_82341/0",
+            "musique/dev/2hop__390055_82341/12",
+            "musique/dev/2hop__390055_82341/18"
+          ],
+          "sources": [
+            "musique/dev/2hop__390055_82341/1"
+          ],
+          "confidence": 0.6477113561239094,
+          "candidates": [
+            {
+              "answer": "Ocala, Florida",
+              "document": "musique/dev/2hop__390055_82341/1",
+              "score": 0.6477113561239094,
+              "entailment": 0.9784599542617798
+            },
+            {
+              "answer": "Celebration",
+              "document": "musique/dev/2hop__390055_82341/18",
+              "score": -0.14252646505832672,
+              "entailment": 0.23585611581802368
+            },
+            {
+              "answer": "Nevele",
+              "document": "musique/dev/2hop__390055_82341/16",
+              "score": -0.4176001209649257,
+              "entailment": 0.0011512540513649583
+            },
+            {
+              "answer": "Ontario",
+              "document": "musique/dev/2hop__390055_82341/12",
+              "score": -2.672929637756897,
+              "entailment": 0.000851859396789223
+            }
+          ]
+        },
+        {
+          "question": "where is Ocala, Florida in the state of florida",
+          "answer": "Northern Florida",
+          "status": "answered",
+          "retrieved": [
+            "musique/dev/2hop__390055_82341/5",
+            "musique/dev/2hop__390055_82341/11",
+            "musique/dev/2hop__390055_82341/10",
+            "musique/dev/2hop__390055_82341/15",
+            "musique/dev/2hop__390055_82341/13"
+          ],
+          "sources": [
+            "musique/dev/2hop__390055_82341/5"
+          ],
+          "confidence": 0.15780428443104028,
+          "candidates": [
+            {
+              "answer": "Northern Florida",
+              "document": "musique/dev/2hop__390055_82341/5",
+              "score": 0.15780428443104028,
+              "entailment": 0.021750176325440407
+            },
+            {
+              "answer": "Miami-Dade County",
+              "document": "musique/dev/2hop__390055_82341/10",
+              "score": -0.22353617995977404,
+              "entailment": 0.04683966934680939
+            },
+            {
+              "answer": "United States",
+              "document": "musique/dev/2hop__390055_82341/11",
+              "score": -0.37493405272252855,
+              "entailment": 0.0018526329658925533
+            },
+            {
+              "answer": "Pinellas County, Florida",
+              "document": "musique/dev/2hop__390055_82341/15",
+              "score": -0.38520438242703675,
+              "entailment": 0.015895118936896324
+            },
+            {
+              "answer": "Pasco County",
+              "document": "musique/dev/2hop__390055_82341/13",
+              "score": -0.7870484954304993,
+              "entailment": 0.012378922663629055
+            }
+          ]
+        }
+      ],
+      "alternatives": [],
+      "seconds": 1.9212,
+      "retrieval_calls": 2,
+      "profile": {
+        "retrieval": 0.2467,
+        "generation": 1.0468,
+        "verification": 0.6277
+      },
+      "expected_answer": "in Northern Florida",
+      "expected_hops": [
+        "Ocala",
+        "in Northern Florida"
+      ],
+      "expected_paragraphs": [
+        1,
+        5
+      ],
+      "support_rank": [
+        1,
+        1
+      ],
+      "scores": {
+        "hop_1_em": false,
+        "hop_2_em": false,
+        "final_em": true,
+        "legacy_final_em": false,
+        "correct_chain": false,
+        "hop_1_evidence": true,
+        "hop_2_evidence": true,
+        "complete_evidence": true,
+        "completion": true
+      },
+      "token_f1": 1.0
+    }
+  ]
+}

@@ -1,67 +1,113 @@
+
 MAX_HOPS = 3
 
 
-def run_reasoning(query, documents):
+def run_reasoning(query, subquestions, retrieve_fn, state):
     evidence = []
-    answer = ""
+    hops = []
 
-    for _ in range(MAX_HOPS):
-        # Find a matching clue
-        matches = [
+    for question in subquestions[:MAX_HOPS]:
+        documents = retrieve_fn(question, state)
+
+        new_documents = [
             doc for doc in documents
-            if query.lower() in doc["content"].lower()
-            and doc["document_id"] not in [
-                clue["document_id"] for clue in evidence
-            ]
+            if doc["document_id"] not in {
+                item["document_id"] for item in evidence
+            }
         ]
 
-        if not matches:
-            break
+        evidence.extend(new_documents)
 
-        clue = matches[0]
-        evidence.append(clue)
-        text = clue["content"]
-
-        ##Follow the next clue
-        if "year of the " in text:
-            query = text.split("year of the ", 1)[1].rstrip(".")
-        elif "was called " in text:
-            query = text.split("was called ", 1)[1].rstrip(".")
-        elif "took place in " in text:
-            answer = text.split("took place in ", 1)[1].rstrip(".")
-            break
-        else:
-            break
+        hops.append({
+            "question": question,
+            "documents": new_documents
+        })
 
     return {
-        "answer": answer,
+        "query": query,
+        "answer": "",
         "evidence": evidence,
-        "hops": len(evidence),
-        "status": "candidate_found" if answer else "insufficient_evidence"
+        "hops": hops,
+        "status": "evidence_collected" if evidence else "insufficient_evidence"
     }
 
 
-##Give hints without revealing the final answer
-def get_hint(result, attempt):
-    clues = result["evidence"]
+def run_sequential_reasoning(query, subquestions, retrieve_fn, answer_fn, state):
+    evidence = []
+    hops = []
+    answers = []
 
-    if result["status"] != "candidate_found" or len(clues) < 3:
+    for question in subquestions[:MAX_HOPS]:
+        for i, answer in enumerate(answers, start=1):
+            question = question.replace(f"#{i}", answer)
+
+        documents = retrieve_fn(question, state)
+        result = answer_fn(question, documents)
+
+        hops.append({
+            "question": question,
+            "documents": documents,
+            "answer": result["answer"],
+            "status": result["status"]
+        })
+
+        for doc in documents:
+            if doc["document_id"] not in {
+                item["document_id"] for item in evidence
+            }:
+                evidence.append(doc)
+
+        if result["status"] != "answered":
+            return {
+                "query": query,
+                "answer": "",
+                "evidence": evidence,
+                "hops": hops,
+                "status": "insufficient_evidence"
+            }
+
+        answers.append(result["answer"])
+
+    return {
+        "query": query,
+        "answer": answers[-1] if answers else "",
+        "evidence": evidence,
+        "hops": hops,
+        "status": "answered" if answers else "insufficient_evidence"
+    }
+
+
+def get_hint(result, attempt):
+    hops = result["hops"]
+
+    if not hops or not result["evidence"]:
         return "No hint available: not enough evidence."
 
-    hints = [
-        clues[0]["content"],
-        clues[1]["content"],
-        "Look for the year mentioned in the final clue."
-    ]
+    level = min(max(attempt, 1), 3)
 
-    level = min(max(attempt, 1), 3) - 1
-    return hints[level]
+    if level == 1:
+        return "Focus on this question: " + hops[0]["question"]
+
+    if level == 2:
+        if len(hops) < 2:
+            return "Review the first reasoning step."
+        return "Next, investigate: " + hops[1]["question"]
+
+    # Show a clue preview only if we can check it against the answer.
+    answer = result.get("answer", "").strip()
+    if answer and hops[0]["documents"]:
+        text = hops[0]["documents"][0]["content"][:120]
+        if answer.lower() not in text.lower():
+            return "Evidence clue: " + text + "..."
+
+    return "Review the evidence from the first reasoning step."
 
 
-##Check if evidence supports the answer
 def validate_answer(answer, evidence):
     if not answer or not evidence:
         return False
 
-    last_clue = evidence[-1]["content"].lower()
-    return last_clue.endswith(f"took place in {answer}.".lower())
+    return any(
+        answer.lower() in doc["content"].lower()
+        for doc in evidence
+    )

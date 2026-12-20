@@ -110,7 +110,16 @@ def load_room_catalog() -> dict[str, dict[str, Any]]:
         return {}
     data = json.loads(ROOMS_JSON_PATH.read_text(encoding="utf-8"))
     rooms = data.get("rooms", []) if isinstance(data, dict) else data
-    return {str(r["id"]): r for r in rooms if isinstance(r, dict) and r.get("id")}
+    catalog = {str(r["id"]): r for r in rooms if isinstance(r, dict) and r.get("id")}
+    # The first three rooms predate the explicit puzzleType field. Their e3
+    # objects are safe consoles, so expose the same action that the game service
+    # already infers. This keeps API consumers and the first-person service on
+    # one schema without changing puzzle behavior.
+    for room in catalog.values():
+        console = next((obj for obj in room.get("objects", []) if obj.get("id") == "e3"), None)
+        if room.get("playable") and console and console.get("kind") == "safe":
+            room.setdefault("puzzleType", "enter_code")
+    return catalog
 
 
 def load_solutions() -> dict[str, dict[str, Any]]:

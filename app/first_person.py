@@ -441,7 +441,7 @@ class FirstPersonService(RoomsService):
             if len(parts) > 1:
                 pattern = r"\b" + r"(?:[\W_]+(?:then[\W_]+)?)".join(map(re.escape, parts)) + r"\b"
             elif answer.isdigit():
-                pattern = r"(?<!\d)" + r"[\s.·-]*".join(answer) + r"(?!\d)"
+                pattern = r"(?<!\d)" + r"[\s.·:-]*".join(answer) + r"(?!\d)"
             else:
                 continue
             text, _ = re.subn(pattern, "[solution withheld]", text, flags=re.IGNORECASE)

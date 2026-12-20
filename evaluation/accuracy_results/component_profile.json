@@ -1,0 +1,233 @@
+{
+  "sample": "first eight development questions",
+  "methods": {
+    "baseline": {
+      "mean_seconds": {
+        "wall": 1.019,
+        "retrieval_without_reranking": 0.063,
+        "reranking": 0,
+        "generation": 0.956,
+        "verification": 0.0
+      },
+      "rows": [
+        {
+          "question_id": "2hop__60229_38663",
+          "wall": 1.667,
+          "retrieval_without_reranking": 0.0661,
+          "reranking": 0,
+          "generation": 1.6008,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__390055_82341",
+          "wall": 0.8244,
+          "retrieval_without_reranking": 0.0687,
+          "reranking": 0,
+          "generation": 0.7556,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__108336_772156",
+          "wall": 0.9237,
+          "retrieval_without_reranking": 0.0668,
+          "reranking": 0,
+          "generation": 0.8567,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__159903_154896",
+          "wall": 0.8059,
+          "retrieval_without_reranking": 0.0567,
+          "reranking": 0,
+          "generation": 0.749,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__423874_128023",
+          "wall": 0.7835,
+          "retrieval_without_reranking": 0.0594,
+          "reranking": 0,
+          "generation": 0.7239,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__84103_345851",
+          "wall": 1.0247,
+          "retrieval_without_reranking": 0.0718,
+          "reranking": 0,
+          "generation": 0.9528,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__59274_461854",
+          "wall": 1.3201,
+          "retrieval_without_reranking": 0.0534,
+          "reranking": 0,
+          "generation": 1.2666,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__2683_577502",
+          "wall": 0.8003,
+          "retrieval_without_reranking": 0.0614,
+          "reranking": 0,
+          "generation": 0.7388,
+          "verification": 0.0
+        }
+      ]
+    },
+    "cross5": {
+      "mean_seconds": {
+        "wall": 2.175,
+        "retrieval_without_reranking": 0.075,
+        "reranking": 1.103,
+        "generation": 0.997,
+        "verification": 0.0
+      },
+      "rows": [
+        {
+          "question_id": "2hop__60229_38663",
+          "wall": 3.2987,
+          "retrieval_without_reranking": 0.0773,
+          "reranking": 1.4264,
+          "generation": 1.7948,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__390055_82341",
+          "wall": 1.3333,
+          "retrieval_without_reranking": 0.0585,
+          "reranking": 0.5478,
+          "generation": 0.7269,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__108336_772156",
+          "wall": 1.9378,
+          "retrieval_without_reranking": 0.0633,
+          "reranking": 1.0728,
+          "generation": 0.8016,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__159903_154896",
+          "wall": 2.2466,
+          "retrieval_without_reranking": 0.0701,
+          "reranking": 1.2542,
+          "generation": 0.9221,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__423874_128023",
+          "wall": 1.8311,
+          "retrieval_without_reranking": 0.1283,
+          "reranking": 0.8759,
+          "generation": 0.8267,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__84103_345851",
+          "wall": 2.324,
+          "retrieval_without_reranking": 0.0624,
+          "reranking": 1.3884,
+          "generation": 0.873,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__59274_461854",
+          "wall": 2.918,
+          "retrieval_without_reranking": 0.0654,
+          "reranking": 1.6164,
+          "generation": 1.2361,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__2683_577502",
+          "wall": 1.5145,
+          "retrieval_without_reranking": 0.0751,
+          "reranking": 0.642,
+          "generation": 0.7973,
+          "verification": 0.0
+        }
+      ]
+    },
+    "multiquery": {
+      "mean_seconds": {
+        "wall": 3.604,
+        "retrieval_without_reranking": 0.169,
+        "reranking": 2.42,
+        "generation": 1.014,
+        "verification": 0.0
+      },
+      "rows": [
+        {
+          "question_id": "2hop__60229_38663",
+          "wall": 4.6043,
+          "retrieval_without_reranking": 0.1205,
+          "reranking": 2.7652,
+          "generation": 1.7184,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__390055_82341",
+          "wall": 2.6173,
+          "retrieval_without_reranking": 0.1845,
+          "reranking": 1.5723,
+          "generation": 0.8603,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__108336_772156",
+          "wall": 3.2005,
+          "retrieval_without_reranking": 0.1928,
+          "reranking": 2.1841,
+          "generation": 0.8236,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__159903_154896",
+          "wall": 3.5757,
+          "retrieval_without_reranking": 0.1416,
+          "reranking": 2.6487,
+          "generation": 0.7853,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__423874_128023",
+          "wall": 2.8547,
+          "retrieval_without_reranking": 0.1686,
+          "reranking": 1.9665,
+          "generation": 0.7195,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__84103_345851",
+          "wall": 4.028,
+          "retrieval_without_reranking": 0.1681,
+          "reranking": 2.9119,
+          "generation": 0.9479,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__59274_461854",
+          "wall": 4.963,
+          "retrieval_without_reranking": 0.1693,
+          "reranking": 3.3569,
+          "generation": 1.4367,
+          "verification": 0.0
+        },
+        {
+          "question_id": "2hop__2683_577502",
+          "wall": 2.9856,
+          "retrieval_without_reranking": 0.2097,
+          "reranking": 1.9519,
+          "generation": 0.8238,
+          "verification": 0.0
+        }
+      ]
+    }
+  },
+  "utc": "2026-12-19T11:03:01.703969+00:00",
+  "repo_head": "a60b99bd7920912b06fce4834ac1f2618f7b813e",
+  "experimental_source_sha256": "91e62a9a9db5f2ece5c0c341988373bc254d138eeedf172bdc1c83924711579b"
+}
