@@ -8,6 +8,9 @@ EXIT404 is an interactive Agentic RAG-powered escape room that combines
 natural language processing, multi-hop reasoning, adaptive puzzle-solving,
 self-correction, and human-AI collaboration.
 
+[Project report (Word)](docs/EXIT404%20Project%20Report.docx) covers the eight
+rooms, the RAG architecture, and the evaluation results.
+
 ## Core Features
 
 - Semantic retrieval and vector databases
@@ -73,8 +76,12 @@ Changes are integrated into the main branch through pull requests.
 3. Open a room and select **Agent → Notebook data** to search the real evidence
    from a selected question or scenario. Game hints use the room's opened clues.
 
-Notebook 06b verifies the local app integration. The original 07 and 08 at the
-repository root are separate Colab/Groq demos with their own sample documents.
+Notebook 06b verifies the local app integration. Notebooks 07 and 08 are
+standalone RAG demos with their own sample documents. Open either notebook in
+Jupyter using the project's Python environment and select **Run All**. Both
+read the chat provider settings from the project's `.env` using the same
+configuration as the app. Notebook 07 also loads the MiniLM embedding model
+used in notebook 06.
 
 Notebook 13 measures the app's BM25 ranker. On 2,417 labeled MuSiQue development
 questions with the correct candidate scope supplied, it measured 22.81%

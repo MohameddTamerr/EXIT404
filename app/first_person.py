@@ -17,7 +17,22 @@ from .rooms_service import MAX_WRONG_CODES, RoomsService
 
 
 CONTENT_PATH = Path(__file__).parent / "data" / "first_person_rooms.json"
+DISCOVERY_PATH = Path(__file__).parent / "data" / "first_person_discoveries.json"
 PuzzleAction = Literal["enter_code", "select_record", "submit_order"]
+ARCHIVE_ROOM = "001"
+ARCHIVE_BOX = "e2"
+ARCHIVE_REFERENCES = {"e1", "e4"}
+ARCHIVE_FILES = (
+    {"id": "correspondence", "label": "Correspondence"},
+    {"id": "audio", "label": "Audio returns"},
+    {"id": "equipment", "label": "Equipment loans"},
+)
+ARCHIVE_FILE = "audio"
+ARCHIVE_NOTE = (
+    "Filing instructions: use the punch marks on the cabinet’s transfer tag. "
+    "One punch is Correspondence. Two punches are Audio returns. Three punches are Equipment loans."
+)
+ARCHIVE_TAG = "Transfer tag: two round punches along the edge."
 
 
 class FirstPersonLaunch(BaseModel):
@@ -28,7 +43,7 @@ class FirstPersonLaunch(BaseModel):
 
 class FirstPersonAction(BaseModel):
     room_id: str = Field(min_length=3, max_length=3)
-    action: Literal["inspect", "enter_code", "select_record", "submit_order", "advance"]
+    action: Literal["inspect", "search_archive", "solve_discovery", "enter_code", "select_record", "submit_order", "advance"]
     object_id: str = Field(default="", max_length=40)
     value: str | None = Field(default=None, max_length=256)
 
@@ -51,11 +66,20 @@ class FirstPersonService(RoomsService):
         self._single_room_sessions: set[str] = set()
         self._puzzles: dict[str, dict] = {}
         self._additional_rooms = self._load_additional_rooms()
+        self._discoveries = json.loads(DISCOVERY_PATH.read_text(encoding="utf-8-sig"))
         for room_id, room in self.catalog.items():
             if room_id in self._additional_rooms:
                 self._configure_new_room(room, self._additional_rooms[room_id])
             elif room.get("playable"):
                 self._configure_existing_room(room)
+            if room_id == ARCHIVE_ROOM:
+                self._configure_archive_search(room)
+            if discovery := self._discoveries.get(room_id):
+                for obj in room["objects"]:
+                    if obj["id"] == discovery["target"]:
+                        obj["label"] = discovery["label"]
+                    if clue := discovery["notes"].get(obj["id"]):
+                        obj["note"] = "<br><br>".join(filter(None, (obj.get("note"), clue)))
         self._room_order = sorted(self._puzzles)
         self._next_room = dict(zip(self._room_order, self._room_order[1:]))
 
@@ -83,6 +107,15 @@ class FirstPersonService(RoomsService):
             "requires": room["code"]["from"],
             "answer": self.solutions[room["id"]]["objects"]["e3"],
         }
+
+    @staticmethod
+    def _configure_archive_search(room: dict) -> None:
+        for obj in room["objects"]:
+            if obj["id"] == ARCHIVE_BOX:
+                obj["label"] = "Archive box"
+            elif obj["id"] in ARCHIVE_REFERENCES:
+                clue = ARCHIVE_NOTE if obj["id"] == "e1" else ARCHIVE_TAG
+                obj["note"] = "<br><br>".join(filter(None, (obj.get("note"), clue)))
 
     def _configure_new_room(self, room: dict, content: dict) -> None:
         puzzle = content["puzzle"]
@@ -127,13 +160,23 @@ class FirstPersonService(RoomsService):
         opened = self._sessions.get((session_id, room_id), {}).get("opened_ids", set())
         if not obj or obj.get("sealed") or object_id not in opened:
             raise HTTPException(404, "This evidence has not been discovered.")
+        text = extract_object_text(obj, paragraphs=True)
+        if room_id == "008" and object_id == "e1" and session_id in self._single_room_sessions:
+            text += "\n\n" + self._standalone_case_copies()
         return {
             "id": object_id,
             "room_id": room_id,
             "title": obj.get("title") or self._label(obj),
             "label": self._label(obj),
-            "text": extract_object_text(obj, paragraphs=True),
+            "text": text,
         }
+
+    def _standalone_case_copies(self) -> str:
+        copies = []
+        for room_id, object_id in self._discoveries["008"]["earlier"].values():
+            obj = next(obj for obj in self.catalog[room_id]["objects"] if obj["id"] == object_id)
+            copies.append(f"Room {room_id} copy · {self._label(obj)}\n{extract_object_text(obj, paragraphs=True)}")
+        return "\n\n".join(copies)
 
     def _snapshot(self, session_id: str) -> dict:
         room_id = self._active_room(session_id)
@@ -144,6 +187,22 @@ class FirstPersonService(RoomsService):
             {"id": obj["id"], "kind": obj["kind"], "label": self._label(obj)}
             for obj in room["objects"] if not obj.get("sealed")
         ]
+        if room_id == ARCHIVE_ROOM and ARCHIVE_BOX not in state["opened_ids"]:
+            ready = ARCHIVE_REFERENCES <= state["opened_ids"]
+            public_room["search_objective"] = (
+                "Use the filing note and transfer tag to choose a file in the archive box."
+                if ready else "Inspect the pinned note and the filing cabinet for the archive box."
+            )
+            if not ready:
+                public_room["unmarked_objects"] = [ARCHIVE_BOX]
+        if (discovery := self._discoveries.get(room_id)) and discovery["target"] not in state["opened_ids"]:
+            ready = set(discovery["requires"]) <= state["opened_ids"]
+            public_room["search_objective"] = (
+                f"Use the clues you found at the {discovery['label'].lower()}."
+                if ready else "Inspect the marked source clues before opening the remaining evidence."
+            )
+            if not ready:
+                public_room["unmarked_objects"] = [discovery["target"]]
         discovered = []
         single_room = session_id in self._single_room_sessions
         visited_rooms = [room_id] if single_room else self._room_order
@@ -224,6 +283,23 @@ class FirstPersonService(RoomsService):
                         self._expeditions[session_id] = next_room
                         self._ensure_session(session_id, next_room)
                     result["success"] = True
+            elif request.action == "search_archive":
+                if room_id != ARCHIVE_ROOM or object_id != ARCHIVE_BOX:
+                    raise HTTPException(422, "Use the archive box in the Analog Archive.")
+                if ARCHIVE_BOX in state["opened_ids"]:
+                    result = {"success": True, "evidence": self._evidence_object(session_id, room_id, object_id)}
+                elif not ARCHIVE_REFERENCES <= state["opened_ids"]:
+                    result["message"] = "Read the pinned filing note and the cabinet’s transfer tag first."
+                elif request.value != ARCHIVE_FILE:
+                    result["message"] = "That file holds a different transfer. Match the tag’s punch marks to the filing note."
+                else:
+                    state["opened_ids"].add(object_id)
+                    result = {"success": True, "evidence": self._evidence_object(session_id, room_id, object_id)}
+            elif request.action == "solve_discovery":
+                discovery = self._discoveries.get(room_id)
+                if not discovery or object_id != discovery["target"]:
+                    raise HTTPException(422, "Use the discovery station in this room.")
+                result = self._submit_discovery(session_id, room_id, discovery, state, request.value)
             elif request.action == "inspect":
                 obj = next((obj for obj in self.catalog[room_id]["objects"] if obj["id"] == object_id), None)
                 if not obj or obj.get("sealed"):
@@ -234,6 +310,22 @@ class FirstPersonService(RoomsService):
                     }
                     result["puzzle"]["options"] = self._listed_choices(puzzle["options"])
                     result["puzzle"]["slots"] = self._listed_choices(puzzle.get("slots", []))
+                elif room_id == ARCHIVE_ROOM and object_id == ARCHIVE_BOX and object_id not in state["opened_ids"]:
+                    if not ARCHIVE_REFERENCES <= state["opened_ids"]:
+                        return {
+                            "success": False,
+                            "message": "Read the pinned filing note and the cabinet’s transfer tag first.",
+                            "state": self._snapshot(session_id),
+                        }
+                    result["archive_search"] = self._listed_choices(ARCHIVE_FILES)
+                elif (discovery := self._discoveries.get(room_id)) and object_id == discovery["target"]:
+                    if object_id in state["opened_ids"]:
+                        result["evidence"] = self._evidence_object(session_id, room_id, object_id)
+                    elif not set(discovery["requires"]) <= state["opened_ids"]:
+                        return {**result, "message": discovery["hint"], "state": self._snapshot(session_id)}
+                    else:
+                        keys = ("title", "mode", "prompt", "controls", "choices", "count", "start", "slots", "submit")
+                        result["discovery"] = {key: discovery[key] for key in keys if key in discovery}
                 else:
                     state["opened_ids"].add(object_id)
                     result["evidence"] = self._evidence_object(session_id, room_id, object_id)
@@ -241,6 +333,29 @@ class FirstPersonService(RoomsService):
             else:
                 result = self._submit(session_id, request, puzzle, state)
             return {**result, "state": self._snapshot(session_id)}
+
+    def _submit_discovery(self, session_id: str, room_id: str, discovery: dict, state: dict, value: str | None) -> dict:
+        target = discovery["target"]
+        if target in state["opened_ids"]:
+            return {"success": True, "evidence": self._evidence_object(session_id, room_id, target)}
+        if not set(discovery["requires"]) <= state["opened_ids"]:
+            return {"success": False, "message": "Inspect the source clues first. " + discovery["hint"]}
+        answer = self._normalize_answer(value)
+        if discovery["mode"] in {"rub", "compare"}:
+            answer = ",".join(sorted(answer.split(",")))
+        if answer != discovery["answer"]:
+            return {"success": False, "message": discovery["hint"]}
+        if session_id not in self._single_room_sessions:
+            earlier = discovery.get("earlier", {})
+            for choice in answer.split(","):
+                if choice not in earlier:
+                    continue
+                source_room, source_object = earlier[choice]
+                opened = self._sessions.get((session_id, source_room), {}).get("opened_ids", set())
+                if source_object not in opened:
+                    return {"success": False, "message": "Recover the earlier case records before filing the sources."}
+        state["opened_ids"].add(target)
+        return {"success": True, "evidence": self._evidence_object(session_id, room_id, target)}
 
     def _submit(self, session_id: str, request: FirstPersonAction, puzzle: dict, state: dict) -> dict:
         object_id = request.object_id
@@ -273,7 +388,22 @@ class FirstPersonService(RoomsService):
             self._require_active(session_id, room_id)
             state = self._sessions[(session_id, room_id)]
             state["hint_level"] = max(state["hint_level"], request.level)
-            if room_id in self._additional_rooms:
+            if room_id == ARCHIVE_ROOM and ARCHIVE_BOX not in state["opened_ids"]:
+                hints = (
+                    "The pinned note and the filing cabinet both have information about the archive box.",
+                    "Compare the holes on the cabinet’s transfer tag with the categories in the filing note.",
+                    "Count the round punches on the tag. In the box, pull the file whose category has that count.",
+                )
+                gated = request.level > 1 and not ARCHIVE_REFERENCES <= state["opened_ids"]
+                result = {"level": request.level, "gated": gated, "hint": hints[0 if gated else request.level - 1]}
+            elif (discovery := self._discoveries.get(room_id)) and discovery["target"] not in state["opened_ids"]:
+                ready = set(discovery["requires"]) <= state["opened_ids"]
+                gated = request.level == 3 and not ready
+                result = {
+                    "level": request.level, "gated": gated,
+                    "hint": discovery["hint"] if ready or request.level < 3 else "Inspect the source clues and try the station again.",
+                }
+            elif room_id in self._additional_rooms:
                 hint = next(hint for hint in self._additional_rooms[room_id]["hints"] if hint["level"] == request.level)
                 gated = not set(hint.get("requires", [])) <= state["opened_ids"]
                 text = "Inspect more evidence to unlock this hint." if gated else hint["text"]
@@ -292,6 +422,10 @@ class FirstPersonService(RoomsService):
         if (session_id, room_id) not in self._sessions:
             return [], set()
         docs, allowed = super()._authorized_docs(session_id, room_id, [])
+        if room_id == "008" and session_id in self._single_room_sessions:
+            for doc in docs:
+                if doc["metadata"]["object_id"] == "e1":
+                    doc["content"] += "\n\n" + self._standalone_case_copies()
         for ref in self._additional_rooms.get(room_id, {}).get("crossRoomRefs", []):
             earlier_room = ref["roomId"]
             if (session_id, earlier_room) not in self._sessions or earlier_room >= room_id:

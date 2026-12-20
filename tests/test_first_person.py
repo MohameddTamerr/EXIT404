@@ -4,7 +4,7 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from app.first_person import CONTENT_PATH
+from app.first_person import CONTENT_PATH, DISCOVERY_PATH
 from app.main import app, service
 from app.room_rag import load_room_catalog, load_solutions
 
@@ -194,6 +194,7 @@ def test_all_eight_rooms_clear_in_order_with_retained_evidence():
     catalog = load_room_catalog()
     original_solutions = load_solutions()
     additional = {room["id"]: room for room in json.loads(CONTENT_PATH.read_text(encoding="utf-8"))["rooms"]}
+    discoveries = json.loads(DISCOVERY_PATH.read_text(encoding="utf-8-sig"))
     path, state = start()
     for i in range(1, 9):
         room_id = f"{i:03}"
@@ -208,6 +209,17 @@ def test_all_eight_rooms_clear_in_order_with_retained_evidence():
         assert set(inspection["puzzle"]) == {"id", "title", "instructions", "action", "options", "length", "slots"}
         action = inspection["puzzle"]["action"]
         assert not act(path, room_id, action, "e3", answer).json()["success"]
+        if room_id == "001":
+            assert act(path, room_id, "inspect", "e1").json()["success"]
+            assert act(path, room_id, "inspect", "e4").json()["success"]
+            assert act(path, room_id, "search_archive", "e2", "audio").json()["success"]
+        else:
+            discovery = discoveries[room_id]
+            for object_id in discovery["requires"]:
+                assert act(path, room_id, "inspect", object_id).json()["success"]
+            station = act(path, room_id, "inspect", discovery["target"]).json()["discovery"]
+            assert "answer" not in station
+            assert act(path, room_id, "solve_discovery", discovery["target"], discovery["answer"]).json()["success"]
         for object_id in required:
             assert act(path, room_id, "inspect", object_id).json()["success"]
         assert not client.post(f"{path}/hint", json={"room_id": room_id, "level": 3}).json()["gated"]

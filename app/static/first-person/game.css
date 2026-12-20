@@ -221,6 +221,47 @@ dialog::backdrop { background: #0b100acf; }
 .stack { display: grid; gap: .4rem; margin-block: .75rem; }
 .stack button { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
 .stack small { color: var(--muted); flex: none; }
+.archive-files button {
+  min-height: 48px;
+  border-inline-start: 3px solid var(--amber);
+  background: #2b2c21;
+}
+.archive-files button:hover,
+.archive-files button:focus-visible { background: #383827; }
+.discovery-controls { display: grid; gap: .75rem; margin-block: 1rem; }
+.discovery-controls label { display: grid; gap: .3rem; }
+.discovery-controls input {
+  width: 100%; min-height: 44px; padding: .45rem .65rem;
+  font: inherit; color: var(--paper); background: var(--ink); border: 1px solid var(--line);
+}
+.discovery-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: .25rem; }
+.discovery-keys button { padding-inline: 0; text-align: center; }
+.pin-slot { min-inline-size: 0; margin: 0; border: 1px solid var(--line); padding: .6rem; }
+.pin-slot legend { color: var(--green); padding-inline: .3rem; }
+.pin-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.pin-options button { padding-inline: .55rem; overflow-wrap: anywhere; }
+.pin-options button[aria-pressed="true"] { border-color: var(--green); background: #36422b; }
+.discovery-dials { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.dial-control { min-inline-size: 0; margin: 0; padding: .7rem; border: 1px solid var(--line); }
+.dial-control legend { padding-inline: .35rem; color: var(--green); }
+.dial-buttons { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; gap: .35rem; }
+.dial-buttons button { padding-inline: 0; text-align: center; }
+.turning-stamp {
+  display: grid; place-items: center; width: 4.5rem; aspect-ratio: 1; font-size: 2rem;
+  background: #2b251a; color: var(--amber); border: 1px solid var(--amber);
+}
+.discovery-cards { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.discovery-rub .discovery-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); }
+.discovery-compare .discovery-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.discovery-card { display: grid; gap: .35rem; padding: .45rem; border: 1px solid var(--line); }
+.discovery-card p { margin: 0; color: var(--amber); }
+.discovery-card button[aria-pressed="true"] { border-color: var(--green); background: #36422b; }
+.discovery-card button small { display: block; color: var(--muted); }
+.rub-texture { display: block; height: 1rem; margin-bottom: .3rem; color: var(--amber); }
+.rub-texture[data-face="paired"] { background: repeating-linear-gradient(0deg, transparent 0 4px, currentColor 4px 6px, transparent 6px 8px); }
+.rub-texture[data-face="single"] { border-bottom: 2px solid currentColor; }
+.discovery-trail { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.discovery-trail li { border: 1px solid var(--line); padding: .35rem .6rem; color: var(--green); }
 button[aria-pressed="true"] { background: #373f2d; border-color: var(--green); }
 .options { border: 0; margin: 1rem 0; padding: 0; }
 .options legend { color: var(--green); padding: 0; }

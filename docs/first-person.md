@@ -30,18 +30,22 @@ Press any controller button while the browser tab is focused to activate its pro
 
 ## Rooms and original mechanics
 
-| Room | Puzzle | Content |
+| Room | Exit puzzle | How to uncover the gated evidence |
 | --- | --- | --- |
-| 001 · The Analog Archive | Multi-hop code construction | Existing clues and code validation |
-| 002 · Cold Storage | Contradiction detection | Existing audit records and candidate selection |
-| 003 · The Reading Room | Timeline ordering | Existing clue chain and event ordering |
-| 004 · The Silent Archive | Semantic matching | New clue chain in the existing room theme |
-| 005 · Obsidian & Ivory | Message reconstruction | New ordered fragments in the existing room theme |
-| 006 · The Forgotten Room | Entity linking | New match board in the existing room theme |
-| 007 · Industrial Lockdown | Technical diagnosis | New fictional sorter records in the existing room theme |
-| 008 · The Case File | Cross-room investigation | New case board using discovered evidence from earlier rooms |
+| 001 · The Analog Archive | Archive file selection and multi-hop code construction | Match the cabinet’s transfer tag to the pinned filing note before retrieving the tape |
+| 002 · Cold Storage | Code construction | Reproduce two indicator settings from the pump log to open the silted crate |
+| 003 · The Reading Room | Code construction | Align the drawer stamp with the bookmark sketch to retrieve the borrower’s card |
+| 004 · The Silent Archive | Semantic matching | Look up the work jacket in the card index to retrieve its docket register |
+| 005 · Obsidian & Ivory | Message reconstruction | Make a rubbing from the raised patches to recover the press copy |
+| 006 · The Forgotten Room | Entity linking | Turn over wrappers and compare both parts of their stamps |
+| 007 · Industrial Lockdown | Technical diagnosis | Trace the live route on the fictional sorter to open its test drawer |
+| 008 · The Case File | Cross-room investigation | Pin the docket and custody sources to release the objection folder |
 
 All eight rooms share the same movement controls. Furniture variations, room lighting, signs, and evidence props reflect each theme. Aim at a prop within 2.45 meters to inspect it. Solve the room console and then use the transit door. The final room can use documents retained in the evidence inventory.
+
+In room 001, read the pinned filing note and inspect the cabinet’s transfer tag before searching the archive box. You can review both clues from the file picker. Picking a different file leaves the original tape undiscovered and lets you try again.
+
+Every room can also be played on its own. In a standalone room 008 session, the case brief includes copies of the earlier records. In the campaign, use the originals retained in the evidence inventory.
 
 ## Runtime and boundaries
 

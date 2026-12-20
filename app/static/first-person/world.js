@@ -695,9 +695,9 @@ export class World {
     }
   }
 
-  setProgress(openedIds, cleared) {
+  setProgress(openedIds, cleared, unmarkedIds = []) {
     for (const [id, marker] of this.accents) {
-      marker.visible = !openedIds.includes(id);
+      marker.visible = !openedIds.includes(id) && !unmarkedIds.includes(id);
     }
     this.parts.led.emissive.setHex(cleared ? 0x437b32 : 0x9e4114);
     this.parts.led.color.setHex(cleared ? 0xb9e48d : 0xdb8f53);

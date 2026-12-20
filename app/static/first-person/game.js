@@ -1,5 +1,6 @@
-import { World } from './world.js?v=17';
+import { World } from './world.js?v=18';
 import { Input, CONTROLLER_ACTIONS, buttonName } from './input.js';
+import { buildDiscoveryControls } from './discovery.js?v=20';
 
 const get = id => document.getElementById(id);
 const canvas = get('world');
@@ -19,6 +20,7 @@ let wasMoving = false;
 let busy = false;
 let transitioning = false;
 let available = false;
+let inventoryReturn = null;
 let audio;
 let audioMuted = true;
 let agentMode = 'auto';
@@ -97,9 +99,9 @@ function refreshHud() {
   status.closest('.room-status').dataset.unlocked = unlocked;
   const evidence = room.objects.filter(prop => prop.kind !== 'safe').length;
   get('evidence-count').textContent = 'Evidence ' + opened.length + ' / ' + evidence;
-  get('objective').textContent = opened.length >= evidence
+  get('objective').textContent = room.search_objective || (opened.length >= evidence
     ? 'All clues found. Aim at the marked puzzle device and press ' + input.prompt('interact') + '.'
-    : 'Aim at a lit clue and press ' + input.prompt('interact') + ' to inspect it.';
+    : 'Aim at a lit clue and press ' + input.prompt('interact') + ' to inspect it.');
   const progress = document.querySelector('.session-progress');
   progress.replaceChildren();
   for (let index = 1; index <= 8; index++) {
@@ -110,7 +112,7 @@ function refreshHud() {
     if (index === current) step.setAttribute('aria-current', 'step');
     progress.append(step);
   }
-  world.setProgress(opened, unlocked);
+  world.setProgress(opened, unlocked, room.unmarked_objects);
 }
 
 function briefing() {
@@ -119,7 +121,7 @@ function briefing() {
   get('brief-title').textContent = state.completed ? (state.single_room ? 'Room cleared' : 'Case closed') : state.room.name;
   get('brief-desc').textContent = state.completed
     ? (state.single_room ? 'You unlocked the exit in ' + state.room.name + '.' : 'You cleared all eight rooms and filed your findings.')
-    : 'Follow the lit markers. Aim at each clue and press ' + input.prompt('interact') + ' to inspect it. Then use the marked puzzle device to unlock the transit door.';
+    : state.room.search_objective || 'Follow the lit markers. Aim at each clue and press ' + input.prompt('interact') + ' to inspect it. Then use the marked puzzle device to unlock the transit door.';
   enter.firstElementChild.textContent = state.completed ? (state.single_room ? 'Replay room' : 'New investigation') : 'Enter room';
   enter.hidden = false;
   enter.disabled = false;
@@ -219,7 +221,7 @@ function setPanel(type, title, context, preferred) {
   panel.scrollTop = 0;
   return () => {
     updatePrompts();
-    (preferred ? content.querySelector(preferred) : content.querySelector('button:not(:disabled), textarea'))?.focus({ preventScroll: true });
+    (preferred ? content.querySelector(preferred) : content.querySelector('button:not(:disabled), input, select, textarea'))?.focus({ preventScroll: true });
   };
 }
 
@@ -234,7 +236,7 @@ function closePanel() {
 }
 
 function back() {
-  if (activePanel === 'detail-inventory') inventory();
+  if (activePanel === 'detail-inventory') inventory(inventoryReturn);
   else if (activePanel === 'detail-agent') agent();
   else if (activePanel === 'settings') pause();
   else closePanel();
@@ -314,6 +316,8 @@ async function interact() {
     refreshHud();
     if (!result.success) return tell(result.message || 'This object is unavailable.');
     if (result.evidence) detail(result.evidence);
+    if (result.archive_search) archiveSearch(prop.id, result.archive_search);
+    if (result.discovery) openDiscovery(prop.id, result.discovery);
     if (result.puzzle) puzzle(result.puzzle);
   } catch (error) {
     tell(error.message);
@@ -321,6 +325,86 @@ async function interact() {
       try { await transition(await request(sessionPath())); } catch (recoveryError) { tell(recoveryError.message); }
     }
   } finally { busy = false; }
+}
+
+function archiveSearch(objectId, files) {
+  clearTimeout(toastTimer);
+  get('toast').textContent = '';
+  const ready = setPanel('archive-search', 'Archive box', 'Room ' + state.room.id + ' / Transfer files');
+  const roomId = state.room.id;
+  const choices = node('div', '', 'stack archive-files');
+  const feedback = node('p', '', 'feedback');
+  feedback.setAttribute('role', 'status');
+  for (const file of files) {
+    const choice = button(file.label, async () => {
+      if (busy) return;
+      busy = true;
+      choices.setAttribute('aria-busy', 'true');
+      feedback.textContent = 'Checking the file…';
+      try {
+        const result = await request(sessionPath('/act'), {
+          room_id: roomId, object_id: objectId, action: 'search_archive', value: file.id,
+        });
+        state = result.state;
+        refreshHud();
+        if (activePanel !== 'archive-search') return;
+        if (result.evidence) detail(result.evidence);
+        else feedback.textContent = result.message;
+      } catch (error) {
+        feedback.textContent = error.message;
+      } finally {
+        busy = false;
+        choices.removeAttribute('aria-busy');
+      }
+    });
+    choices.append(choice);
+  }
+  content.append(node('p', 'The files are sorted by transfer category. Which file matches the cabinet’s tag?', 'prose'),
+    choices, feedback, actionBar(button('Review evidence', () => inventory(() => archiveSearch(objectId, files)))));
+  ready();
+}
+
+function openDiscovery(objectId, definition) {
+  const roomId = state.room.id;
+  const { field, read } = buildDiscoveryControls(definition, node, button);
+  const form = node('form');
+  const feedback = node('p', '', 'feedback');
+  feedback.setAttribute('role', 'status');
+  const submit = button(definition.submit, () => {}, 'primary');
+  submit.type = 'submit';
+  const show = () => {
+    const ready = setPanel('discovery', definition.title, 'Room ' + roomId + ' / Evidence station');
+    content.append(node('p', definition.prompt, 'prose'), form);
+    ready();
+  };
+  form.append(field, feedback, actionBar(submit, button('Review evidence', () => inventory(show))));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy) return;
+    const value = read();
+    if (value === null) {
+      feedback.textContent = 'Finish the selection before submitting.';
+      return;
+    }
+    busy = true;
+    form.setAttribute('aria-busy', 'true');
+    try {
+      const result = await request(sessionPath('/act'), {
+        room_id: roomId, object_id: objectId, action: 'solve_discovery', value,
+      });
+      state = result.state;
+      refreshHud();
+      if (activePanel !== 'discovery') return;
+      if (result.evidence) detail(result.evidence);
+      else feedback.textContent = result.message;
+    } catch (error) {
+      feedback.textContent = error.message;
+    } finally {
+      busy = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+  show();
 }
 
 async function transition(snapshot) {
@@ -352,7 +436,8 @@ async function transition(snapshot) {
   transitioning = false;
 }
 
-function inventory() {
+function inventory(returnToFiles = null) {
+  inventoryReturn = typeof returnToFiles === 'function' ? returnToFiles : null;
   const ready = setPanel('inventory', 'Evidence inventory', 'Field records');
   const list = node('div', '', 'stack');
   for (const entry of [...state.discovered].reverse()) {
@@ -362,6 +447,7 @@ function inventory() {
   }
   if (!list.childElementCount) list.append(node('p', 'Inspect objects in the room to add documents here.', 'subtle'));
   content.append(list);
+  if (inventoryReturn) content.append(actionBar(button('Back to files', inventoryReturn)));
   ready();
 }
 
@@ -377,7 +463,7 @@ function detail(evidence, from = '') {
   previous.firstChild.dataset.prompt = 'previous';
   next.lastChild.dataset.prompt = 'next';
   previous.disabled = next.disabled = state.discovered.length < 2;
-  content.append(record, actionBar(previous, next, button('Inventory', inventory)));
+  content.append(record, actionBar(previous, next, button('Inventory', () => inventory(from === 'inventory' ? inventoryReturn : null))));
   ready();
 }
 
