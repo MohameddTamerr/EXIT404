@@ -289,11 +289,11 @@ const SFX = (() => {
     const src = c.createBufferSource();
     src.buffer = noise(c, 4);
     src.loop = true;
-    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 480;
-    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 340;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1350;
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, c.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.014, c.currentTime + 1.8);
+    g.gain.exponentialRampToValueAtTime(0.0035, c.currentTime + 1.8);
     src.connect(hp).connect(lp).connect(g).connect(master);
     src.start();
     ambSrc = src; ambGain = g;
@@ -315,15 +315,15 @@ const SFX = (() => {
      the odd crackle. All synthesised, so there is no file and no licence. */
   const MOODS = {
     /* archive hum: a held A with its fifth, the sound of a room with power in it */
-    hum:    { notes: [110, 164.8, 220], wave: 'sine', hp: 160, lp: 1900, stat: .050, lfo: .08, vol: .20 },
+    hum:    { notes: [110, 164.8, 220], wave: 'sine', hp: 160, lp: 1900, stat: .008, lfo: .08, vol: .18 },
     /* cold storage: water and a low drone */
-    water:  { notes: [73.4, 110, 146.8], wave: 'triangle', hp: 130, lp: 1250, stat: .085, lfo: .05, vol: .22 },
+    water:  { notes: [73.4, 110, 146.8], wave: 'triangle', hp: 130, lp: 1250, stat: .012, lfo: .05, vol: .20 },
     /* reading room: warm, string-ish, a C chord with the third on top */
-    string: { notes: [130.8, 196, 261.6, 329.6], wave: 'sawtooth', hp: 210, lp: 2500, stat: .032, lfo: .11, vol: .17 },
+    string: { notes: [130.8, 196, 261.6, 329.6], wave: 'sawtooth', hp: 210, lp: 2500, stat: .006, lfo: .11, vol: .15 },
     /* the horror room: a semitone rub, low and unresolved */
-    uneasy: { notes: [58.3, 87.3, 116.5], wave: 'sine', hp: 120, lp: 900, stat: .115, lfo: .04, vol: .24 },
+    uneasy: { notes: [58.3, 87.3, 116.5], wave: 'sine', hp: 120, lp: 900, stat: .015, lfo: .04, vol: .20 },
     /* hollow rooms: bare fifth, almost no top end */
-    drone:  { notes: [98, 146.8, 196], wave: 'triangle', hp: 140, lp: 1350, stat: .060, lfo: .055, vol: .21 }
+    drone:  { notes: [98, 146.8, 196], wave: 'triangle', hp: 140, lp: 1350, stat: .009, lfo: .055, vol: .19 }
   };
 
   let mus = null, musTimer = null;
@@ -392,7 +392,7 @@ const SFX = (() => {
         const src = c.createBufferSource();
         src.buffer = noise(c, 0.05);
         const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2200 + Math.random() * 1600;
-        const g = c.createGain(); g.gain.value = 0.04 + Math.random() * 0.05;
+        const g = c.createGain(); g.gain.value = 0.012 + Math.random() * 0.015;
         src.connect(f).connect(g).connect(hp);
         src.start();
       }
@@ -480,11 +480,11 @@ function clearRoom() {
   SFX.ambStop(); SFX.musicStop(0.6);
   state.kept[r.id] = state.opened;
   state.hints[r.id] = state.hint;
+  if (window.EX && EX.syncAction) EX.syncAction(r.id, '', 'clear_room');
   vhs(() => {
-    toast(`Room ${r.id} cleared · ${fmtTime(Math.max(0, used))} · ${state.hint} hint${state.hint === 1 ? '' : 's'}`);
-    show('corridor');
     paintDoors();
     if (window.EX && EX.onClear) EX.onClear(r, used);
+    showVictory(r, used);
   });
 }
 
@@ -578,7 +578,7 @@ function renderScenes() {
     stage.insertAdjacentHTML('beforeend', `<div class="cam">${r.cam || ''}</div>`);
     if (BENCH) stage.insertAdjacentHTML('beforeend', `<div class="bench">${BENCH}</div>`);
     if (r.playable) stage.insertAdjacentHTML('beforeend',
-      `<div class="exit" tabindex="0" role="button" aria-label="Exit door"><span>Exit</span><i></i></div>`);
+      `<div class="exit" tabindex="0" role="button" aria-label="Exit door"><span>Exit locked</span><i></i></div>`);
     /* one exit per playable room. (It used to be id="exit" in every room, so only
        room 001's exit was ever wired up and rooms 002/003 could not be cleared.) */
     const ex = sc.querySelector('.exit');
@@ -760,6 +760,7 @@ function enter() {
     $('#fill').style.width = '100%';
     $('#pct').textContent = '100%';
     remain = state.times[r.id] != null ? state.times[r.id] : (r.timer || 300);
+    if (window.EX && EX.syncAction) EX.syncAction(r.id, '', 'enter_room');
     show('room');
     syncRoom();
     const w = (r.stage || {}).window;
@@ -813,11 +814,15 @@ function show(v) {
 /* ---------------- room state ---------------- */
 function syncRoom() {
   const r = room();
+  const firstPerson = $('#roomFirstPerson');
+  firstPerson.hidden = !r.playable;
+  if (r.playable) firstPerson.href = 'first-person/?room=' + encodeURIComponent(r.id);
   $$('#scenes .obj').forEach(el => {
     const id = el.dataset.obj;
     const on = state.opened.has(id) || state.anim[id];
     el.classList.toggle('open', !!on);
     el.classList.toggle('done', !!on);
+    el.classList.toggle('seen', state.opened.has(id));
   });
   const n = objects().length;
   $('#evCount').textContent = state.opened.size + ' / ' + n;
@@ -835,8 +840,13 @@ function syncRoom() {
   }
   const ex = document.querySelector('#scenes .scene.sc-on .exit');
   const wasOn = ex && ex.classList.contains('on');
-  if (ex) ex.classList.toggle('on', !!r.code && state.opened.size >= objects().length);
-  if (ex && !wasOn && ex.classList.contains('on')) toast('The exit is unsealed');
+  const unlocked = !!r.playable && state.opened.has('e3');
+  if (ex) {
+    ex.classList.toggle('on', unlocked);
+    const lbl = ex.querySelector('span');
+    if (lbl) lbl.textContent = unlocked ? 'Exit unlocked · Leave room' : 'Exit locked';
+  }
+  if (ex && !wasOn && unlocked) toast('Puzzle solved — click EXIT UNLOCKED to escape!');
   renderPanel();
 }
 
@@ -845,6 +855,23 @@ function openObject(id) {
   const o = objects().find(x => x.id === id);
   if (!o) return;
   if (o.sealed || !r.playable) return sealedCard(o);
+  if (o.requiredEvidence && !state.opened.has(o.id)) {
+    const refs = o.requiredEvidence.filter(ref => !(ref.roomId === r.id ? state.opened : (state.kept[ref.roomId] || new Set())).has(ref.objectId));
+    if (refs.length) {
+      const missing = refs.map(ref => {
+        const source = ROOMS.find(x => x.id === ref.roomId);
+        const clue = source && source.objects.find(x => x.id === ref.objectId);
+        return `<li>Room ${esc(ref.roomId)} · ${esc((clue && (clue.short || clue.label)) || ref.objectId)}</li>`;
+      }).join('');
+      openCard(r.id === '008' ? 'Case board · records still missing' : `Room ${r.id} · evidence still missing`, `<h3>${r.id === '008' ? 'Complete the case file' : 'Review the room evidence'}</h3>
+        <p>${r.id === '008' ? 'Open the local case records and recover the named documents from earlier rooms. Return here when the evidence list is complete.' : 'Open the listed evidence before submitting this room’s deduction.'}</p>
+        <ul class="cross-room-missing">${missing}</ul><button class="btn" id="crossRoomBack">Close</button>`);
+      $('#crossRoomBack').addEventListener('click', closeCard);
+      return;
+    }
+  }
+  if (o.puzzleType === 'select_record' && !state.opened.has(o.id)) return openSelectPuzzle(o);
+  if (o.puzzleType === 'submit_order' && !state.opened.has(o.id)) return openOrderPuzzle(o);
   if (o.kind === 'safe' && !state.opened.has(o.id)) return safePad(o);
   const first = !state.opened.has(o.id);
   if (first) log(o);
@@ -853,12 +880,143 @@ function openObject(id) {
   showCard(o, first);
 }
 
+function openSelectPuzzle(o) {
+  const cands = o.candidates || [];
+  let selected = '';
+  openCard(`${o.label || 'Audit Console'} · select authentic record`, `
+    <h3>${o.stencil || 'Audit Console'}</h3>
+    <p>${esc(o.prompt || "Compare the room's records against the posted rule, then select the supported record.")}</p>
+    <div class="puz-list" id="puzSelectList">
+      ${cands.map(c => `<button type="button" class="puz-opt" data-cid="${esc(c.id)}">${esc(c.label)}</button>`).join('')}
+    </div>
+    <p class="micro" id="puzFeedback">Select a record and submit.</p>
+    <div class="win-actions"><button type="button" class="btn primary" id="puzSubmit" disabled>Verify record</button></div>
+  `);
+  const list = $('#puzSelectList');
+  const btn = $('#puzSubmit');
+  const fb = $('#puzFeedback');
+  list.querySelectorAll('.puz-opt').forEach(b => b.addEventListener('click', () => {
+    selected = b.dataset.cid;
+    list.querySelectorAll('.puz-opt').forEach(x => x.classList.toggle('on', x === b));
+    btn.disabled = false;
+    fb.textContent = 'Ready to verify.';
+    fb.classList.remove('bad');
+  }));
+  btn.addEventListener('click', async () => {
+    if (!selected) return;
+    const ok = window.EX && EX.verifyPuzzleAction
+      ? await EX.verifyPuzzleAction(o, 'select_record', selected, 'player')
+      : false;
+    if (ok) {
+      SFX.play('unlock');
+      log(o);
+      state.anim[o.id] = true;
+      closeCard();
+      syncRoom();
+      showCard(o, true);
+    } else {
+      SFX.play('deny');
+      fb.textContent = 'Contradiction detected — that record violates the audit rule. Re-check the clues or ask the Agent.';
+      fb.classList.add('bad');
+    }
+  });
+}
+
+function openMatchPuzzle(o) {
+  const slots = o.matchItems || [];
+  const candidates = o.candidates || [];
+  const picks = Array(slots.length).fill('');
+  openCard(`${o.label || 'Case Board'} · match the records`, `
+    <h3>${o.stencil || 'Evidence Matching Board'}</h3>
+    <p>${esc(o.prompt || 'Match each heading to one supported record.')}</p>
+    <div class="puz-list" id="puzMatchList">${slots.map((s, i) => `
+      <label class="puz-order-row"><span class="puz-lbl">${esc(s.label)}</span>
+        <select class="puz-match-select" data-i="${i}" aria-label="Match for ${esc(s.label)}">
+          <option value="">Choose a record…</option>${candidates.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}
+        </select></label>`).join('')}</div>
+    <p class="micro" id="puzFeedback">Assign each heading, then submit.</p>
+    <div class="win-actions"><button type="button" class="btn primary" id="puzSubmit" disabled>Verify matches</button></div>`);
+  const list = $('#puzMatchList'), btn = $('#puzSubmit'), fb = $('#puzFeedback');
+  list.querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => {
+    picks[Number(sel.dataset.i)] = sel.value;
+    btn.disabled = picks.some(x => !x) || new Set(picks).size !== picks.length;
+    fb.textContent = btn.disabled ? 'Use each record once.' : 'Ready to verify.';
+  }));
+  btn.addEventListener('click', async () => {
+    const ok = window.EX && EX.verifyPuzzleAction
+      ? await EX.verifyPuzzleAction(o, 'submit_order', picks.join(','), 'player') : false;
+    if (ok) {
+      SFX.play('unlock'); log(o); state.anim[o.id] = true; closeCard(); syncRoom(); showCard(o, true);
+    } else {
+      SFX.play('deny'); fb.textContent = 'One or more matches conflict with the opened evidence. Recheck the records.'; fb.classList.add('bad');
+    }
+  });
+}
+
+function openOrderPuzzle(o) {
+  if (o.puzzleMode === 'match') return openMatchPuzzle(o);
+  let items = [...(o.orderItems || [])];
+  openCard(`${o.label || 'Brass Lock Box'} · arrange the fragments`, `
+    <h3>${o.stencil || 'Fragment Reader'}</h3>
+    <p>${esc(o.prompt || 'Arrange the fragments using their edge marks, then submit.')}</p>
+    <div class="puz-list" id="puzOrderList"></div>
+    <p class="micro" id="puzFeedback">Use Up / Down to order the events.</p>
+    <div class="win-actions"><button type="button" class="btn primary" id="puzSubmit">Verify sequence</button></div>
+  `);
+  const list = $('#puzOrderList');
+  const fb = $('#puzFeedback');
+  function paintOrder() {
+    list.innerHTML = items.map((it, idx) => `
+      <div class="puz-order-row">
+        <span class="puz-idx">${idx + 1}</span>
+        <span class="puz-lbl">${esc(it.label)}</span>
+        <span class="puz-mv">
+          <button type="button" class="mini" data-dir="-1" data-i="${idx}" ${idx === 0 ? 'disabled' : ''}>Up</button>
+          <button type="button" class="mini" data-dir="1" data-i="${idx}" ${idx === items.length - 1 ? 'disabled' : ''}>Down</button>
+        </span>
+      </div>`).join('');
+    list.querySelectorAll('button[data-dir]').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.i), d = Number(b.dataset.dir);
+      const j = i + d;
+      if (j < 0 || j >= items.length) return;
+      [items[i], items[j]] = [items[j], items[i]];
+      paintOrder();
+    }));
+  }
+  paintOrder();
+  $('#puzSubmit').addEventListener('click', async () => {
+    const seq = items.map(it => it.id).join(',');
+    const ok = window.EX && EX.verifyPuzzleAction
+      ? await EX.verifyPuzzleAction(o, 'submit_order', seq, 'player')
+      : false;
+    if (ok) {
+      SFX.play('unlock');
+      log(o);
+      state.anim[o.id] = true;
+      closeCard();
+      syncRoom();
+      showCard(o, true);
+    } else {
+      SFX.play('deny');
+      fb.textContent = 'Incorrect sequence — check the timestamps and semantic matches in the room clues.';
+      fb.classList.add('bad');
+    }
+  });
+}
+
 function showCard(o, first) {
+  const carried = room().id === '008' && o.id === 'e1' ? (o.crossRoomRefs || []).map(ref => {
+    const source = ROOMS.find(x => x.id === ref.roomId);
+    const clue = source && source.objects.find(x => x.id === ref.objectId);
+    const opened = (state.kept[ref.roomId] || new Set()).has(ref.objectId);
+    const excerpt = clue ? [clue.lead, clue.big, clue.note].filter(Boolean).join(' · ') : '';
+    return `<p class="micro"><b>Room ${esc(ref.roomId)} · ${esc((clue && (clue.short || clue.label)) || ref.objectId)}</b><br>${opened && clue ? esc(clue.title || clue.label) + ': ' + esc(excerpt) : 'Not yet recovered. Revisit this room and open the record.'}</p>`;
+  }).join('') : '';
   openCard(`${o.label || o.short || 'Evidence'} · ${o.id.toUpperCase()}`, `
     <h3>${o.title || o.label || ''}</h3>
     ${o.lead ? `<p>${o.lead}</p>` : ''}
     <div class="big">${o.big || ''}</div>
-    ${o.note ? `<p class="micro">${o.note}</p>` : ''}
+    ${o.note ? `<p class="micro">${o.note}</p>` : ''}${carried ? `<section class="cross-room-files"><h4>Expedition copies</h4>${carried}</section>` : ''}
     ${first ? `<p class="micro">Logged as ${o.id.toUpperCase()} and added to the inventory.</p>` : ''}`);
 }
 
@@ -877,6 +1035,7 @@ function sealedCard(o) {
 function log(o) {
   if (state.opened.has(o.id)) return;
   state.opened.add(o.id);
+  if (window.EX && EX.syncAction && o.kind !== 'safe') EX.syncAction(room().id, o.id, 'open');
   toast(o.id.toUpperCase() + ' logged · ' + (o.short || o.label || ''));
 }
 
@@ -979,7 +1138,7 @@ function trace() {
       chain: from.map(id => {
         const o = objs.find(x => x.id === id);
         return `${id.toUpperCase()} ${o && o.find ? o.find : ''}`.trim();
-      }).concat([code.value ? `CODE ${code.value}` : 'CODE · · · ·  (you derive it)'])
+      }).concat(['CODE · · · ·  (derive from clues)'])
     });
   } else {
     s.push({ t: 'Multi-hop reasoning', d: have.length ? `The opened set (${labelsFor(op)}) cannot be chained into a code on its own. The hop stays open until every required clue is opened.` : 'No chain. Nothing has been opened.' });
@@ -1298,6 +1457,40 @@ function openCard(kicker, html) {
   $('#modal').classList.add('on');
   $('#modal').setAttribute('aria-hidden', 'false');
 }
+function showVictory(r, usedSecs) {
+  const total = (r.objects || []).length;
+  const elapsed = Math.max(0, usedSecs || 0);
+  const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  const ss = String(elapsed % 60).padStart(2, '0');
+  const hasNext = state.idx + 1 < ROOMS.length && ROOMS[state.idx + 1].playable;
+  openCard(`Room ${r.id} · Escaped`, `
+    <h3>${r.name} — Cleared</h3>
+    <p>All ${total} pieces of evidence were logged and the exit lock disengaged. You escaped the room.</p>
+    <div class="win-stats">
+      <div class="win-stat"><span>Evidence</span><b>${state.opened.size} / ${total}</b></div>
+      <div class="win-stat"><span>Time</span><b>${mm}:${ss}</b></div>
+      <div class="win-stat"><span>Hints</span><b>${state.hint} / 3</b></div>
+    </div>
+    <div class="win-actions">
+      ${hasNext ? '<button class="btn primary" id="winNext">Next room</button>' : ''}
+      <button class="btn" id="winCorr">Back to corridor</button>
+    </div>
+  `);
+  const nextBtn = $('#winNext');
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    closeCard();
+    state.idx = (state.idx + 1) % ROOMS.length;
+    show('corridor');
+    paintDoors();
+    enter();
+  });
+  const corrBtn = $('#winCorr');
+  if (corrBtn) corrBtn.addEventListener('click', () => {
+    closeCard();
+    show('corridor');
+    paintDoors();
+  });
+}
 function closeCard() {
   $('#modal').classList.remove('on');
   $('#modal').setAttribute('aria-hidden', 'true');
@@ -1405,6 +1598,15 @@ async function boot() {
   $('#next').addEventListener('click', () => select(state.idx + 1, true));
   $('#enter').addEventListener('click', enter);
   $('#backBtn').addEventListener('click', leave);
+  $('#roomFirstPerson').addEventListener('click', async event => {
+    if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const pending = window.EX?.flushRoomActions?.();
+    if (!pending) return;
+    event.preventDefault();
+    const target = event.currentTarget.href;
+    await pending;
+    location.assign(target);
+  });
   $('#cardClose').addEventListener('click', closeCard);
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeCard(); });
 
@@ -1451,9 +1653,21 @@ async function boot() {
     $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
     if (name === 'pipe') renderPipe();
   }));
-  $('#hintBtn').addEventListener('click', () => {
+  $('#hintBtn').addEventListener('click', async () => {
     const max = Math.max(0, (room().hints || []).length - 1);
-    if (state.hint < max) { state.hint += 1; renderPanel(); }
+    if (state.hint >= max) return;
+    if (window.EX && EX.live && EX.askHint) {
+      const nextLvl = Math.min(3, state.hint + 1);
+      const res = await EX.askHint(room().id, nextLvl);
+      if (res && res.hint) {
+        state.hint = res.level || nextLvl;
+        renderPanel();
+        $('#hintText').textContent = res.hint;
+        return;
+      }
+    }
+    state.hint += 1;
+    renderPanel();
   });
 
   /* ask box: recorded answers out of the box, local model when server.py is up */
@@ -1510,6 +1724,20 @@ async function boot() {
     remain = ROOMS[i].timer;
     show('room');
     syncRoom();
+    if (q.get('from') === 'first-person' && window.EX?.loadRoomState && room().playable) {
+      const id = room().id;
+      state.room = id;
+      try {
+        const saved = await EX.loadRoomState(id);
+        if (state.view === 'room' && room().id === id) {
+          const discovered = new Set([...saved.opened_ids, ...saved.solved_objects]);
+          for (const item of objects()) {
+            if (!item.sealed && discovered.has(item.id)) state.opened.add(item.id);
+          }
+          syncRoom();
+        }
+      } catch { /* The static 2D build can still open the requested room. */ }
+    }
   }
   if (q.get('open')) {
     q.get('open').split(',').forEach(id => {

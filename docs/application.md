@@ -64,11 +64,31 @@ SQLite lookup. The app looks in `data/processed` by default. Set
 `EXIT404_DATA_DIR` to use a different local directory. Restart the server after
 rebuilding the data to refresh the cached scope lists.
 
-Notebook Data returns ranked evidence from the selected real scope with BM25.
+Notebook Data defaults to BM25 from the selected real scope, and the MuSiQue
+collection also accepts `ranker: "semantic" | "hybrid" | "semantic_rerank" |
+"hybrid_rerank" | "multiquery" | "multiquery_rerank" | "iterative_multiquery"`
+in the search request.
 EscapeBench shows scene descriptions, AgentEscapeBench shows visible nodes,
 and MuSiQue shows question-scoped paragraphs. The game’s regular Ask panel
-continues to use the authored room’s opened clues. The benchmark of retrieval
-quality is in notebook 13 and its interpretation is in notebook 14.
+continues to use the authored room’s opened clues. The held-out retrieval
+ablation is in `evaluation/retrieval_enhancement.py` and the multi-hop
+improvement study is in `evaluation/multihop_improvement.py` (reports under
+`results/retrieval_enhancement/` and `results/multihop_improvement/`);
+notebook 13 remains the lightweight app benchmark. For MuSiQue,
+`ranker="multiquery"` uses the configuration selected on MuSiQue train
+(original + entity + natural bridge query, max fusion); `multiquery_rerank`
+is experimental because reranking reduced All-Evidence@5/@10 on held-out dev.
+`ranker="iterative_multiquery"` adds up to two lightweight pseudo-relevance-
+feedback iterations over that frozen multi-query ranking (question-aware
+bridge entities from top-2 seeds, separate question+entity queries, weight
+1.25 max fusion, up to 4 entities per seed). It was tuned and validated only
+on disjoint 900-question MuSiQue train splits: validation All@5/All@10 improved
+0.356/0.588 -> 0.388/0.612 (3+4-hop All@10 +0.033 [+0.008, +0.063]; 4-hop
+All@10 +0.047 [+0.010, +0.080]) while P@1/MRR@10 declined (-0.036/-0.017) and
+latency was 1.73x multiquery (152 ms vs 88 ms mean). It is accepted as an
+optional evidence-completeness ranker, not recommended when top-1 precision
+matters, and `bm25` remains the default. End-to-end answer quality was not
+measured. Report: `results/iterative_multiquery/REPORT.md`.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -79,7 +99,7 @@ quality is in notebook 13 and its interpretation is in notebook 14.
 | GET | `/api/stats` | live usage: runs, p50/p95 latency, tokens, HITL approval rate, code attempts |
 | GET | `/api/notebooks/collections` | dataset availability |
 | GET | `/api/notebooks/scopes?dataset=musique&q=...` | find questions or scenarios |
-| POST | `/api/notebooks/search` | ranked evidence for `{dataset, scope_id, query, top_k}` |
+| POST | `/api/notebooks/search` | ranked evidence for `{dataset, scope_id, query, top_k, ranker?}` (default `bm25`) |
 | GET | `/health` | status + which components are mock/real |
 | POST | `/sessions` `{room_id}` | start a game → `session_id`, `game_state` |
 | GET | `/sessions/{id}/state` | current Game State |

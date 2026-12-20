@@ -1,0 +1,217 @@
+split,baseline,method,label,metric,delta,ci95_low,ci95_high
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),precision_at_1,0.261895,0.238726,0.285902
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),precision_at_3,0.137636,0.127293,0.148393
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),precision_at_5,0.087381,0.080594,0.094251
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),precision_at_10,0.042739,0.039388,0.04609
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),recall_at_1,0.109364,0.099847,0.119881
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),recall_at_3,0.162633,0.150358,0.17515
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),recall_at_5,0.172356,0.159011,0.186012
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),recall_at_10,0.164357,0.151633,0.177254
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),mrr_at_10,0.210156,0.193924,0.227182
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),ndcg_at_10,0.187093,0.176356,0.198397
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),all_evidence_at_5,0.153082,0.134878,0.1717
+test,bm25_legacy,semantic_minilm,Semantic (MiniLM),all_evidence_at_10,0.236657,0.213074,0.259009
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",precision_at_1,0.28465,0.260654,0.309475
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",precision_at_3,0.162736,0.152527,0.173773
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",precision_at_5,0.103848,0.097559,0.110799
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",precision_at_10,0.050972,0.047745,0.054406
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",recall_at_1,0.119914,0.110155,0.130397
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",recall_at_3,0.196456,0.184112,0.21011
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",recall_at_5,0.206902,0.194524,0.221142
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",recall_at_10,0.195904,0.183423,0.209455
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",mrr_at_10,0.227583,0.210791,0.245071
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",ndcg_at_10,0.218784,0.208084,0.230219
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",all_evidence_at_5,0.203972,0.185354,0.223004
+test,bm25_legacy,semantic_bge,"Semantic (BGE, paragraph)",all_evidence_at_10,0.296235,0.273893,0.319404
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_1,0.28465,0.260654,0.309475
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_3,0.162736,0.152527,0.173773
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_5,0.1036,0.097391,0.110633
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_10,0.050931,0.047662,0.054367
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_1,0.119914,0.110155,0.130397
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_3,0.196456,0.184112,0.21011
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_5,0.206661,0.194145,0.22097
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_10,0.195766,0.183457,0.20918
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),mrr_at_10,0.22752,0.210756,0.245012
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),ndcg_at_10,0.218724,0.208078,0.230185
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),all_evidence_at_5,0.204386,0.185767,0.223417
+test,bm25_legacy,hybrid_tuned,Hybrid RRF (4:0.25),all_evidence_at_10,0.295821,0.273893,0.319404
+test,bm25_legacy,multiquery,Multi-query (selected),precision_at_1,0.285064,0.261057,0.309888
+test,bm25_legacy,multiquery,Multi-query (selected),precision_at_3,0.21666,0.205213,0.228803
+test,bm25_legacy,multiquery,Multi-query (selected),precision_at_5,0.139346,0.131982,0.146794
+test,bm25_legacy,multiquery,Multi-query (selected),precision_at_10,0.062681,0.059287,0.066282
+test,bm25_legacy,multiquery,Multi-query (selected),recall_at_1,0.120294,0.110433,0.130568
+test,bm25_legacy,multiquery,Multi-query (selected),recall_at_3,0.267136,0.253723,0.281895
+test,bm25_legacy,multiquery,Multi-query (selected),recall_at_5,0.278134,0.264857,0.293201
+test,bm25_legacy,multiquery,Multi-query (selected),recall_at_10,0.239967,0.227451,0.253897
+test,bm25_legacy,multiquery,Multi-query (selected),mrr_at_10,0.223675,0.207027,0.241442
+test,bm25_legacy,multiquery,Multi-query (selected),ndcg_at_10,0.263838,0.251862,0.276543
+test,bm25_legacy,multiquery,Multi-query (selected),all_evidence_at_5,0.352917,0.333461,0.373614
+test,bm25_legacy,multiquery,Multi-query (selected),all_evidence_at_10,0.406289,0.38312,0.429872
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_1,0.314853,0.292098,0.33885
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_3,0.155703,0.145635,0.165908
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_5,0.084733,0.078527,0.091105
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_10,0.02921,0.026024,0.03252
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_1,0.130603,0.121257,0.1405
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_3,0.187802,0.175835,0.200111
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_5,0.170632,0.158456,0.18315
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_10,0.116984,0.105227,0.129259
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,mrr_at_10,0.245878,0.229388,0.263221
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,ndcg_at_10,0.184814,0.174453,0.195302
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,all_evidence_at_5,0.141498,0.123707,0.158471
+test,bm25_legacy,semantic_bge_rerank,Semantic + pointwise rerank,all_evidence_at_10,0.148118,0.127007,0.169632
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_1,0.314853,0.292098,0.33885
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_3,0.155703,0.145635,0.165908
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_5,0.084733,0.078527,0.091105
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_10,0.02921,0.026024,0.03252
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_1,0.130603,0.121257,0.1405
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_3,0.187802,0.175835,0.200111
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_5,0.170632,0.158456,0.18315
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_10,0.116984,0.105227,0.129259
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),mrr_at_10,0.245878,0.229388,0.263221
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),ndcg_at_10,0.184814,0.174453,0.195302
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),all_evidence_at_5,0.141498,0.123707,0.158471
+test,bm25_legacy,multiquery_rerank,Multi-query + pointwise rerank (rejected),all_evidence_at_10,0.148118,0.127007,0.169632
+test,semantic_minilm,bm25_legacy,BM25 (legacy),precision_at_1,-0.261895,-0.285902,-0.238726
+test,semantic_minilm,bm25_legacy,BM25 (legacy),precision_at_3,-0.137636,-0.148393,-0.127293
+test,semantic_minilm,bm25_legacy,BM25 (legacy),precision_at_5,-0.087381,-0.094251,-0.080594
+test,semantic_minilm,bm25_legacy,BM25 (legacy),precision_at_10,-0.042739,-0.04609,-0.039388
+test,semantic_minilm,bm25_legacy,BM25 (legacy),recall_at_1,-0.109364,-0.119881,-0.099847
+test,semantic_minilm,bm25_legacy,BM25 (legacy),recall_at_3,-0.162633,-0.17515,-0.150358
+test,semantic_minilm,bm25_legacy,BM25 (legacy),recall_at_5,-0.172356,-0.186012,-0.159011
+test,semantic_minilm,bm25_legacy,BM25 (legacy),recall_at_10,-0.164357,-0.177254,-0.151633
+test,semantic_minilm,bm25_legacy,BM25 (legacy),mrr_at_10,-0.210156,-0.227182,-0.193924
+test,semantic_minilm,bm25_legacy,BM25 (legacy),ndcg_at_10,-0.187093,-0.198397,-0.176356
+test,semantic_minilm,bm25_legacy,BM25 (legacy),all_evidence_at_5,-0.153082,-0.1717,-0.134878
+test,semantic_minilm,bm25_legacy,BM25 (legacy),all_evidence_at_10,-0.236657,-0.259009,-0.213074
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",precision_at_1,0.022755,0.005379,0.040132
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",precision_at_3,0.0251,0.016825,0.034202
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",precision_at_5,0.016467,0.011086,0.021845
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",precision_at_10,0.008233,0.00571,0.010799
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",recall_at_1,0.01055,0.003585,0.017585
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",recall_at_3,0.033823,0.024099,0.044753
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",recall_at_5,0.034547,0.024685,0.044305
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",recall_at_10,0.031547,0.0221,0.040893
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",mrr_at_10,0.017427,0.006303,0.028416
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",ndcg_at_10,0.031691,0.02429,0.039039
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",all_evidence_at_5,0.05089,0.03434,0.068266
+test,semantic_minilm,semantic_bge,"Semantic (BGE, paragraph)",all_evidence_at_10,0.059578,0.040132,0.079034
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_1,0.022755,0.005379,0.040132
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_3,0.0251,0.016825,0.034202
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_5,0.016218,0.011003,0.021682
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_10,0.008192,0.005667,0.010799
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_1,0.01055,0.003585,0.017585
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_3,0.033823,0.024099,0.044753
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_5,0.034306,0.024616,0.044133
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_10,0.031409,0.021825,0.040858
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),mrr_at_10,0.017364,0.006219,0.028294
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),ndcg_at_10,0.031631,0.024313,0.03888
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),all_evidence_at_5,0.051303,0.03434,0.06868
+test,semantic_minilm,hybrid_tuned,Hybrid RRF (4:0.25),all_evidence_at_10,0.059164,0.039719,0.07861
+test,semantic_minilm,multiquery,Multi-query (selected),precision_at_1,0.023169,0.005782,0.040546
+test,semantic_minilm,multiquery,Multi-query (selected),precision_at_3,0.079024,0.069094,0.089508
+test,semantic_minilm,multiquery,Multi-query (selected),precision_at_5,0.051965,0.045842,0.058585
+test,semantic_minilm,multiquery,Multi-query (selected),precision_at_10,0.019942,0.017211,0.022963
+test,semantic_minilm,multiquery,Multi-query (selected),recall_at_1,0.01093,0.003896,0.017863
+test,semantic_minilm,multiquery,Multi-query (selected),recall_at_3,0.104503,0.092779,0.117226
+test,semantic_minilm,multiquery,Multi-query (selected),recall_at_5,0.105779,0.093916,0.11788
+test,semantic_minilm,multiquery,Multi-query (selected),recall_at_10,0.07561,0.06599,0.086164
+test,semantic_minilm,multiquery,Multi-query (selected),mrr_at_10,0.013519,0.001877,0.025017
+test,semantic_minilm,multiquery,Multi-query (selected),ndcg_at_10,0.076745,0.067991,0.085287
+test,semantic_minilm,multiquery,Multi-query (selected),all_evidence_at_5,0.199835,0.179551,0.220521
+test,semantic_minilm,multiquery,Multi-query (selected),all_evidence_at_10,0.169632,0.149772,0.191156
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_1,0.052958,0.035157,0.070335
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_3,0.018066,0.009378,0.026483
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_5,-0.002648,-0.007863,0.002733
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_10,-0.013529,-0.016013,-0.010964
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_1,0.021238,0.013789,0.028583
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_3,0.025169,0.01548,0.035066
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_5,-0.001724,-0.011895,0.008553
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_10,-0.047373,-0.056717,-0.038029
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,mrr_at_10,0.035722,0.02416,0.047101
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,ndcg_at_10,-0.002279,-0.009821,0.005167
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,all_evidence_at_5,-0.011585,-0.028548,0.006206
+test,semantic_minilm,semantic_bge_rerank,Semantic + pointwise rerank,all_evidence_at_10,-0.08854,-0.107571,-0.069508
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_1,0.052958,0.035157,0.070335
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_3,0.018066,0.009378,0.026483
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_5,-0.002648,-0.007863,0.002733
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_10,-0.013529,-0.016013,-0.010964
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_1,0.021238,0.013789,0.028583
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_3,0.025169,0.01548,0.035066
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_5,-0.001724,-0.011895,0.008553
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_10,-0.047373,-0.056717,-0.038029
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),mrr_at_10,0.035722,0.02416,0.047101
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),ndcg_at_10,-0.002279,-0.009821,0.005167
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),all_evidence_at_5,-0.011585,-0.028548,0.006206
+test,semantic_minilm,multiquery_rerank,Multi-query + pointwise rerank (rejected),all_evidence_at_10,-0.08854,-0.107571,-0.069508
+test,semantic_bge,bm25_legacy,BM25 (legacy),precision_at_1,-0.28465,-0.309475,-0.260654
+test,semantic_bge,bm25_legacy,BM25 (legacy),precision_at_3,-0.162736,-0.173773,-0.152527
+test,semantic_bge,bm25_legacy,BM25 (legacy),precision_at_5,-0.103848,-0.110799,-0.097559
+test,semantic_bge,bm25_legacy,BM25 (legacy),precision_at_10,-0.050972,-0.054406,-0.047745
+test,semantic_bge,bm25_legacy,BM25 (legacy),recall_at_1,-0.119914,-0.130397,-0.110155
+test,semantic_bge,bm25_legacy,BM25 (legacy),recall_at_3,-0.196456,-0.21011,-0.184112
+test,semantic_bge,bm25_legacy,BM25 (legacy),recall_at_5,-0.206902,-0.221142,-0.194524
+test,semantic_bge,bm25_legacy,BM25 (legacy),recall_at_10,-0.195904,-0.209455,-0.183423
+test,semantic_bge,bm25_legacy,BM25 (legacy),mrr_at_10,-0.227583,-0.245071,-0.210791
+test,semantic_bge,bm25_legacy,BM25 (legacy),ndcg_at_10,-0.218784,-0.230219,-0.208084
+test,semantic_bge,bm25_legacy,BM25 (legacy),all_evidence_at_5,-0.203972,-0.223004,-0.185354
+test,semantic_bge,bm25_legacy,BM25 (legacy),all_evidence_at_10,-0.296235,-0.319404,-0.273893
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),precision_at_1,-0.022755,-0.040132,-0.005379
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),precision_at_3,-0.0251,-0.034202,-0.016825
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),precision_at_5,-0.016467,-0.021845,-0.011086
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),precision_at_10,-0.008233,-0.010799,-0.00571
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),recall_at_1,-0.01055,-0.017585,-0.003585
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),recall_at_3,-0.033823,-0.044753,-0.024099
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),recall_at_5,-0.034547,-0.044305,-0.024685
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),recall_at_10,-0.031547,-0.040893,-0.0221
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),mrr_at_10,-0.017427,-0.028416,-0.006303
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),ndcg_at_10,-0.031691,-0.039039,-0.02429
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),all_evidence_at_5,-0.05089,-0.068266,-0.03434
+test,semantic_bge,semantic_minilm,Semantic (MiniLM),all_evidence_at_10,-0.059578,-0.079034,-0.040132
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_1,0.0,0.0,0.0
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_3,0.0,0.0,0.0
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_5,-0.000248,-0.000662,0.000165
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),precision_at_10,-4.1e-05,-0.00029,0.000207
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_1,0.0,0.0,0.0
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_3,0.0,0.0,0.0
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_5,-0.000241,-0.001034,0.000621
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),recall_at_10,-0.000138,-0.001103,0.000794
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),mrr_at_10,-6.3e-05,-0.000168,6e-06
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),ndcg_at_10,-5.9e-05,-0.000427,0.000287
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),all_evidence_at_5,0.000414,-0.000827,0.002069
+test,semantic_bge,hybrid_tuned,Hybrid RRF (4:0.25),all_evidence_at_10,-0.000414,-0.002482,0.001241
+test,semantic_bge,multiquery,Multi-query (selected),precision_at_1,0.000414,-0.001655,0.002482
+test,semantic_bge,multiquery,Multi-query (selected),precision_at_3,0.053924,0.045511,0.062612
+test,semantic_bge,multiquery,Multi-query (selected),precision_at_5,0.035499,0.030285,0.040712
+test,semantic_bge,multiquery,Multi-query (selected),precision_at_10,0.011709,0.009433,0.014067
+test,semantic_bge,multiquery,Multi-query (selected),recall_at_1,0.000379,-0.000552,0.00131
+test,semantic_bge,multiquery,Multi-query (selected),recall_at_3,0.07068,0.060611,0.081368
+test,semantic_bge,multiquery,Multi-query (selected),recall_at_5,0.071232,0.061853,0.080783
+test,semantic_bge,multiquery,Multi-query (selected),recall_at_10,0.044063,0.035649,0.052476
+test,semantic_bge,multiquery,Multi-query (selected),mrr_at_10,-0.003908,-0.007568,-0.0005
+test,semantic_bge,multiquery,Multi-query (selected),ndcg_at_10,0.045054,0.039836,0.050784
+test,semantic_bge,multiquery,Multi-query (selected),all_evidence_at_5,0.148945,0.131982,0.167149
+test,semantic_bge,multiquery,Multi-query (selected),all_evidence_at_10,0.110054,0.093091,0.126603
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_1,0.030203,0.013653,0.046752
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_3,-0.007034,-0.016136,0.001793
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_5,-0.019115,-0.024245,-0.01423
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,precision_at_10,-0.021763,-0.024369,-0.019197
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_1,0.010688,0.003964,0.017205
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_3,-0.008654,-0.019066,0.001725
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_5,-0.036271,-0.046028,-0.026892
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,recall_at_10,-0.07892,-0.088299,-0.069646
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,mrr_at_10,0.018295,0.008105,0.028471
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,ndcg_at_10,-0.03397,-0.041277,-0.026837
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,all_evidence_at_5,-0.062474,-0.079437,-0.045925
+test,semantic_bge,semantic_bge_rerank,Semantic + pointwise rerank,all_evidence_at_10,-0.148118,-0.167149,-0.130327
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_1,0.030203,0.013653,0.046752
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_3,-0.007034,-0.016136,0.001793
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_5,-0.019115,-0.024245,-0.01423
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),precision_at_10,-0.021763,-0.024369,-0.019197
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_1,0.010688,0.003964,0.017205
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_3,-0.008654,-0.019066,0.001725
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_5,-0.036271,-0.046028,-0.026892
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),recall_at_10,-0.07892,-0.088299,-0.069646
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),mrr_at_10,0.018295,0.008105,0.028471
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),ndcg_at_10,-0.03397,-0.041277,-0.026837
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),all_evidence_at_5,-0.062474,-0.079437,-0.045925
+test,semantic_bge,multiquery_rerank,Multi-query + pointwise rerank (rejected),all_evidence_at_10,-0.148118,-0.167149,-0.130327

@@ -1,20 +1,48 @@
 {
  "001": {
+  "puzzle_type": "enter_code",
   "objects": {
    "e3": "0801"
   },
   "room_code": "0801"
  },
  "002": {
+  "puzzle_type": "select_record",
   "objects": {
    "e3": "0341"
   },
   "room_code": "0341"
  },
  "003": {
+  "puzzle_type": "submit_order",
   "objects": {
    "e3": "1120"
   },
   "room_code": "1120"
+ },
+ "004": {
+  "objects": {
+   "e3": "blue"
+  }
+ },
+ "005": {
+  "objects": {
+   "e3": "obsidian,wax,press,ivory"
+  }
+ },
+ "006": {
+  "objects": {
+   "e3": "ives,vale,rook"
+  }
+ },
+ "007": {
+  "objects": {
+   "e3": "display"
+  }
+ },
+ "008": {
+  "objects": {
+   "e3": "bracket,moth,intake"
+  }
  }
 }

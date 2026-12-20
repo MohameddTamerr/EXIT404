@@ -514,9 +514,9 @@
    "name": "The Silent Archive",
    "year": 1983,
    "cam": "Cam 06 · interior · rec 1983",
-   "desc": "Paper, dust and daylight, 1983. The catalogue room nobody was allowed to touch.",
+   "desc": "Paper, dust and daylight, 1983. Catalogue desk, afternoon shift",
    "theme": "silent",
-   "playable": false,
+   "playable": true,
    "timer": 420,
    "sound": "creak",
    "music": "drone",
@@ -578,22 +578,138 @@
    ],
    "objects": [
     {
-     "id": "x1",
-     "kind": "prop",
-     "short": "Box file",
-     "label": "Box file on the desk",
-     "style": "left:58%;bottom:27.5%;width:112px;height:44px",
-     "aria": "Box file on the desk",
-     "sealed": true,
-     "title": "The Silent Archive",
-     "lead": "A box file tied with green tape, sitting on the desk where the cataloguer left it.",
-     "big": "SEALED",
-     "note": "Room 004 · one object logged · no puzzle in this build",
-     "rest": "desk"
+     "id": "e1",
+     "kind": "note",
+     "short": "Refile order",
+     "label": "Refile order pinned to the wall",
+     "style": "left:8%;top:10%;width:154px;height:135px",
+     "aria": "Refile order pinned to the wall",
+     "title": "Refile order",
+     "lead": "Catalogue desk, afternoon shift",
+     "big": "The original face sheet is missing. File the surviving impression where someone who only knows the original heading can still find it.",
+     "note": "Use a folio approved for the job's docket. Several folios keep impressions, so check how each is indexed.",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Refile order"
+    },
+    {
+     "id": "e2",
+     "kind": "book",
+     "short": "Blue folio",
+     "label": "Blue folio on the desk",
+     "style": "left:32%;bottom:30%;width:150px;height:76px",
+     "aria": "Blue folio on the desk",
+     "title": "Blue folio",
+     "lead": "Folio classification card",
+     "big": "Keeps substitute impressions under their original heading. The original sheet is optional.",
+     "note": "Approved stock for BRACKET and AXLE.",
+     "rest": "shelf"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Catalogue cabinet",
+     "label": "Catalogue cabinet filing dial",
+     "style": "left:auto;right:8%;top:25%;width:170px;height:175px",
+     "aria": "Catalogue cabinet filing dial",
+     "title": "Catalogue cabinet filing dial",
+     "lead": "",
+     "big": "",
+     "note": "",
+     "rest": "wall",
+     "stencil": "FOLIO INDEX · 04",
+     "prompt": "Choose a folio class that satisfies the refile order and is approved for the active docket.",
+     "candidates": [
+      {
+       "id": "glass",
+       "label": "Glass folio"
+      },
+      {
+       "id": "ash",
+       "label": "Ash folio"
+      },
+      {
+       "id": "blue",
+       "label": "Blue folio"
+      },
+      {
+       "id": "soot",
+       "label": "Soot folio"
+      }
+     ],
+     "requiredEvidence": [
+      {
+       "roomId": "004",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "004",
+       "objectId": "e2"
+      },
+      {
+       "roomId": "004",
+       "objectId": "e4"
+      },
+      {
+       "roomId": "004",
+       "objectId": "e5"
+      },
+      {
+       "roomId": "004",
+       "objectId": "e6"
+      }
+     ],
+     "puzzleType": "select_record",
+     "codeHash": "d8a8c2894495e7994239ba041139fe59c6f567b4f14f8296aef5a8b000e011a9"
+    },
+    {
+     "id": "e4",
+     "kind": "box",
+     "short": "Soot folio",
+     "label": "Soot folio in the open drawer",
+     "style": "left:48%;bottom:22%;width:154px;height:90px",
+     "aria": "Soot folio in the open drawer",
+     "title": "Soot folio",
+     "lead": "Folio classification card",
+     "big": "Holds an impression behind its original face sheet. If the face sheet is lost, the two pieces cannot be registered together.",
+     "note": "Approved stock for BRACKET and SPOOL.",
+     "rest": "shelf",
+     "onBox": [
+      "Soot folio",
+      "Folio classification card"
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "note",
+     "short": "Glass and Ash folios",
+     "label": "Two folio cards on the side table",
+     "style": "left:auto;right:29%;top:12%;width:174px;height:125px",
+     "aria": "Two folio cards on the side table",
+     "title": "Glass and Ash folios",
+     "lead": "Folio classification cards",
+     "big": "Glass: Holds replacement impressions under a new accession number. A search for the former heading returns no entry. Approved for SPOOL and AXLE.\nAsh: Holds replacement impressions written up under their original headings. Approved for SPOOL only.",
+     "note": "",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>05</b>Glass and Ash folios"
+    },
+    {
+     "id": "e6",
+     "kind": "book",
+     "short": "Docket register",
+     "label": "Docket register beside the card index",
+     "style": "left:auto;right:30%;bottom:24%;width:174px;height:105px",
+     "aria": "Docket register beside the card index",
+     "title": "Docket register",
+     "lead": "Active work jackets",
+     "big": "VESPERA · BRACKET\nFINCH · SPOOL\nMINNOW · AXLE",
+     "note": "The refile order on the wall belongs to the Vespera work jacket.",
+     "rest": "shelf"
     }
    ],
    "hints": [
-    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+    "Start with the refile order. Identify what has to remain searchable.",
+    "Find the active work jacket in the docket register and compare it with the approval notes on the folios.",
+    "Test each class on three points. It must accept an impression alone, keep the original heading searchable, and be approved for this docket."
    ],
    "stage": {
     "floor": 64,
@@ -602,6 +718,17 @@
      "y": 58,
      "desk": false
     }
+   },
+   "puzzleType": "select_record",
+   "code": {
+    "from": [
+     "e1",
+     "e2",
+     "e4",
+     "e5",
+     "e6"
+    ],
+    "label": "evidence-supported answer"
    }
   },
   {
@@ -609,9 +736,9 @@
    "name": "Obsidian & Ivory",
    "year": 2003,
    "cam": "Cam 07 · interior · rec 2003",
-   "desc": "Black stone and ivory, 2003. A room built to look like nothing was ever stored here.",
+   "desc": "Black stone and ivory, 2003. Instructions engraved inside the cover",
    "theme": "obsidian",
-   "playable": false,
+   "playable": true,
    "timer": 420,
    "sound": "chime",
    "music": "string",
@@ -673,22 +800,136 @@
    ],
    "objects": [
     {
-     "id": "x1",
-     "kind": "prop",
-     "short": "Plinth object",
-     "label": "Object on the plinth",
-     "style": "left:44%;bottom:32.5%;width:120px;height:70px",
-     "aria": "Object on the plinth",
-     "sealed": true,
-     "title": "Obsidian & Ivory",
-     "lead": "A single object on a stone plinth, lit from both sides. Nothing else in the room is allowed to be noticed.",
-     "big": "SEALED",
-     "note": "Room 005 · one object logged · no puzzle in this build",
-     "rest": "desk"
+     "id": "e1",
+     "kind": "note",
+     "short": "Reader instructions",
+     "label": "Ivory message reader instructions",
+     "style": "left:8%;top:10%;width:180px;height:145px",
+     "aria": "Ivory message reader instructions",
+     "title": "Using the four-strip reader",
+     "lead": "Instructions engraved inside the cover",
+     "big": "Begin at the hollow circle and finish at the solid square. Butt each strip's right edge against the matching cut on the next strip's left edge. Read the resulting message from left to right.",
+     "note": "The blanks in the reader are all the same width. Use the cuts and end marks to orient the message.",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Reader instructions"
+    },
+    {
+     "id": "e2",
+     "kind": "note",
+     "short": "Wax strip",
+     "label": "Message strip in a wax-lined tray",
+     "style": "left:30%;bottom:29%;width:150px;height:82px",
+     "aria": "Message strip in a wax-lined tray",
+     "title": "Wax strip",
+     "lead": "Left edge: single tooth. Right edge: wide notch.",
+     "big": "wrap the carbon impression",
+     "note": "",
+     "rest": "shelf",
+     "onPaper": "<span>FILED EVIDENCE</span><b>02</b>Wax strip"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Message reader",
+     "label": "Four-strip message reader on the plinth",
+     "style": "left:auto;right:8%;top:24%;width:180px;height:180px",
+     "aria": "Four-strip message reader on the plinth",
+     "title": "Four-strip message reader on the plinth",
+     "lead": "",
+     "big": "",
+     "note": "",
+     "rest": "wall",
+     "stencil": "STRIP READER · 05",
+     "prompt": "Rebuild the message in the reader. Select the fragments in reading order.",
+     "orderItems": [
+      {
+       "id": "wax",
+       "label": "wrap the carbon impression"
+      },
+      {
+       "id": "ivory",
+       "label": "for hand delivery"
+      },
+      {
+       "id": "press",
+       "label": "and mark the wrapper"
+      },
+      {
+       "id": "obsidian",
+       "label": "at the close of shift"
+      }
+     ],
+     "requiredEvidence": [
+      {
+       "roomId": "005",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "005",
+       "objectId": "e2"
+      },
+      {
+       "roomId": "005",
+       "objectId": "e4"
+      },
+      {
+       "roomId": "005",
+       "objectId": "e5"
+      },
+      {
+       "roomId": "005",
+       "objectId": "e6"
+      }
+     ],
+     "puzzleType": "submit_order",
+     "codeHash": "7a3ba767fddfa60f516bb72b5b243fc2f5e36601015f79cadcbd23b0e6f9106a"
+    },
+    {
+     "id": "e4",
+     "kind": "note",
+     "short": "Obsidian strip",
+     "label": "Message strip against the black stone",
+     "style": "left:47%;bottom:23%;width:170px;height:80px",
+     "aria": "Message strip against the black stone",
+     "title": "Obsidian strip",
+     "lead": "Left edge: hollow circle. Right edge: single tooth.",
+     "big": "at the close of shift",
+     "note": "",
+     "rest": "shelf",
+     "onPaper": "<span>FILED EVIDENCE</span><b>04</b>Obsidian strip"
+    },
+    {
+     "id": "e5",
+     "kind": "note",
+     "short": "Ivory strip",
+     "label": "Message strip under the ivory weight",
+     "style": "left:auto;right:29%;top:11%;width:170px;height:145px",
+     "aria": "Message strip under the ivory weight",
+     "title": "Ivory strip",
+     "lead": "Left edge: double tooth. Right edge: solid square.",
+     "big": "for hand delivery",
+     "note": "",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>05</b>Ivory strip"
+    },
+    {
+     "id": "e6",
+     "kind": "book",
+     "short": "Press copy",
+     "label": "Press copy with a message strip clipped to it",
+     "style": "left:auto;right:30%;bottom:24%;width:172px;height:100px",
+     "aria": "Press copy with a message strip clipped to it",
+     "title": "Press copy",
+     "lead": "Attached strip. Left edge: wide notch. Right edge: double tooth.",
+     "big": "and mark the wrapper",
+     "note": "Residual impressions from the press: Vespera's wrapper was stamped with a notch on the right. Finch's wrapper was stamped with a notch on the left.",
+     "rest": "shelf"
     }
    ],
    "hints": [
-    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+    "Read the engraving on the cover before trying to arrange the message.",
+    "Note both edges of each fragment. The engraving distinguishes the end marks from the cuts that join two strips.",
+    "Anchor the fragments carrying the end marks. Follow the exposed cut from the starting fragment, and verify that each joint and the last edge fit."
    ],
    "stage": {
     "floor": 62,
@@ -697,6 +938,17 @@
      "y": 48,
      "desk": true
     }
+   },
+   "puzzleType": "submit_order",
+   "code": {
+    "from": [
+     "e1",
+     "e2",
+     "e4",
+     "e5",
+     "e6"
+    ],
+    "label": "evidence-supported answer"
    }
   },
   {
@@ -704,9 +956,9 @@
    "name": "The Forgotten Room",
    "year": 1979,
    "cam": "Cam 08 · interior · rec 1979",
-   "desc": "Dust and a bare bulb, 1979. The key was lost, then the room, then the reason for the room.",
+   "desc": "Dust and a bare bulb, 1979. End-of-shift notice",
    "theme": "forgot",
-   "playable": false,
+   "playable": true,
    "timer": 480,
    "sound": "thunder",
    "music": "uneasy",
@@ -761,23 +1013,153 @@
    ],
    "objects": [
     {
-     "id": "x1",
-     "kind": "crate",
-     "short": "Trunk",
-     "label": "Stacked trunk",
-     "style": "left:10%;bottom:36%;width:120px;height:78px",
-     "aria": "Stacked trunk",
-     "sealed": true,
-     "stencil": "PROP · 06",
-     "title": "The Forgotten Room",
-     "lead": "A trunk on top of a trunk, strapped and dusted over. The strap is still buckled.",
-     "big": "SEALED",
-     "note": "Room 006 · one object logged · no puzzle in this build",
-     "rest": "desk"
+     "id": "e1",
+     "kind": "note",
+     "short": "Claims notice",
+     "label": "Claims notice above the trunks",
+     "style": "left:8%;top:9%;width:164px;height:158px",
+     "aria": "Claims notice above the trunks",
+     "title": "Unclaimed locker keys",
+     "lead": "End-of-shift notice",
+     "big": "The three locker envelopes are filed by call sign. Restore the names of the staff who claimed them. Compare issue marks with the actual key returns. Cancelled cards are still in the drawer.",
+     "note": "",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Claims notice"
+    },
+    {
+     "id": "e2",
+     "kind": "book",
+     "short": "Key returns",
+     "label": "Key return ledger on the desk",
+     "style": "left:27%;bottom:27%;width:170px;height:106px",
+     "aria": "Key return ledger on the desk",
+     "title": "Key return ledger",
+     "lead": "Three active returns",
+     "big": "Nell Ives · brass key on canvas string\nOren Vale · iron key on wool string\nSima Rook · brass key on wool string",
+     "note": "Mara Pell's key assignment was cancelled. Her card was kept for the end-of-month count.",
+     "rest": "shelf"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Locker index",
+     "label": "Locker claim index on the standing cabinet",
+     "style": "left:auto;right:8%;top:22%;width:174px;height:180px",
+     "aria": "Locker claim index on the standing cabinet",
+     "title": "Locker claim index on the standing cabinet",
+     "lead": "",
+     "big": "",
+     "note": "",
+     "rest": "wall",
+     "stencil": "CLAIM BOARD · 06",
+     "prompt": "Assign each call sign to the staff member whose returned key matches both marks.",
+     "candidates": [
+      {
+       "id": "pell",
+       "label": "Mara Pell"
+      },
+      {
+       "id": "rook",
+       "label": "Sima Rook"
+      },
+      {
+       "id": "ives",
+       "label": "Nell Ives"
+      },
+      {
+       "id": "vale",
+       "label": "Oren Vale"
+      }
+     ],
+     "matchItems": [
+      {
+       "id": "moth",
+       "label": "Moth"
+      },
+      {
+       "id": "tern",
+       "label": "Tern"
+      },
+      {
+       "id": "wren",
+       "label": "Wren"
+      }
+     ],
+     "puzzleMode": "match",
+     "requiredEvidence": [
+      {
+       "roomId": "006",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "006",
+       "objectId": "e2"
+      },
+      {
+       "roomId": "006",
+       "objectId": "e4"
+      },
+      {
+       "roomId": "006",
+       "objectId": "e5"
+      },
+      {
+       "roomId": "006",
+       "objectId": "e6"
+      }
+     ],
+     "puzzleType": "submit_order",
+     "codeHash": "e962f8930ece9d6512218a90ca317fa0eedb8d649af6dbb2a6eaa8340efe9466"
+    },
+    {
+     "id": "e4",
+     "kind": "box",
+     "short": "Locker envelopes",
+     "label": "Locker envelopes inside an open trunk",
+     "style": "left:48%;bottom:22%;width:170px;height:115px",
+     "aria": "Locker envelopes inside an open trunk",
+     "title": "Locker envelopes",
+     "lead": "Read the marks on the backs.",
+     "big": "MOTH · diamond stamp, dry-knot ticket\nTERN · ring stamp, soft-knot ticket\nWREN · diamond stamp, soft-knot ticket",
+     "note": "The same stamp appears on multiple envelopes. The knot ticket is a second check.",
+     "rest": "floor",
+     "onBox": [
+      "Locker envelopes",
+      "Read the marks on the backs."
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "book",
+     "short": "Stamp guide",
+     "label": "Stamp guide in the dispatch box",
+     "style": "left:auto;right:29%;top:10%;width:190px;height:148px",
+     "aria": "Stamp guide in the dispatch box",
+     "title": "Dispatch office stamp guide",
+     "lead": "Locker stamps and transfer marks",
+     "big": "A diamond denotes brass. A ring denotes iron.",
+     "note": "For hand-delivered wrappers only: a right-hand notch is the witness mark for MOTH. A left-hand notch is the witness mark for TERN.",
+     "rest": "wall"
+    },
+    {
+     "id": "e6",
+     "kind": "note",
+     "short": "Knot tickets",
+     "label": "Knot ticket chart under the bare bulb",
+     "style": "left:auto;right:28%;bottom:22%;width:180px;height:120px",
+     "aria": "Knot ticket chart under the bare bulb",
+     "title": "Knot ticket chart",
+     "lead": "Stockroom, pasted into the back of a ticket book",
+     "big": "Canvas string dries stiff and takes a DRY-KNOT ticket. Wool string takes a SOFT-KNOT ticket.",
+     "note": "",
+     "rest": "shelf",
+     "onPaper": "<span>FILED EVIDENCE</span><b>06</b>Knot tickets"
     }
    ],
    "hints": [
-    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+    "Look for one record filed by name and another filed by call sign.",
+    "Gather the envelopes, the key return ledger, and the guides that explain their marks.",
+    "Translate each envelope's two marks into material and string. Compare those two attributes together against each active return."
    ],
    "stage": {
     "floor": 60,
@@ -793,6 +1175,17 @@
      "y": 46,
      "desk": true
     }
+   },
+   "puzzleType": "submit_order",
+   "code": {
+    "from": [
+     "e1",
+     "e2",
+     "e4",
+     "e5",
+     "e6"
+    ],
+    "label": "evidence-supported answer"
    }
   },
   {
@@ -800,9 +1193,9 @@
    "name": "Industrial Lockdown",
    "year": 1998,
    "cam": "Cam 09 · interior · rec 1998",
-   "desc": "Concrete and hazard paint, 1998. The lockdown was called and never lifted.",
+   "desc": "Concrete and hazard paint, 1998. Training sorter exercise",
    "theme": "industrial",
-   "playable": false,
+   "playable": true,
    "timer": 360,
    "sound": "heavy",
    "music": "drone",
@@ -860,23 +1253,138 @@
    ],
    "objects": [
     {
-     "id": "x1",
-     "kind": "crate",
-     "short": "Tool crate",
-     "label": "Tool crate on the floor",
-     "style": "left:62%;bottom:22.5%;width:150px;height:104px",
-     "aria": "Tool crate",
-     "sealed": true,
-     "stencil": "LOCK · 07",
-     "title": "Industrial Lockdown",
-     "lead": "A steel tool crate under the hazard line. The latch is padlocked and the padlock is not in the room.",
-     "big": "SEALED",
-     "note": "Room 007 · one object logged · no puzzle in this build",
-     "rest": "desk"
+     "id": "e1",
+     "kind": "note",
+     "short": "Shutter ticket",
+     "label": "Shutter ticket clipped to the tool crate",
+     "style": "left:8%;top:10%;width:170px;height:155px",
+     "aria": "Shutter ticket clipped to the tool crate",
+     "title": "Shutter held pending review",
+     "lead": "Training sorter exercise",
+     "big": "The room exit is held until the simulated sorter's malfunction is classified. An operator reported that the status board keeps showing the previous drawer. Use the test run and inspect the output before filing a diagnosis.",
+     "note": "",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Shutter ticket"
+    },
+    {
+     "id": "e2",
+     "kind": "book",
+     "short": "Sorter event log",
+     "label": "Sorter event log at the instrument bench",
+     "style": "left:28%;bottom:28%;width:175px;height:112px",
+     "aria": "Sorter event log at the instrument bench",
+     "title": "Sorter event log",
+     "lead": "Training run · card Q7",
+     "big": "Arrival sensor registered a card. Tag reader decoded Q7. The routing table assigned Q7 to drawer four. Tray position feedback reported drawer four.",
+     "note": "The status board still displayed drawer two, the previous run's destination.",
+     "rest": "shelf"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Shutter review panel",
+     "label": "Shutter review panel",
+     "style": "left:auto;right:8%;top:22%;width:180px;height:175px",
+     "aria": "Shutter review panel",
+     "title": "Shutter review panel",
+     "lead": "",
+     "big": "",
+     "note": "",
+     "rest": "wall",
+     "stencil": "SORTER REVIEW · 07",
+     "prompt": "Identify the failed stage of the training sorter.",
+     "candidates": [
+      {
+       "id": "drive",
+       "label": "Drawer drive"
+      },
+      {
+       "id": "sensor",
+       "label": "Arrival sensor"
+      },
+      {
+       "id": "display",
+       "label": "Display cache"
+      },
+      {
+       "id": "reader",
+       "label": "Tag reader"
+      }
+     ],
+     "requiredEvidence": [
+      {
+       "roomId": "007",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "007",
+       "objectId": "e2"
+      },
+      {
+       "roomId": "007",
+       "objectId": "e4"
+      },
+      {
+       "roomId": "007",
+       "objectId": "e5"
+      },
+      {
+       "roomId": "007",
+       "objectId": "e6"
+      }
+     ],
+     "puzzleType": "select_record",
+     "codeHash": "20e6ac3793fce428e59aed2a265f7c22341d9a8803d87f42de1376257abcf104"
+    },
+    {
+     "id": "e4",
+     "kind": "box",
+     "short": "Test drawer",
+     "label": "Test drawer beside the sorter bench",
+     "style": "left:49%;bottom:22%;width:174px;height:104px",
+     "aria": "Test drawer beside the sorter bench",
+     "title": "Test drawer inspection",
+     "lead": "Drawer four, opened by the training operator",
+     "big": "The test card is physically present in drawer four. Its printed tag reads Q7.",
+     "note": "The operator left the card in place so the next reviewer could verify the result.",
+     "rest": "shelf",
+     "onBox": [
+      "Test drawer",
+      "Drawer four, opened by the training "
+     ]
+    },
+    {
+     "id": "e5",
+     "kind": "note",
+     "short": "Sorter diagram",
+     "label": "Sorter diagram on the workshop wall",
+     "style": "left:auto;right:29%;top:10%;width:190px;height:150px",
+     "aria": "Sorter diagram on the workshop wall",
+     "title": "Sorter training diagram",
+     "lead": "Four stages of a successful test",
+     "big": "Arrival sensor notices the inserted card. Tag reader reads its identifier. Drawer drive sends the card to the assigned drawer. Display cache keeps a copy of the last reported position for the status board.",
+     "note": "The display cache does not direct the drawer drive.",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>05</b>Sorter diagram"
+    },
+    {
+     "id": "e6",
+     "kind": "book",
+     "short": "Vespera trip sheet",
+     "label": "Vespera trip sheet in the records tray",
+     "style": "left:auto;right:7%;bottom:24%;width:186px;height:125px",
+     "aria": "Vespera trip sheet in the records tray",
+     "title": "Vespera trip sheet",
+     "lead": "Copy enclosed for the eventual case review",
+     "big": "Receipt recorded at intake. No departure receipt on file. Its dispatch line was left blank.",
+     "note": "There is a pencil note in the margin: The stock board said OUT. Check the receipts.",
+     "rest": "shelf"
     }
    ],
    "hints": [
-    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+    "Check where the test card actually ended up.",
+    "Compare the test drawer and event log against the diagram. The trip sheet is a separate record worth keeping.",
+    "Trace the card from insertion to its observed destination. For each stage, ask what would have changed in the evidence if that stage had failed."
    ],
    "stage": {
     "floor": 58,
@@ -885,6 +1393,17 @@
      "y": 44,
      "desk": true
     }
+   },
+   "puzzleType": "select_record",
+   "code": {
+    "from": [
+     "e1",
+     "e2",
+     "e4",
+     "e5",
+     "e6"
+    ],
+    "label": "evidence-supported answer"
    }
   },
   {
@@ -892,9 +1411,9 @@
    "name": "The Case File",
    "year": 2011,
    "cam": "Cam 10 · interior · rec 2011",
-   "desc": "Cork board and red string, 2011. Somebody was building a case and got as far as the door.",
+   "desc": "Cork board and red string, 2011. Final assessment",
    "theme": "casefile",
-   "playable": false,
+   "playable": true,
    "timer": 360,
    "sound": "lock",
    "music": "hum",
@@ -948,22 +1467,192 @@
    ],
    "objects": [
     {
-     "id": "x1",
-     "kind": "prop",
-     "short": "Folder",
-     "label": "Case folder on the desk",
-     "style": "left:54%;bottom:25.5%;width:104px;height:38px",
-     "aria": "Case folder on the desk",
-     "sealed": true,
-     "title": "The Case File",
-     "lead": "A case folder, closed, on the desk under the board. Every photograph on the board points at it.",
-     "big": "SEALED",
-     "note": "Room 008 · one object logged · no puzzle in this build",
-     "rest": "desk"
+     "id": "e1",
+     "kind": "note",
+     "short": "Case brief",
+     "label": "Vespera case brief pinned to the board",
+     "style": "left:8%;top:10%;width:180px;height:150px",
+     "aria": "Vespera case brief pinned to the board",
+     "title": "Vespera investigation",
+     "lead": "Final assessment",
+     "big": "The original case review stops at three blank findings. Establish the filing docket, the witness to the wrapped impression, and the last supported custody state.",
+     "note": "The expedition's evidence inventory retains copies of records from earlier rooms.",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Case brief",
+     "crossRoomRefs": [
+      {
+       "roomId": "004",
+       "objectId": "e6"
+      },
+      {
+       "roomId": "005",
+       "objectId": "e6"
+      },
+      {
+       "roomId": "006",
+       "objectId": "e5"
+      },
+      {
+       "roomId": "007",
+       "objectId": "e6"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "kind": "book",
+     "short": "Filing index",
+     "label": "Filing index on the interview desk",
+     "style": "left:29%;bottom:25%;width:168px;height:104px",
+     "aria": "Filing index on the interview desk",
+     "title": "Filing index",
+     "lead": "Docket precedes transfer",
+     "big": "A docket mark identifies the original work jacket. Later wrapper marks describe handling and cannot identify the jacket.",
+     "note": "For the docket finding, consult the original docket register.",
+     "rest": "shelf"
+    },
+    {
+     "id": "e3",
+     "kind": "safe",
+     "short": "Case board",
+     "label": "Final case board",
+     "style": "left:auto;right:8%;top:22%;width:184px;height:180px",
+     "aria": "Final case board",
+     "title": "Final case board",
+     "lead": "",
+     "big": "",
+     "note": "",
+     "rest": "wall",
+     "stencil": "CASE BOARD · 08",
+     "prompt": "Complete the case from your recovered records. File one supported finding under each heading.",
+     "candidates": [
+      {
+       "id": "spool",
+       "label": "Spool"
+      },
+      {
+       "id": "released",
+       "label": "Released"
+      },
+      {
+       "id": "tern",
+       "label": "Tern"
+      },
+      {
+       "id": "bracket",
+       "label": "Bracket"
+      },
+      {
+       "id": "intake",
+       "label": "Held at intake"
+      },
+      {
+       "id": "moth",
+       "label": "Moth"
+      }
+     ],
+     "matchItems": [
+      {
+       "id": "docket",
+       "label": "Original docket"
+      },
+      {
+       "id": "witness",
+       "label": "Transfer witness"
+      },
+      {
+       "id": "custody",
+       "label": "Last verified custody"
+      }
+     ],
+     "puzzleMode": "match",
+     "requiredEvidence": [
+      {
+       "roomId": "008",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "008",
+       "objectId": "e2"
+      },
+      {
+       "roomId": "008",
+       "objectId": "e4"
+      },
+      {
+       "roomId": "008",
+       "objectId": "e5"
+      },
+      {
+       "roomId": "008",
+       "objectId": "e6"
+      },
+      {
+       "roomId": "004",
+       "objectId": "e6"
+      },
+      {
+       "roomId": "005",
+       "objectId": "e6"
+      },
+      {
+       "roomId": "006",
+       "objectId": "e5"
+      },
+      {
+       "roomId": "007",
+       "objectId": "e6"
+      }
+     ],
+     "puzzleType": "submit_order",
+     "codeHash": "ed2ebf1a482aa4ae1ef3dec1ae7937a5941dd563523ae6aa3002ad9e2ed7e3e4"
+    },
+    {
+     "id": "e4",
+     "kind": "note",
+     "short": "Witness standard",
+     "label": "Witness standard in the case folder",
+     "style": "left:50%;bottom:22%;width:180px;height:105px",
+     "aria": "Witness standard in the case folder",
+     "title": "Witness standard",
+     "lead": "Handling records",
+     "big": "Record the call sign carried by a hand-delivery wrapper. Read the physical mark on the press copy and look it up in the dispatch office's stamp guide.",
+     "note": "A name or unsigned note does not stand in for the witness mark.",
+     "rest": "shelf",
+     "onPaper": "<span>FILED EVIDENCE</span><b>04</b>Witness standard"
+    },
+    {
+     "id": "e5",
+     "kind": "book",
+     "short": "Custody standard",
+     "label": "Custody standard by the board",
+     "style": "left:auto;right:29%;top:10%;width:186px;height:150px",
+     "aria": "Custody standard by the board",
+     "title": "Custody standard",
+     "lead": "Receipt policy",
+     "big": "Classify as Released when a signed departure receipt exists. If intake is receipted and departure is unverified, classify as Held at intake.",
+     "note": "Stock board messages do not establish a custody event.",
+     "rest": "wall"
+    },
+    {
+     "id": "e6",
+     "kind": "note",
+     "short": "Filed objection",
+     "label": "Filed objection beside the desk lamp",
+     "style": "left:auto;right:7%;bottom:24%;width:184px;height:126px",
+     "aria": "Filed objection beside the desk lamp",
+     "title": "Filed objection",
+     "lead": "Uncorroborated statement",
+     "big": "A typed note says the Vespera case shows OUT on the stock board and should be closed as a release.",
+     "note": "The author did not attach a receipt or sign the note.",
+     "rest": "shelf",
+     "onPaper": "<span>FILED EVIDENCE</span><b>06</b>Filed objection"
     }
    ],
    "hints": [
-    "No hint issued for a sealed room. The puzzle in this room is not built yet."
+    "Read the case brief. You will need to reopen older records in your evidence inventory.",
+    "Use the docket register for filing, the press copy and stamp guide for handling, and the trip sheet for custody.",
+    "Keep the three questions separate. Who witnessed handling depends on the wrapper mark. Whether custody changed depends on which event has a receipt."
    ],
    "stage": {
     "floor": 62,
@@ -972,6 +1661,17 @@
      "y": 60,
      "desk": false
     }
+   },
+   "puzzleType": "submit_order",
+   "code": {
+    "from": [
+     "e1",
+     "e2",
+     "e4",
+     "e5",
+     "e6"
+    ],
+    "label": "evidence-supported answer"
    }
   }
  ],

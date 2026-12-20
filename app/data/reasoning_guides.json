@@ -1,0 +1,178 @@
+{
+  "001": {
+    "e1": [
+      "Start with the vault rule. It divides the code into two parts: M. Vance's birth month, followed by the Vespera tape's cabinet slot.",
+      "The pinned rule tells you how the two records fit together. The birth-month field comes first, and the archive-slot field follows."
+    ],
+    "e2": [
+      "Look up M. Vance in the staff ledger. The birth-month entry supplies the type of information needed for the opening part of the code.",
+      "Use the personnel ledger to find M. Vance's birth month. The vault rule identifies that field as the source for its first part."
+    ],
+    "e4": [
+      "Use the Vespera archive box to locate the tape's cabinet slot. The vault rule calls for the destination slot, so distinguish it from the reel and the original shelf.",
+      "The Vespera box documents a transfer. Its cabinet destination supplies the archive-slot field called for by the second part of the rule."
+    ],
+    "e5": [
+      "The maintenance memo concerns dehumidifier service. Its date and settings do not identify Vance's birth month or the Vespera cabinet slot.",
+      "The HVAC memo records facilities maintenance. Its numbers describe equipment service and have no role in this vault's two fields."
+    ],
+    "e6": [
+      "The separate transfer slip refers to tapes other than Vespera. Its cabinet information therefore does not supply the slot named in the vault rule.",
+      "The Reel 1 slip is about other tapes. A cabinet slot on that slip does not establish where the Vespera tape was stored."
+    ]
+  },
+  "002": {
+    "e1": [
+      "The authenticity rule requires both a qualifying pressure reading at the recorded water level and the official lot stamp.",
+      "Use the calibration notice as a two-part checklist. A record must meet the water-and-pressure condition as well as the stamp requirement."
+    ],
+    "e2": [
+      "The shift log is one candidate. Check its water and pump readings together, then verify the lot stamp independently.",
+      "For the shift log, compare the pressure at its reported water level with the calibration notice, then check its stamp."
+    ],
+    "e4": [
+      "The crate docket provides another pair of water and pressure readings and a lot stamp. Evaluate it against the same two checks.",
+      "Apply the notice to the crate docket using both its recorded measurements and its stamp."
+    ],
+    "e5": [
+      "The valve telemetry offers a separate set of measurements and a stamp. A plausible reading alone does not establish authenticity.",
+      "Use the telemetry for both checks. Keep the measurement comparison separate from the approval indicated by the lot stamp."
+    ],
+    "e6": [
+      "The thermostat card describes temperature and backup power checks. It contains no seal measurements or approval stamp.",
+      "The cold-room settings and generator test do not provide the pump or stamp information required by the seal audit."
+    ]
+  },
+  "003": {
+    "e1": [
+      "The flyleaf identifies the folio incident using a time written in words. Translate the time format before comparing it with the ledger.",
+      "Treat the handwritten phrase as a clock clue. Match its wording to a ledger timestamp for the folio incident."
+    ],
+    "e2": [
+      "The borrower's ledger lists several books and times. Cross-check both the folio description and the flyleaf's time reference.",
+      "Find the circulation entry that agrees with the flyleaf on both the work involved and the time."
+    ],
+    "e4": [
+      "The watchman's log documents the sealing event and explains how the box expects the events to be ordered.",
+      "Use the watchman's record for the lockup timestamp and the rule for arranging the events."
+    ],
+    "e5": [
+      "The desk blotter supplies the opening event and its timestamp. Treat that time as separate from the circulation entries.",
+      "Find the start-of-shift event in the blotter. It records when the room opened rather than when a book changed hands."
+    ],
+    "e6": [
+      "The polishing receipt is from a different day and concerns bookmark upkeep. It does not date one of the events under review.",
+      "The brass receipt describes maintenance outside the timeline. Its timestamp belongs to a separate transaction."
+    ]
+  },
+  "004": {
+    "e1": [
+      "The filing order requires the impression to remain findable by the original heading and the folio to be approved for the active docket.",
+      "Use two checks from the refile order: can someone recover the original heading, and does the folio's approval cover the docket?"
+    ],
+    "e2": [
+      "The blue folio card gives both an indexing procedure and an approval list. Check each against the refile order.",
+      "Read the blue card for the original-heading lookup and compare its approved stock with the docket register."
+    ],
+    "e4": [
+      "The soot folio card describes a different indexing procedure and approval list. Evaluate it using the same two criteria.",
+      "Compare the soot card's lookup method and docket approval with what the refile order requires."
+    ],
+    "e5": [
+      "The two side-table cards add more folio classes to compare. Test original-heading retrieval and docket approval separately for each.",
+      "The other folio cards expand the comparison. Check how each handles the old heading and which dockets it can serve."
+    ],
+    "e6": [
+      "The register links the Vespera work jacket to a filing docket. Use that field when checking the folio cards' approvals.",
+      "Look up the active jacket in the docket register before deciding which approvals on the folio cards apply."
+    ]
+  },
+  "005": {
+    "e1": [
+      "The reader instructions define the two endpoint marks and how adjacent cuts fit. Use those constraints rather than guessing from the wording.",
+      "Orient the reconstruction with the reader's end marks. Join strips where adjacent edges match, then read the assembled message."
+    ],
+    "e2": [
+      "The tray strip has a matching mark on each edge. Compare its left and right cuts separately against the other strips.",
+      "Use the wax-lined tray strip as a link in the chain by checking each edge against its possible neighbor."
+    ],
+    "e4": [
+      "The strip beside the black stone carries two edge marks. Compare them with the reader's endpoint instructions and the other cuts.",
+      "Test the black-stone strip against both the boundary marks and the adjoining strips' cuts."
+    ],
+    "e5": [
+      "The strip under the ivory weight also has edge marks. Check whether each side belongs at a boundary or joins another strip.",
+      "Compare the ivory-weight strip's cuts with neighboring edges and the reader's instructions for the two ends."
+    ],
+    "e6": [
+      "The strip clipped to the press copy supplies another pair of edges to fit. The wrapper impressions are separate handling evidence.",
+      "Use the attached strip's cuts for reconstruction. Keep the press copy's wrapper marks separate from the message joins."
+    ]
+  },
+  "006": {
+    "e1": [
+      "The claims notice asks you to link envelope call signs with actual key returns. A card's presence alone does not make its assignment active.",
+      "Start with the notice's distinction between issued claims and returned keys. Set cancelled assignments aside when checking matches."
+    ],
+    "e2": [
+      "The return ledger connects staff to keys and strings. Compare those characteristics with the marks on the envelopes.",
+      "Use the active return entries to connect staff names with physical key and string details."
+    ],
+    "e4": [
+      "The envelopes pair each call sign with a stamp and a knot ticket. A repeat stamp means the knot ticket is also needed.",
+      "Read the stamp and knot together for each call sign. Either mark alone may be insufficient to distinguish a return."
+    ],
+    "e5": [
+      "The stamp guide translates envelope stamp shapes into metal types. The wrapper marks in the same guide serve a separate purpose.",
+      "Decode the key material from the locker stamp legend instead of using the dispatch marks for hand-delivered wrappers."
+    ],
+    "e6": [
+      "The knot chart translates each ticket into a string material. Use that second feature alongside the key's metal.",
+      "Use the knot-ticket legend to match strings, then cross-check the result against the material from the stamp guide."
+    ]
+  },
+  "007": {
+    "e1": [
+      "The shutter ticket defines the symptom and calls for checking the physical result before classifying the sorter problem.",
+      "Start with the shutter ticket's reported symptom. The training task asks you to compare what the board shows with what happened to the card."
+    ],
+    "e2": [
+      "The event log records what the sorter observed and what the board displayed. Compare those separately with the inspected test drawer.",
+      "Use the log to trace the training run and keep the status-board message distinct from the actual card destination."
+    ],
+    "e4": [
+      "The inspected drawer supplies physical evidence of where the card ended up. Use it to check whether the status board matched the run.",
+      "Treat the drawer inspection as an independent observation of the output before attributing the discrepancy to a stage."
+    ],
+    "e5": [
+      "The diagram separates card detection, identification, routing, and status display. Compare each stage's job with the evidence from the run.",
+      "Use the diagram to distinguish the stages that move the card from the stage that reports its position."
+    ],
+    "e6": [
+      "The Vespera trip sheet is retained for the later case review. It concerns custody paperwork and does not establish the sorter's failed stage.",
+      "Keep the trip sheet for the case file. Its receipts concern Vespera custody, while the diagnosis depends on the training run."
+    ]
+  },
+  "008": {
+    "e1": [
+      "The case brief separates the review into filing, witness, and custody findings. Check the current standards against the corresponding records in your inventory.",
+      "Use the case brief to keep the three questions distinct. Trace each finding to an earlier record and the standard that governs it."
+    ],
+    "e2": [
+      "The filing index directs you to the original docket register. A wrapper mark concerns the later handling of the file.",
+      "Use the earlier filing record to establish the work jacket. Treat evidence about a later wrapper as a different part of the investigation."
+    ],
+    "e4": [
+      "The witness standard tells you to compare the physical wrapper impression from the press copy with the dispatch stamp guide.",
+      "Use the press-copy mark and the dispatch legend together when checking the witness finding. An unsigned note does not replace either record."
+    ],
+    "e5": [
+      "The custody standard asks for signed proof of departure. Compare the receipts on the trip sheet with that requirement.",
+      "Evaluate custody from the trip sheet's recorded events and the receipt policy. A stock-board label is a different kind of evidence."
+    ],
+    "e6": [
+      "The objection cites a stock-board label without a receipt. Treat it as a claim to check against the custody records.",
+      "The filed objection provides an unsupported competing account. Compare its basis with the documentation required by the custody standard."
+    ]
+  }
+}

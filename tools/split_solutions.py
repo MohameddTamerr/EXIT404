@@ -33,7 +33,11 @@ def code_hash(room_id: str, obj_id: str, code: str) -> str:
 def main() -> None:
     src = json.loads(SRC.read_text(encoding="utf-8"))
     public = copy.deepcopy(src)
+    # Preserve server-owned metadata such as puzzle_type already authored in
+    # the private file while regenerating the answer values from the source.
     solutions: dict[str, dict] = {}
+    if PRIVATE.is_file():
+        solutions = json.loads(PRIVATE.read_text(encoding="utf-8"))
     for room in public["rooms"]:
         rid = room["id"]
         for obj in room.get("objects", []):
@@ -43,11 +47,15 @@ def main() -> None:
                 solutions.setdefault(rid, {"objects": {}})["objects"][obj["id"]] = code
         if room.get("code") and "value" in room["code"]:
             solutions.setdefault(rid, {"objects": {}})["room_code"] = str(room["code"].pop("value"))
-    text = json.dumps(public, ensure_ascii=False)
-    for rid, sol in solutions.items():  # paranoia: no plain code may survive in the public file
-        for c in list(sol["objects"].values()) + [sol.get("room_code", "")]:
-            if c and f'"{c}"' in text:
-                sys.exit(f"Refusing to write: code {c} of room {rid} still appears in the public file")
+    # Answers may share words with public candidate IDs (for example "blue").
+    # Check the actual secret-bearing fields instead of rejecting harmless
+    # mentions in clue text or candidate lists.
+    for room in public["rooms"]:
+        for obj in room.get("objects", []):
+            if "code" in obj:
+                sys.exit(f"Refusing to write: plaintext object answer remains in room {room['id']}")
+        if isinstance(room.get("code"), dict) and "value" in room["code"]:
+            sys.exit(f"Refusing to write: plaintext room answer remains in room {room['id']}")
     PUBLIC.write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
     PRIVATE.parent.mkdir(parents=True, exist_ok=True)
     PRIVATE.write_text(json.dumps(solutions, indent=1), encoding="utf-8")

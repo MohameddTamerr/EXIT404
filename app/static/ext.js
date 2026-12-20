@@ -11,7 +11,7 @@
    on a static host with no server, against salted hashes in rooms.json. */
 
 const EX = window.EX = {
-  live: false, health: null, runs: [], pending: {}, nextAct: 1,
+  live: false, health: null, mode: 'auto', runs: [], pending: {}, nextAct: 1, devKey: '',
   stats: { asked: 0, approved: 0, rejected: 0, actionsOk: 0, actionsFail: 0 }
 };
 
@@ -85,12 +85,40 @@ probeLive = async function () {
     if (j && j.ok) {
       EX.live = true; EX.health = j; chatMode = 'live';
       paintMode(); paintLiveChip(); renderRun();
-      const flag = document.querySelector('.p-flags .flag'); if (flag) flag.textContent = 'Live agent';
+      const flag = document.querySelector('.p-flags .flag');
+      if (flag) flag.textContent = j.mode === 'live_api' ? 'Live LLM + RAG' : 'Multi-Query RAG';
+      const mf = document.getElementById('modeFlag');
+      if (mf) mf.textContent = j.mode_label || 'Local Multi-Query RAG';
+      const am = document.getElementById('askMode');
+      if (am) am.textContent = j.mode_label || 'Local Multi-Query RAG';
       const hon = document.querySelector('.honesty');
-      if (hon) hon.textContent = 'Live mode: the LIVE RUN block is a real run of the agent pipeline on the clues you have opened (nothing sealed is sent). The numbered steps under it are the authored walkthrough of the same gate. Codes are checked by the server and any code in an answer is withheld.';
+      if (hon) hon.textContent = 'Live RAG mode: retrieval runs server-side over unlocked room evidence only (sealed items are excluded before retrieval). Codes are checked server-side and never exposed to players.';
     }
   } catch (e) { /* static host: recorded answers + hashed code check */ }
   paintLiveChip();
+};
+
+const pendingRoomActions = new Set();
+EX.syncAction = async function (roomId, objectId, action) {
+  if (!EX.live) return;
+  const sync = exFetch('/api/act', {
+    session_id: SESSION_ID, room_id: roomId, object_id: objectId || '', action, decision: 'player'
+  });
+  pendingRoomActions.add(sync);
+  try {
+    await sync;
+  } catch (e) { /* ignore sync error if offline */ }
+  finally { pendingRoomActions.delete(sync); }
+};
+
+EX.flushRoomActions = () => pendingRoomActions.size ? Promise.allSettled(pendingRoomActions) : null;
+EX.loadRoomState = roomId => exFetch(`/api/state/${encodeURIComponent(SESSION_ID)}/${encodeURIComponent(roomId)}`, undefined, 1500);
+
+EX.askHint = async function (roomId, level) {
+  if (!EX.live) return null;
+  try {
+    return await exFetch('/api/hint', { session_id: SESSION_ID, room_id: roomId, level: level || null });
+  } catch (e) { return null; }
 };
 
 askLive = async function (q) {
@@ -98,12 +126,12 @@ askLive = async function (q) {
     const opened = objects().filter(o => state.opened.has(o.id))
       .map(o => ({ id: o.id.toUpperCase(), label: objLabel(o), text: clueText(o) }));
     const j = await exFetch('/api/ask', {
-      question: q, session_id: SESSION_ID, room: { id: room().id, name: room().name }, opened
+      question: q, session_id: SESSION_ID, room: { id: room().id, name: room().name }, opened, mode: EX.mode
     }, 30000);
     if (!j || typeof j.answer !== 'string' || !j.answer.trim()) return null;
     EX.runs.push({ room: room().id, q, ...j, at: Date.now() });
     renderRun(j);
-    return j.answer.trim();
+    return j;
   } catch (e) { return null; }
 };
 
@@ -114,18 +142,27 @@ ask = async function (q) {
   EX.stats.asked += 1;
   const act = parseAction(q);
   if (act) { pushAsk('you', esc(q)); return proposeAction(act); }
-  /* live: everything except hint requests goes through the real pipeline, so the
-     monitor shows real runs. Hints and code questions stay local: the staged hint
-     ladder and the "is the chain complete?" gate are game rules, not model output. */
-  if (EX.live && !intent(q, 'hint') && !intent(q, 'code') && state.opened.size) {
+  if (EX.live && EX.mode !== 'recorded_demo') {
+    if (intent(q, 'hint')) {
+      pushAsk('you', esc(q));
+      const nextLvl = Math.min(3, (state.hint || 0) + 1);
+      const h = await EX.askHint(room().id, nextLvl);
+      if (h && h.hint) {
+        state.hint = h.level || nextLvl;
+        renderPanel();
+        return pushAsk('agent', esc(h.hint), 'hint');
+      }
+    }
     pushAsk('you', esc(q));
-    pushAsk('agent', '<span class="ex-dots">retrieving · evaluating · generating</span>', '');
-    const a = await askLive(q);
+    pushAsk('agent', '<span class="ex-dots">validating gate · multi-query retrieving · synthesizing</span>', '');
+    const j = await askLive(q);
     const k = askLog.findIndex(m => m.html.includes('ex-dots'));
     if (k >= 0) askLog.splice(k, 1);
-    if (a) return pushAsk('agent', esc(a).replace(/\n/g, '<br>'), 'answer');
-    const res = localAnswer(q);
-    return pushAsk('agent', res.html + `<div class="qa-note">${esc((CHAT.say || {}).liveFail || '')}</div>`, res.kind);
+    if (j && j.model_unavailable) {
+      return pushAsk('agent', `${esc(j.answer)} <div class="qa-note"><button type="button" class="mini" id="exUseLocalRag">Use Local Multi-Query RAG</button> <button type="button" class="mini" id="exUseDemo">Use Recorded Demo</button></div>`, 'refuse');
+    }
+    if (j && j.answer) return pushAsk('agent', esc(j.answer).replace(/\n/g, '<br>'), 'answer');
+    return pushAsk('agent', 'The RAG backend could not be reached. No silent fallback was used — retry or switch explicitly to Recorded Demo mode.', 'refuse');
   }
   return exOrigAsk(q);
 };
@@ -143,6 +180,21 @@ async function verifyCode(o, value, decision) {
   if (!o.codeHash) return false;
   return (await sha256hex(`exit404:${r.id}:${o.id}:${value}`)) === o.codeHash;
 }
+
+EX.verifyPuzzleAction = async function (o, action, value, decision) {
+  const r = room();
+  if (!EX.live) {
+    if (!o.codeHash) return false;
+    return (await sha256hex(`exit404:${r.id}:${o.id}:${value}`)) === o.codeHash;
+  }
+  try {
+    const j = await exFetch('/api/act', {
+      session_id: SESSION_ID, room_id: r.id, object_id: o.id,
+      action, value, decision: decision || 'player'
+    });
+    return !!j.success;
+  } catch (e) { return false; }
+};
 
 const exOrigPress = press;
 press = function (k, o) {
@@ -248,20 +300,45 @@ function renderRun(j) {
   const max = Math.max(1, ...tr.map(t => t.duration_ms || 0));
   const ev = run.evaluation_result || {};
   const f = v => (v == null ? '–' : Number(v).toFixed(2));
+  const pt = run.player_trace || null;
+  const nlpBlock = pt ? `
+    <div class="ex-nlp">
+      <div><span>Method</span><b>${esc(pt.retrieval_method || 'multiquery_bm25')}</b></div>
+      <div><span>Query refined</span><b>${pt.query_refined ? 'Yes (Multi-Query)' : 'No'}</b></div>
+      <div><span>Sufficient</span><b>${pt.sufficient ? 'Yes' : 'Insufficient'}</b></div>
+      <div><span>Retrieved</span><b>${(pt.retrieved_sources || []).map(s => esc(s.id)).join(', ') || 'None'}</b></div>
+    </div>` : '';
   host.innerHTML = `
-    <div class="ex-run-h"><span>${EX.live ? 'Live run' : 'This run'}</span><b>${esc(run.route || '')}${run.latency_ms != null ? ' · ' + Math.round(run.latency_ms) + ' ms' : ''}</b></div>
+    <div class="ex-run-h"><span>${EX.live ? esc(run.mode_label || 'Live RAG') : 'Recorded Demo'}</span><b>${esc(run.route || '')}${run.latency_ms != null ? ' · ' + Math.round(run.latency_ms) + ' ms' : ''}</b></div>
+    ${nlpBlock}
     <div class="ex-run-k">
       <div><span>Tokens</span><b>${run.tokens_in != null ? run.tokens_in + ' → ' + run.tokens_out : '–'}</b></div>
-      <div><span>Retries</span><b>${run.retries != null ? run.retries : '–'}</b></div>
+      <div><span>Refined</span><b>${run.retries != null ? (run.retries > 0 ? 'Yes' : 'No') : '–'}</b></div>
       <div><span>Relevance</span><b>${f(ev.relevance_score)}</b></div>
-      <div><span>Faithful</span><b>${f(ev.faithfulness_score)}</b></div>
+      <div><span>Grounded</span><b>${f(ev.groundedness_score)}</b></div>
     </div>
     <div class="ex-nodes">${tr.map(t => `<div class="ex-node ${t.status === 'running' ? 'run' : ''}">
         <span class="n">${esc(t.node)}</span>
         <span class="bar"><i style="width:${Math.max(3, (t.duration_ms || 0) / max * 100)}%"></i></span>
         <span class="ms">${t.duration_ms != null ? (t.duration_ms < 10 ? t.duration_ms.toFixed(1) : Math.round(t.duration_ms)) : ''}</span>
         <span class="s">${esc(t.summary || '')}</span></div>`).join('')}</div>
-    ${run.model ? `<div class="ex-run-f">model ${esc(run.model)}${run.redacted ? ' · a code was redacted from the answer' : ''}</div>` : ''}`;
+    <div class="ex-run-f">${run.model ? `mode ${esc(run.mode_label || run.model)}` : ''}${run.redacted ? ' · code redacted' : ''} · <button type="button" class="mini" id="exDevBtn">Dev diagnostics</button></div>
+    <div class="ex-dev" id="exDevOut"></div>`;
+  const devBtn = document.getElementById('exDevBtn');
+  if (devBtn) devBtn.addEventListener('click', async () => {
+    const key = EX.devKey || window.prompt('Enter Developer Key (X-EXIT404-DEV-KEY):') || '';
+    if (!key) return;
+    EX.devKey = key;
+    const out = document.getElementById('exDevOut');
+    try {
+      const res = await fetch(`/api/dev/diagnostics?session_id=${encodeURIComponent(SESSION_ID)}&room_id=${encodeURIComponent(room().id)}`, {
+        headers: { 'X-EXIT404-DEV-KEY': key }, cache: 'no-store'
+      });
+      if (!res.ok) { out.textContent = 'Access denied (invalid developer key).'; return; }
+      const d = await res.json();
+      out.innerHTML = `<pre>${esc(JSON.stringify(d, null, 2))}</pre>`;
+    } catch (e) { out.textContent = 'Diagnostics unavailable.'; }
+  });
 }
 
 /* ------------------------------------------------------------------ 4. evidence board */
@@ -431,8 +508,14 @@ function paintLiveChip() {
   const c = document.getElementById('exLive');
   if (!c) return;
   c.classList.toggle('on', EX.live);
-  c.textContent = EX.live ? 'Agent live' : 'Recorded';
-  c.title = EX.live ? `FastAPI backend · ${(EX.health && EX.health.model) || ''}` : 'No backend: recorded answers, codes checked by hash';
+  if (!EX.live) {
+    c.textContent = 'Recorded demo';
+    c.title = 'Static offline mode: recorded answers, codes checked by hash';
+    return;
+  }
+  const m = (EX.health && EX.health.mode) || 'local_rag';
+  c.textContent = m === 'live_api' ? 'Live LLM + RAG' : (m === 'model_unavailable' ? 'Model unavailable' : 'Local RAG');
+  c.title = (EX.health && EX.health.mode_label) || 'Local Multi-Query RAG';
 }
 
 function mountNotebookSearch(tabs) {
@@ -571,7 +654,21 @@ function mountNotebookSearch(tabs) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.ex-ov.on').forEach(o => o.classList.remove('on')); }, true);
   document.getElementById('askLog').addEventListener('click', e => {
     const b = e.target.closest('.ex-hitl button[data-d]');
-    if (b) decide(b.closest('.ex-hitl').dataset.act, b.dataset.d);
+    if (b) { decide(b.closest('.ex-hitl').dataset.act, b.dataset.d); return; }
+    if (e.target.id === 'exUseLocalRag') {
+      EX.mode = 'local_rag';
+      paintLiveChip();
+      const mf = document.getElementById('modeFlag');
+      if (mf) mf.textContent = 'Local Multi-Query RAG (explicitly selected)';
+      toast('Switched to Local Multi-Query RAG');
+    } else if (e.target.id === 'exUseDemo') {
+      EX.mode = 'recorded_demo';
+      chatMode = 'trace';
+      paintMode();
+      const mf = document.getElementById('modeFlag');
+      if (mf) mf.textContent = 'Recorded demo (explicitly selected)';
+      toast('Switched to Recorded Demo mode');
+    }
   });
   tabs.addEventListener('click', e => { if (e.target.dataset && e.target.dataset.tab === 'board') renderBoard(); });
   mountNotebookSearch(tabs);

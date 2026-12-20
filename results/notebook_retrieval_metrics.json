@@ -1,0 +1,36 @@
+{
+  "collection": "musique",
+  "split": "dev",
+  "examples": 2417,
+  "candidate_scope": "gold question scope",
+  "ranker": "bm25",
+  "semantic_unit": null,
+  "embedding_model": null,
+  "reranker_model": null,
+  "metrics": [
+    {
+      "k": 1,
+      "precision": 0.43897393462970624,
+      "recall": 0.1754240794373167,
+      "all_evidence": 0.0
+    },
+    {
+      "k": 3,
+      "precision": 0.28230588884291846,
+      "recall": 0.3333678113363695,
+      "all_evidence": 0.05502689284236657
+    },
+    {
+      "k": 5,
+      "precision": 0.2280513032685104,
+      "recall": 0.4415942628602965,
+      "all_evidence": 0.12163839470417874
+    },
+    {
+      "k": 10,
+      "precision": 0.16334298717418178,
+      "recall": 0.6257067990622002,
+      "all_evidence": 0.29788994621431525
+    }
+  ]
+}

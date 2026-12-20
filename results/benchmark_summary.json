@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "generated_at": "2026-12-19T22:56:04.084325+00:00",
+    "runs": 3,
+    "systems": [
+      "llm",
+      "rag",
+      "agentic_rag"
+    ],
+    "num_questions": 12,
+    "components": {
+      "EXIT404_RETRIEVER": "mock",
+      "EXIT404_EVALUATOR": "mock",
+      "EXIT404_GAME_ENGINE": "mock",
+      "EXIT404_LLM": "gemini",
+      "EXIT404_AGENT": "mock"
+    },
+    "llm_model": "gemini-3.5-flash-lite",
+    "note": "MOCK components \u2014 numbers are for pipeline testing only"
+  },
+  "summary": [
+    {
+      "system": "llm",
+      "n": 36,
+      "accuracy": 0.056,
+      "keyword_recall": 0.0,
+      "retrieval_hit_rate": null,
+      "relevance": null,
+      "faithfulness": null,
+      "groundedness": null,
+      "latency_mean_ms": 2116.04,
+      "latency_p50_ms": 551.53,
+      "latency_p95_ms": 2674.91,
+      "tokens_in_avg": 111.4,
+      "tokens_out_avg": 25.8,
+      "tokens_total_avg": 137.2,
+      "avg_retries": 0,
+      "avg_llm_calls": 1,
+      "est_cost_usd_per_query": 0.0
+    },
+    {
+      "system": "rag",
+      "n": 36,
+      "accuracy": 0.5,
+      "keyword_recall": 0.667,
+      "retrieval_hit_rate": 0.818,
+      "relevance": 0.65,
+      "faithfulness": 0.775,
+      "groundedness": 0.775,
+      "latency_mean_ms": 3507.77,
+      "latency_p50_ms": 544.56,
+      "latency_p95_ms": 14573.36,
+      "tokens_in_avg": 140.5,
+      "tokens_out_avg": 25.4,
+      "tokens_total_avg": 165.9,
+      "avg_retries": 0,
+      "avg_llm_calls": 1,
+      "est_cost_usd_per_query": 0.0
+    },
+    {
+      "system": "agentic_rag",
+      "n": 36,
+      "accuracy": 0.694,
+      "keyword_recall": 0.864,
+      "retrieval_hit_rate": 1.0,
+      "relevance": 0.607,
+      "faithfulness": 0.741,
+      "groundedness": 0.741,
+      "latency_mean_ms": 6072.2,
+      "latency_p50_ms": 535.35,
+      "latency_p95_ms": 44617.41,
+      "tokens_in_avg": 157.8,
+      "tokens_out_avg": 29.4,
+      "tokens_total_avg": 187.1,
+      "avg_retries": 0.75,
+      "avg_llm_calls": 1,
+      "est_cost_usd_per_query": 0.0
+    }
+  ]
+}

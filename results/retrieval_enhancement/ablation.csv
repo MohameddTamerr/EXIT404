@@ -1,0 +1,145 @@
+split,method,label,n_questions,metric,mean,ci95_low,ci95_high
+tune,bm25_legacy,BM25 (legacy),800,precision_at_1,0.45625,0.4225,0.4925
+tune,bm25_legacy,BM25 (legacy),800,precision_at_3,0.287917,0.273323,0.30376
+tune,bm25_legacy,BM25 (legacy),800,precision_at_5,0.21825,0.2085,0.2285
+tune,bm25_legacy,BM25 (legacy),800,precision_at_10,0.152,0.146875,0.157
+tune,bm25_legacy,BM25 (legacy),800,recall_at_1,0.202917,0.187602,0.219896
+tune,bm25_legacy,BM25 (legacy),800,recall_at_3,0.380833,0.360206,0.402083
+tune,bm25_legacy,BM25 (legacy),800,recall_at_5,0.480729,0.459688,0.502195
+tune,bm25_legacy,BM25 (legacy),800,recall_at_10,0.662604,0.642813,0.682396
+tune,bm25_legacy,BM25 (legacy),800,mrr_at_10,0.603347,0.576743,0.630932
+tune,bm25_legacy,BM25 (legacy),800,ndcg_at_10,0.515098,0.496877,0.534068
+tune,bm25_legacy,BM25 (legacy),800,all_evidence_at_5,0.17625,0.15125,0.2025
+tune,bm25_legacy,BM25 (legacy),800,all_evidence_at_10,0.37875,0.34625,0.4125
+tune,semantic_minilm,Semantic (MiniLM),800,precision_at_1,0.69,0.65875,0.72
+tune,semantic_minilm,Semantic (MiniLM),800,precision_at_3,0.3925,0.377083,0.40875
+tune,semantic_minilm,Semantic (MiniLM),800,precision_at_5,0.29475,0.28525,0.304
+tune,semantic_minilm,Semantic (MiniLM),800,precision_at_10,0.18425,0.1795,0.188875
+tune,semantic_minilm,Semantic (MiniLM),800,recall_at_1,0.310521,0.294893,0.325104
+tune,semantic_minilm,Semantic (MiniLM),800,recall_at_3,0.522396,0.501872,0.544273
+tune,semantic_minilm,Semantic (MiniLM),800,recall_at_5,0.64875,0.627599,0.669482
+tune,semantic_minilm,Semantic (MiniLM),800,recall_at_10,0.803854,0.786039,0.821979
+tune,semantic_minilm,Semantic (MiniLM),800,mrr_at_10,0.788669,0.766388,0.809822
+tune,semantic_minilm,Semantic (MiniLM),800,ndcg_at_10,0.681551,0.664469,0.698379
+tune,semantic_minilm,Semantic (MiniLM),800,all_evidence_at_5,0.36,0.325,0.3925
+tune,semantic_minilm,Semantic (MiniLM),800,all_evidence_at_10,0.59875,0.565,0.631281
+tune,semantic_bge,Semantic (BGE),800,precision_at_1,0.72,0.688719,0.7525
+tune,semantic_bge,Semantic (BGE),800,precision_at_3,0.433333,0.418333,0.44875
+tune,semantic_bge,Semantic (BGE),800,precision_at_5,0.316,0.30675,0.3255
+tune,semantic_bge,Semantic (BGE),800,precision_at_10,0.197,0.192625,0.2015
+tune,semantic_bge,Semantic (BGE),800,recall_at_1,0.327708,0.312917,0.342503
+tune,semantic_bge,Semantic (BGE),800,recall_at_3,0.577292,0.556039,0.596979
+tune,semantic_bge,Semantic (BGE),800,recall_at_5,0.697187,0.676966,0.717294
+tune,semantic_bge,Semantic (BGE),800,recall_at_10,0.858229,0.841143,0.875313
+tune,semantic_bge,Semantic (BGE),800,mrr_at_10,0.816608,0.795154,0.838547
+tune,semantic_bge,Semantic (BGE),800,ndcg_at_10,0.732797,0.716128,0.749608
+tune,semantic_bge,Semantic (BGE),800,all_evidence_at_5,0.435,0.4,0.46875
+tune,semantic_bge,Semantic (BGE),800,all_evidence_at_10,0.7025,0.67,0.735031
+tune,hybrid_equal,Hybrid RRF 1:1,800,precision_at_1,0.65,0.61625,0.6825
+tune,hybrid_equal,Hybrid RRF 1:1,800,precision_at_3,0.381667,0.367073,0.397083
+tune,hybrid_equal,Hybrid RRF 1:1,800,precision_at_5,0.281,0.27175,0.2905
+tune,hybrid_equal,Hybrid RRF 1:1,800,precision_at_10,0.185125,0.180747,0.1895
+tune,hybrid_equal,Hybrid RRF 1:1,800,recall_at_1,0.289687,0.274479,0.304794
+tune,hybrid_equal,Hybrid RRF 1:1,800,recall_at_3,0.509062,0.489057,0.530315
+tune,hybrid_equal,Hybrid RRF 1:1,800,recall_at_5,0.621667,0.600833,0.643021
+tune,hybrid_equal,Hybrid RRF 1:1,800,recall_at_10,0.809167,0.791352,0.826771
+tune,hybrid_equal,Hybrid RRF 1:1,800,mrr_at_10,0.760577,0.737122,0.783744
+tune,hybrid_equal,Hybrid RRF 1:1,800,ndcg_at_10,0.667654,0.650662,0.685643
+tune,hybrid_equal,Hybrid RRF 1:1,800,all_evidence_at_5,0.33375,0.30125,0.365
+tune,hybrid_equal,Hybrid RRF 1:1,800,all_evidence_at_10,0.5975,0.56375,0.63125
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,precision_at_1,0.72,0.688719,0.7525
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,precision_at_3,0.433333,0.418333,0.44875
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,precision_at_5,0.316,0.30675,0.3255
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,precision_at_10,0.197,0.192622,0.2015
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,recall_at_1,0.327708,0.312917,0.342503
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,recall_at_3,0.577292,0.556039,0.596979
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,recall_at_5,0.697187,0.676966,0.717294
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,recall_at_10,0.858021,0.840938,0.875107
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,mrr_at_10,0.816608,0.795154,0.838547
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,ndcg_at_10,0.732805,0.715754,0.749697
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,all_evidence_at_5,0.435,0.4,0.46875
+tune,hybrid_tuned,Hybrid RRF 4:0.25,800,all_evidence_at_10,0.7025,0.67125,0.73625
+test,bm25_legacy,BM25 (legacy),2417,precision_at_1,0.438974,0.419528,0.458006
+test,bm25_legacy,BM25 (legacy),2417,precision_at_3,0.282306,0.2732,0.29127
+test,bm25_legacy,BM25 (legacy),2417,precision_at_5,0.228051,0.222176,0.234092
+test,bm25_legacy,BM25 (legacy),2417,precision_at_10,0.163343,0.160074,0.166654
+test,bm25_legacy,BM25 (legacy),2417,recall_at_1,0.175424,0.167148,0.183632
+test,bm25_legacy,BM25 (legacy),2417,recall_at_3,0.333368,0.322266,0.344609
+test,bm25_legacy,BM25 (legacy),2417,recall_at_5,0.441594,0.429764,0.453213
+test,bm25_legacy,BM25 (legacy),2417,recall_at_10,0.625707,0.61426,0.636947
+test,bm25_legacy,BM25 (legacy),2417,mrr_at_10,0.591438,0.576299,0.606449
+test,bm25_legacy,BM25 (legacy),2417,ndcg_at_10,0.490849,0.480366,0.50119
+test,bm25_legacy,BM25 (legacy),2417,all_evidence_at_5,0.121638,0.108813,0.134475
+test,bm25_legacy,BM25 (legacy),2417,all_evidence_at_10,0.29789,0.280513,0.317336
+test,semantic_minilm,Semantic (MiniLM),2417,precision_at_1,0.700869,0.682664,0.718246
+test,semantic_minilm,Semantic (MiniLM),2417,precision_at_3,0.419942,0.410974,0.429458
+test,semantic_minilm,Semantic (MiniLM),2417,precision_at_5,0.315432,0.309472,0.321723
+test,semantic_minilm,Semantic (MiniLM),2417,precision_at_10,0.206082,0.202855,0.209185
+test,semantic_minilm,Semantic (MiniLM),2417,recall_at_1,0.284788,0.276755,0.292891
+test,semantic_minilm,Semantic (MiniLM),2417,recall_at_3,0.496001,0.485416,0.507137
+test,semantic_minilm,Semantic (MiniLM),2417,recall_at_5,0.61395,0.603018,0.625017
+test,semantic_minilm,Semantic (MiniLM),2417,recall_at_10,0.790063,0.779925,0.799718
+test,semantic_minilm,Semantic (MiniLM),2417,mrr_at_10,0.801594,0.789516,0.813797
+test,semantic_minilm,Semantic (MiniLM),2417,ndcg_at_10,0.677941,0.668943,0.687429
+test,semantic_minilm,Semantic (MiniLM),2417,all_evidence_at_5,0.274721,0.25693,0.292925
+test,semantic_minilm,Semantic (MiniLM),2417,all_evidence_at_10,0.534547,0.514274,0.553993
+test,semantic_bge,Semantic (BGE),2417,precision_at_1,0.723624,0.70542,0.741415
+test,semantic_bge,Semantic (BGE),2417,precision_at_3,0.445042,0.43594,0.45442
+test,semantic_bge,Semantic (BGE),2417,precision_at_5,0.331899,0.326107,0.337942
+test,semantic_bge,Semantic (BGE),2417,precision_at_10,0.214315,0.211254,0.217625
+test,semantic_bge,Semantic (BGE),2417,recall_at_1,0.295339,0.287854,0.303063
+test,semantic_bge,Semantic (BGE),2417,recall_at_3,0.529823,0.518306,0.541029
+test,semantic_bge,Semantic (BGE),2417,recall_at_5,0.648497,0.63753,0.659738
+test,semantic_bge,Semantic (BGE),2417,recall_at_10,0.821611,0.812093,0.830922
+test,semantic_bge,Semantic (BGE),2417,mrr_at_10,0.819021,0.807166,0.8308
+test,semantic_bge,Semantic (BGE),2417,ndcg_at_10,0.709632,0.700695,0.718805
+test,semantic_bge,Semantic (BGE),2417,all_evidence_at_5,0.32561,0.308233,0.344228
+test,semantic_bge,Semantic (BGE),2417,all_evidence_at_10,0.594125,0.574679,0.613157
+test,hybrid_equal,Hybrid RRF 1:1,2417,precision_at_1,0.621845,0.602803,0.640877
+test,hybrid_equal,Hybrid RRF 1:1,2417,precision_at_3,0.389601,0.380086,0.399117
+test,hybrid_equal,Hybrid RRF 1:1,2417,precision_at_5,0.294415,0.288209,0.30054
+test,hybrid_equal,Hybrid RRF 1:1,2417,precision_at_10,0.200124,0.196773,0.203351
+test,hybrid_equal,Hybrid RRF 1:1,2417,recall_at_1,0.251448,0.243172,0.259793
+test,hybrid_equal,Hybrid RRF 1:1,2417,recall_at_3,0.460661,0.448903,0.472178
+test,hybrid_equal,Hybrid RRF 1:1,2417,recall_at_5,0.573059,0.560956,0.585161
+test,hybrid_equal,Hybrid RRF 1:1,2417,recall_at_10,0.767411,0.756929,0.777998
+test,hybrid_equal,Hybrid RRF 1:1,2417,mrr_at_10,0.744915,0.731499,0.758192
+test,hybrid_equal,Hybrid RRF 1:1,2417,ndcg_at_10,0.636893,0.626994,0.646673
+test,hybrid_equal,Hybrid RRF 1:1,2417,all_evidence_at_5,0.23583,0.21927,0.252379
+test,hybrid_equal,Hybrid RRF 1:1,2417,all_evidence_at_10,0.502689,0.483244,0.522962
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,precision_at_1,0.723624,0.70542,0.741415
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,precision_at_3,0.445042,0.43594,0.45442
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,precision_at_5,0.331651,0.325776,0.337859
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,precision_at_10,0.214274,0.21117,0.217625
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,recall_at_1,0.295339,0.287854,0.303063
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,recall_at_3,0.529823,0.518306,0.541029
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,recall_at_5,0.648255,0.63736,0.659496
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,recall_at_10,0.821473,0.811922,0.830886
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,mrr_at_10,0.818958,0.807065,0.830724
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,ndcg_at_10,0.709573,0.700592,0.718755
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,all_evidence_at_5,0.326024,0.30905,0.344642
+test,hybrid_tuned,Hybrid RRF 4:0.25,2417,all_evidence_at_10,0.593711,0.574266,0.612743
+test,semantic_bge_rerank,Semantic + rerank,2417,precision_at_1,0.753827,0.737267,0.770376
+test,semantic_bge_rerank,Semantic + rerank,2417,precision_at_3,0.438009,0.429044,0.446973
+test,semantic_bge_rerank,Semantic + rerank,2417,precision_at_5,0.312784,0.307238,0.318742
+test,semantic_bge_rerank,Semantic + rerank,2417,precision_at_10,0.192553,0.18945,0.195614
+test,semantic_bge_rerank,Semantic + rerank,2417,recall_at_1,0.306027,0.298579,0.313994
+test,semantic_bge_rerank,Semantic + rerank,2417,recall_at_3,0.521169,0.510101,0.532032
+test,semantic_bge_rerank,Semantic + rerank,2417,recall_at_5,0.612226,0.600951,0.623261
+test,semantic_bge_rerank,Semantic + rerank,2417,recall_at_10,0.742691,0.732209,0.753206
+test,semantic_bge_rerank,Semantic + rerank,2417,mrr_at_10,0.837316,0.825843,0.848538
+test,semantic_bge_rerank,Semantic + rerank,2417,ndcg_at_10,0.675663,0.666384,0.684967
+test,semantic_bge_rerank,Semantic + rerank,2417,all_evidence_at_5,0.263136,0.245345,0.280927
+test,semantic_bge_rerank,Semantic + rerank,2417,all_evidence_at_10,0.446007,0.426148,0.464626
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,precision_at_1,0.753827,0.737267,0.770376
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,precision_at_3,0.438009,0.429044,0.446973
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,precision_at_5,0.312784,0.307238,0.318742
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,precision_at_10,0.192553,0.18945,0.195614
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,recall_at_1,0.306027,0.298579,0.313994
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,recall_at_3,0.521169,0.510101,0.532032
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,recall_at_5,0.612226,0.600951,0.623261
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,recall_at_10,0.742691,0.732209,0.753206
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,mrr_at_10,0.837316,0.825843,0.848538
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,ndcg_at_10,0.675663,0.666384,0.684967
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,all_evidence_at_5,0.263136,0.245345,0.280927
+test,hybrid_tuned_rerank,Hybrid + rerank,2417,all_evidence_at_10,0.446007,0.426148,0.464626

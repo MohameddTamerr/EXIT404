@@ -1,0 +1,4 @@
+system,n,accuracy,keyword_recall,retrieval_hit_rate,relevance,faithfulness,groundedness,latency_mean_ms,latency_p50_ms,latency_p95_ms,tokens_in_avg,tokens_out_avg,tokens_total_avg,avg_retries,avg_llm_calls,est_cost_usd_per_query
+llm,36,0.056,0.0,,,,,2116.04,551.53,2674.91,111.4,25.8,137.2,0,1,0.0
+rag,36,0.5,0.667,0.818,0.65,0.775,0.775,3507.77,544.56,14573.36,140.5,25.4,165.9,0,1,0.0
+agentic_rag,36,0.694,0.864,1.0,0.607,0.741,0.741,6072.2,535.35,44617.41,157.8,29.4,187.1,0.75,1,0.0

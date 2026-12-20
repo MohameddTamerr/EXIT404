@@ -1,0 +1,315 @@
+{
+  "rooms": [
+    {
+      "id": "004",
+      "objects": [
+        {
+          "id": "e1", "kind": "note", "short": "Refile order", "label": "Refile order pinned to the wall",
+          "title": "Refile order",
+          "lead": "Catalogue desk, afternoon shift",
+          "big": "The original face sheet is missing. File the surviving impression where someone who only knows the original heading can still find it.",
+          "note": "Use a folio approved for the job's docket. Several folios keep impressions, so check how each is indexed."
+        },
+        {
+          "id": "e2", "kind": "book", "short": "Blue folio", "label": "Blue folio on the desk",
+          "title": "Blue folio",
+          "lead": "Folio classification card",
+          "big": "Keeps substitute impressions under their original heading. The original sheet is optional.",
+          "note": "Approved stock for BRACKET and AXLE."
+        },
+        {
+          "id": "e3", "kind": "safe", "short": "Catalogue cabinet", "label": "Catalogue cabinet filing dial"
+        },
+        {
+          "id": "e4", "kind": "box", "short": "Soot folio", "label": "Soot folio in the open drawer",
+          "title": "Soot folio",
+          "lead": "Folio classification card",
+          "big": "Holds an impression behind its original face sheet. If the face sheet is lost, the two pieces cannot be registered together.",
+          "note": "Approved stock for BRACKET and SPOOL."
+        },
+        {
+          "id": "e5", "kind": "paper", "short": "Glass and Ash folios", "label": "Two folio cards on the side table",
+          "title": "Glass and Ash folios",
+          "lead": "Folio classification cards",
+          "big": "Glass: Holds replacement impressions under a new accession number. A search for the former heading returns no entry. Approved for SPOOL and AXLE.\nAsh: Holds replacement impressions written up under their original headings. Approved for SPOOL only."
+        },
+        {
+          "id": "e6", "kind": "log", "short": "Docket register", "label": "Docket register beside the card index",
+          "title": "Docket register",
+          "lead": "Active work jackets",
+          "big": "VESPERA · BRACKET\nFINCH · SPOOL\nMINNOW · AXLE",
+          "note": "The refile order on the wall belongs to the Vespera work jacket."
+        }
+      ],
+      "puzzle": {
+        "id": "e3", "type": "select",
+        "prompt": "Choose a folio class that satisfies the refile order and is approved for the active docket.",
+        "candidates": [
+          {"id": "glass", "label": "Glass folio"},
+          {"id": "ash", "label": "Ash folio"},
+          {"id": "blue", "label": "Blue folio"},
+          {"id": "soot", "label": "Soot folio"}
+        ],
+        "answer": ["blue"],
+        "requires": ["e1", "e2", "e4", "e5", "e6"]
+      },
+      "hints": [
+        {"level": 1, "text": "Start with the refile order. Identify what has to remain searchable."},
+        {"level": 2, "text": "Find the active work jacket in the docket register and compare it with the approval notes on the folios.", "requires": ["e1", "e6"]},
+        {"level": 3, "text": "Test each class on three points. It must accept an impression alone, keep the original heading searchable, and be approved for this docket.", "requires": ["e1", "e2", "e4", "e5", "e6"]}
+      ]
+    },
+    {
+      "id": "005",
+      "objects": [
+        {
+          "id": "e1", "kind": "note", "short": "Reader instructions", "label": "Ivory message reader instructions",
+          "title": "Using the four-strip reader",
+          "lead": "Instructions engraved inside the cover",
+          "big": "Begin at the hollow circle and finish at the solid square. Butt each strip's right edge against the matching cut on the next strip's left edge. Read the resulting message from left to right.",
+          "note": "The blanks in the reader are all the same width. Use the cuts and end marks to orient the message."
+        },
+        {
+          "id": "e2", "kind": "paper", "short": "Wax strip", "label": "Message strip in a wax-lined tray",
+          "title": "Wax strip",
+          "lead": "Left edge: single tooth. Right edge: wide notch.",
+          "big": "wrap the carbon impression"
+        },
+        {
+          "id": "e3", "kind": "safe", "short": "Message reader", "label": "Four-strip message reader on the plinth"
+        },
+        {
+          "id": "e4", "kind": "paper", "short": "Obsidian strip", "label": "Message strip against the black stone",
+          "title": "Obsidian strip",
+          "lead": "Left edge: hollow circle. Right edge: single tooth.",
+          "big": "at the close of shift"
+        },
+        {
+          "id": "e5", "kind": "paper", "short": "Ivory strip", "label": "Message strip under the ivory weight",
+          "title": "Ivory strip",
+          "lead": "Left edge: double tooth. Right edge: solid square.",
+          "big": "for hand delivery"
+        },
+        {
+          "id": "e6", "kind": "log", "short": "Press copy", "label": "Press copy with a message strip clipped to it",
+          "title": "Press copy",
+          "lead": "Attached strip. Left edge: wide notch. Right edge: double tooth.",
+          "big": "and mark the wrapper",
+          "note": "Residual impressions from the press: Vespera's wrapper was stamped with a notch on the right. Finch's wrapper was stamped with a notch on the left."
+        }
+      ],
+      "puzzle": {
+        "id": "e3", "type": "order",
+        "prompt": "Rebuild the message in the reader. Select the fragments in reading order.",
+        "orderItems": [
+          {"id": "wax", "label": "wrap the carbon impression"},
+          {"id": "ivory", "label": "for hand delivery"},
+          {"id": "press", "label": "and mark the wrapper"},
+          {"id": "obsidian", "label": "at the close of shift"}
+        ],
+        "answer": ["obsidian", "wax", "press", "ivory"],
+        "requires": ["e1", "e2", "e4", "e5", "e6"]
+      },
+      "hints": [
+        {"level": 1, "text": "Read the engraving on the cover before trying to arrange the message."},
+        {"level": 2, "text": "Note both edges of each fragment. The engraving distinguishes the end marks from the cuts that join two strips.", "requires": ["e1"]},
+        {"level": 3, "text": "Anchor the fragments carrying the end marks. Follow the exposed cut from the starting fragment, and verify that each joint and the last edge fit.", "requires": ["e1", "e2", "e4", "e5", "e6"]}
+      ]
+    },
+    {
+      "id": "006",
+      "objects": [
+        {
+          "id": "e1", "kind": "note", "short": "Claims notice", "label": "Claims notice above the trunks",
+          "title": "Unclaimed locker keys",
+          "lead": "End-of-shift notice",
+          "big": "The three locker envelopes are filed by call sign. Restore the names of the staff who claimed them. Compare issue marks with the actual key returns. Cancelled cards are still in the drawer."
+        },
+        {
+          "id": "e2", "kind": "book", "short": "Key returns", "label": "Key return ledger on the desk",
+          "title": "Key return ledger",
+          "lead": "Three active returns",
+          "big": "Nell Ives · brass key on canvas string\nOren Vale · iron key on wool string\nSima Rook · brass key on wool string",
+          "note": "Mara Pell's key assignment was cancelled. Her card was kept for the end-of-month count."
+        },
+        {
+          "id": "e3", "kind": "safe", "short": "Locker index", "label": "Locker claim index on the standing cabinet"
+        },
+        {
+          "id": "e4", "kind": "box", "short": "Locker envelopes", "label": "Locker envelopes inside an open trunk",
+          "title": "Locker envelopes",
+          "lead": "Read the marks on the backs.",
+          "big": "MOTH · diamond stamp, dry-knot ticket\nTERN · ring stamp, soft-knot ticket\nWREN · diamond stamp, soft-knot ticket",
+          "note": "The same stamp appears on multiple envelopes. The knot ticket is a second check."
+        },
+        {
+          "id": "e5", "kind": "log", "short": "Stamp guide", "label": "Stamp guide in the dispatch box",
+          "title": "Dispatch office stamp guide",
+          "lead": "Locker stamps and transfer marks",
+          "big": "A diamond denotes brass. A ring denotes iron.",
+          "note": "For hand-delivered wrappers only: a right-hand notch is the witness mark for MOTH. A left-hand notch is the witness mark for TERN."
+        },
+        {
+          "id": "e6", "kind": "paper", "short": "Knot tickets", "label": "Knot ticket chart under the bare bulb",
+          "title": "Knot ticket chart",
+          "lead": "Stockroom, pasted into the back of a ticket book",
+          "big": "Canvas string dries stiff and takes a DRY-KNOT ticket. Wool string takes a SOFT-KNOT ticket."
+        }
+      ],
+      "puzzle": {
+        "id": "e3", "type": "match",
+        "prompt": "Assign each call sign to the staff member whose returned key matches both marks.",
+        "matchItems": [
+          {"id": "moth", "label": "Moth"},
+          {"id": "tern", "label": "Tern"},
+          {"id": "wren", "label": "Wren"}
+        ],
+        "candidates": [
+          {"id": "pell", "label": "Mara Pell"},
+          {"id": "rook", "label": "Sima Rook"},
+          {"id": "ives", "label": "Nell Ives"},
+          {"id": "vale", "label": "Oren Vale"}
+        ],
+        "answer": ["ives", "vale", "rook"],
+        "requires": ["e1", "e2", "e4", "e5", "e6"]
+      },
+      "hints": [
+        {"level": 1, "text": "Look for one record filed by name and another filed by call sign."},
+        {"level": 2, "text": "Gather the envelopes, the key return ledger, and the guides that explain their marks.", "requires": ["e1", "e4"]},
+        {"level": 3, "text": "Translate each envelope's two marks into material and string. Compare those two attributes together against each active return.", "requires": ["e1", "e2", "e4", "e5", "e6"]}
+      ]
+    },
+    {
+      "id": "007",
+      "objects": [
+        {
+          "id": "e1", "kind": "note", "short": "Shutter ticket", "label": "Shutter ticket clipped to the tool crate",
+          "title": "Shutter held pending review",
+          "lead": "Training sorter exercise",
+          "big": "The room exit is held until the simulated sorter's malfunction is classified. An operator reported that the status board keeps showing the previous drawer. Use the test run and inspect the output before filing a diagnosis."
+        },
+        {
+          "id": "e2", "kind": "log", "short": "Sorter event log", "label": "Sorter event log at the instrument bench",
+          "title": "Sorter event log",
+          "lead": "Training run · card Q7",
+          "big": "Arrival sensor registered a card. Tag reader decoded Q7. The routing table assigned Q7 to drawer four. Tray position feedback reported drawer four.",
+          "note": "The status board still displayed drawer two, the previous run's destination."
+        },
+        {
+          "id": "e3", "kind": "safe", "short": "Shutter review panel", "label": "Shutter review panel"
+        },
+        {
+          "id": "e4", "kind": "box", "short": "Test drawer", "label": "Test drawer beside the sorter bench",
+          "title": "Test drawer inspection",
+          "lead": "Drawer four, opened by the training operator",
+          "big": "The test card is physically present in drawer four. Its printed tag reads Q7.",
+          "note": "The operator left the card in place so the next reviewer could verify the result."
+        },
+        {
+          "id": "e5", "kind": "paper", "short": "Sorter diagram", "label": "Sorter diagram on the workshop wall",
+          "title": "Sorter training diagram",
+          "lead": "Four stages of a successful test",
+          "big": "Arrival sensor notices the inserted card. Tag reader reads its identifier. Drawer drive sends the card to the assigned drawer. Display cache keeps a copy of the last reported position for the status board.",
+          "note": "The display cache does not direct the drawer drive."
+        },
+        {
+          "id": "e6", "kind": "log", "short": "Vespera trip sheet", "label": "Vespera trip sheet in the records tray",
+          "title": "Vespera trip sheet",
+          "lead": "Copy enclosed for the eventual case review",
+          "big": "Receipt recorded at intake. No departure receipt on file. Its dispatch line was left blank.",
+          "note": "There is a pencil note in the margin: The stock board said OUT. Check the receipts."
+        }
+      ],
+      "puzzle": {
+        "id": "e3", "type": "select",
+        "prompt": "Identify the failed stage of the training sorter.",
+        "candidates": [
+          {"id": "drive", "label": "Drawer drive"},
+          {"id": "sensor", "label": "Arrival sensor"},
+          {"id": "display", "label": "Display cache"},
+          {"id": "reader", "label": "Tag reader"}
+        ],
+        "answer": ["display"],
+        "requires": ["e1", "e2", "e4", "e5", "e6"]
+      },
+      "hints": [
+        {"level": 1, "text": "Check where the test card actually ended up."},
+        {"level": 2, "text": "Compare the test drawer and event log against the diagram. The trip sheet is a separate record worth keeping.", "requires": ["e2", "e4"]},
+        {"level": 3, "text": "Trace the card from insertion to its observed destination. For each stage, ask what would have changed in the evidence if that stage had failed.", "requires": ["e1", "e2", "e4", "e5"]}
+      ]
+    },
+    {
+      "id": "008",
+      "objects": [
+        {
+          "id": "e1", "kind": "note", "short": "Case brief", "label": "Vespera case brief pinned to the board",
+          "title": "Vespera investigation",
+          "lead": "Final assessment",
+          "big": "The original case review stops at three blank findings. Establish the filing docket, the witness to the wrapped impression, and the last supported custody state.",
+          "note": "The expedition's evidence inventory retains copies of records from earlier rooms."
+        },
+        {
+          "id": "e2", "kind": "book", "short": "Filing index", "label": "Filing index on the interview desk",
+          "title": "Filing index",
+          "lead": "Docket precedes transfer",
+          "big": "A docket mark identifies the original work jacket. Later wrapper marks describe handling and cannot identify the jacket.",
+          "note": "For the docket finding, consult the original docket register."
+        },
+        {
+          "id": "e3", "kind": "safe", "short": "Case board", "label": "Final case board"
+        },
+        {
+          "id": "e4", "kind": "paper", "short": "Witness standard", "label": "Witness standard in the case folder",
+          "title": "Witness standard",
+          "lead": "Handling records",
+          "big": "Record the call sign carried by a hand-delivery wrapper. Read the physical mark on the press copy and look it up in the dispatch office's stamp guide.",
+          "note": "A name or unsigned note does not stand in for the witness mark."
+        },
+        {
+          "id": "e5", "kind": "log", "short": "Custody standard", "label": "Custody standard by the board",
+          "title": "Custody standard",
+          "lead": "Receipt policy",
+          "big": "Classify as Released when a signed departure receipt exists. If intake is receipted and departure is unverified, classify as Held at intake.",
+          "note": "Stock board messages do not establish a custody event."
+        },
+        {
+          "id": "e6", "kind": "paper", "short": "Filed objection", "label": "Filed objection beside the desk lamp",
+          "title": "Filed objection",
+          "lead": "Uncorroborated statement",
+          "big": "A typed note says the Vespera case shows OUT on the stock board and should be closed as a release.",
+          "note": "The author did not attach a receipt or sign the note."
+        }
+      ],
+      "puzzle": {
+        "id": "e3", "type": "match",
+        "prompt": "Complete the case from your recovered records. File one supported finding under each heading.",
+        "matchItems": [
+          {"id": "docket", "label": "Original docket"},
+          {"id": "witness", "label": "Transfer witness"},
+          {"id": "custody", "label": "Last verified custody"}
+        ],
+        "candidates": [
+          {"id": "spool", "label": "Spool"},
+          {"id": "released", "label": "Released"},
+          {"id": "tern", "label": "Tern"},
+          {"id": "bracket", "label": "Bracket"},
+          {"id": "intake", "label": "Held at intake"},
+          {"id": "moth", "label": "Moth"}
+        ],
+        "answer": ["bracket", "moth", "intake"],
+        "requires": ["e1", "e2", "e4", "e5", "e6"]
+      },
+      "crossRoomRefs": [
+        {"roomId": "004", "objectId": "e6"},
+        {"roomId": "005", "objectId": "e6"},
+        {"roomId": "006", "objectId": "e5"},
+        {"roomId": "007", "objectId": "e6"}
+      ],
+      "hints": [
+        {"level": 1, "text": "Read the case brief. You will need to reopen older records in your evidence inventory."},
+        {"level": 2, "text": "Use the docket register for filing, the press copy and stamp guide for handling, and the trip sheet for custody.", "requires": ["e1", "e2", "e4", "e5"]},
+        {"level": 3, "text": "Keep the three questions separate. Who witnessed handling depends on the wrapper mark. Whether custody changed depends on which event has a receipt.", "requires": ["e1", "e2", "e4", "e5", "e6"]}
+      ]
+    }
+  ]
+}

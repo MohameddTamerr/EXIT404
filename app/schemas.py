@@ -90,6 +90,13 @@ class GameAskRequest(BaseModel):
     room: dict[str, Any] = Field(default_factory=dict)
     opened: list[OpenedClue] = Field(default_factory=list, max_length=24)
     session_id: str = Field(default="anon", max_length=64)
+    mode: Optional[Literal["auto", "local_rag", "live_api", "recorded_demo"]] = "auto"
+
+
+class GameHintRequest(BaseModel):
+    session_id: str = Field(default="anon", max_length=64)
+    room_id: str = Field(max_length=20)
+    level: Optional[int] = Field(default=None, ge=1, le=3)
 
 
 class NotebookSearchRequest(BaseModel):
@@ -97,12 +104,16 @@ class NotebookSearchRequest(BaseModel):
     scope_id: str = Field(min_length=1, max_length=160)
     query: str = Field(min_length=1, max_length=400)
     top_k: int = Field(default=5, ge=1, le=10)
+    ranker: Literal[
+        "bm25", "semantic", "hybrid", "semantic_rerank", "hybrid_rerank",
+        "multiquery", "multiquery_rerank", "iterative_multiquery",
+    ] = "bm25"
 
 
 class GameActRequest(BaseModel):
     session_id: str = Field(default="anon", max_length=64)
     room_id: str = Field(max_length=20)
-    object_id: str = Field(max_length=40)
-    action: Literal["enter_code", "open", "needs_code"] = "enter_code"
-    value: Optional[str] = Field(default=None, max_length=12)
+    object_id: str = Field(default="", max_length=40)
+    action: Literal["enter_code", "select_record", "submit_order", "open", "needs_code", "enter_room", "clear_room"] = "enter_code"
+    value: Optional[str] = Field(default=None, max_length=64)
     decision: Literal["approved", "rejected", "player"] = "player"

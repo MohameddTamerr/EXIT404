@@ -28,9 +28,11 @@ except ImportError:
 from backend.retrieval.notebook_retriever import NotebookRetriever
 from benchmark.run_benchmark import RESULTS_DIR, run_benchmark
 
+from .first_person import first_person_router
+from .room_rag import active_mode_info
 from .rooms_service import RoomsService
 from .schemas import (APIResponse, BenchmarkRunRequest, CreateSessionRequest, DecisionRequest, GameActRequest,
-                      GameAskRequest, NotebookSearchRequest, QueryRequest)
+                      GameAskRequest, GameHintRequest, NotebookSearchRequest, QueryRequest)
 from .service import AppService, SessionNotFound
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -43,6 +45,7 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 service = AppService()
 rooms = RoomsService(service.c)
+app.include_router(first_person_router(service.c, rooms))
 notebook_retriever = NotebookRetriever()
 _bench = {"status": "idle", "progress": 0, "total": 0, "error": None}
 
@@ -62,14 +65,35 @@ def console():
 # ---------------- game front end bridge (used by app/static/ext.js) ----------------
 @app.get("/api/health")
 def api_health():
-    return {"ok": True, "backend": "exit404-fastapi", "model": getattr(service.c.llm, "name", "?"),
+    m = active_mode_info()
+    return {"ok": True, "backend": "exit404-fastapi", "model": m["model"],
+            "mode": m["mode"], "mode_label": m["label"], "offline": m["offline"],
             "components": service.c.sources, "public_url": os.getenv("PUBLIC_URL") or None}
 
 
 @app.post("/api/ask")
 async def api_ask(body: GameAskRequest):
     return await run_in_threadpool(rooms.ask, body.question, body.room, [o.model_dump() for o in body.opened],
-                                   body.session_id)
+                                   body.session_id, body.mode)
+
+
+@app.post("/api/hint")
+def api_hint(body: GameHintRequest):
+    return rooms.hint(body.session_id, body.room_id, body.level)
+
+
+@app.get("/api/state/{session_id}/{room_id}")
+def api_room_state(session_id: str, room_id: str):
+    return rooms.get_room_state(session_id, room_id)
+
+
+@app.get("/api/dev/diagnostics")
+def api_dev_diagnostics(request: Request, session_id: str = "anon", room_id: str = "001"):
+    expected = os.getenv("EXIT404_DEV_KEY", "exit404-dev")
+    provided = request.headers.get("X-EXIT404-DEV-KEY", "")
+    if not provided or provided != expected:
+        raise HTTPException(status_code=403, detail="Developer diagnostics require a valid X-EXIT404-DEV-KEY header.")
+    return rooms.diagnostics(session_id, room_id)
 
 
 @app.post("/api/act")
@@ -99,14 +123,15 @@ def notebook_scopes(dataset: str, q: str = ""):
 def notebook_search(body: NotebookSearchRequest):
     try:
         documents = notebook_retriever.search(dataset=body.dataset, scope_id=body.scope_id,
-                                             query=body.query, top_k=body.top_k)
+                                             query=body.query, top_k=body.top_k, ranker=body.ranker)
     except FileNotFoundError:
         raise HTTPException(503, "Run notebooks 05 and 06 to generate the required data.") from None
     except LookupError:
         raise HTTPException(404, "Scope not found in this dataset.") from None
-    except ValueError:
-        raise HTTPException(422, "Use a valid dataset, scope and question.") from None
-    return {"dataset": body.dataset, "scope_id": body.scope_id, "ranker": "bm25", "documents": documents}
+    except (ValueError, RuntimeError) as exc:
+        message = str(exc) if isinstance(exc, RuntimeError) else "Use a valid dataset, scope, question and ranker."
+        raise HTTPException(422 if isinstance(exc, ValueError) else 503, message) from None
+    return {"dataset": body.dataset, "scope_id": body.scope_id, "ranker": body.ranker, "documents": documents}
 
 
 @app.get("/api/stats")

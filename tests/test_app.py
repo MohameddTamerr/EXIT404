@@ -1,6 +1,7 @@
 """Run: pytest -q tests/test_app.py"""
 import json
 import os
+from types import SimpleNamespace
 
 os.environ["MOCK_LLM_LATENCY"] = "0"  # fast tests
 
@@ -98,6 +99,48 @@ def test_benchmark_pipeline(tmp_path):
     assert set(systems) == {"llm", "rag", "agentic_rag"}
     assert (tmp_path / "benchmark_summary.json").exists() and (tmp_path / "benchmark_runs.csv").exists()
     assert systems["agentic_rag"]["accuracy"] >= systems["rag"]["accuracy"] >= systems["llm"]["accuracy"]
+
+
+def test_openai_compatible_llm_retries_provider_rate_limit(monkeypatch):
+    import httpx
+    from openai import RateLimitError
+
+    from app.adapters import OpenAICompatibleLLM
+
+    response = httpx.Response(
+        429,
+        request=httpx.Request("POST", "https://api.example.test/chat/completions"),
+    )
+    rate_limit = RateLimitError(
+        "quota exceeded",
+        response=response,
+        body={"error": {"details": [{"retryDelay": "1.5s"}]}},
+    )
+    calls = []
+
+    class Completions:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            if len(calls) == 1:
+                raise rate_limit
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content="grounded answer"))],
+                usage=None,
+            )
+
+    llm = object.__new__(OpenAICompatibleLLM)
+    llm.client = SimpleNamespace(chat=SimpleNamespace(completions=Completions()))
+    llm.name = "test-model"
+    llm.rate_limit_error = RateLimitError
+    sleeps = []
+    monkeypatch.setattr("app.adapters.time.sleep", sleeps.append)
+
+    answer, usage = llm.generate("question", [])
+
+    assert answer == "grounded answer"
+    assert usage["prompt_tokens"] > 0
+    assert len(calls) == 2
+    assert sleeps == [1.5]
 
 
 # ---------------- game front end bridge ----------------

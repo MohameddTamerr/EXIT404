@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151915">
+  <title>EXIT404 · First Person</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <div id="game">
+    <header class="masthead">
+      <a class="brand" href="/first-person/" aria-label="EXIT404 First Person">EXIT<span>404</span></a>
+      <div class="location"><span id="sector">Field investigation</span><strong id="location">First person</strong></div>
+      <div class="head-actions"><a id="view2d" href="/">2D edition</a><button type="button" data-action="pause" aria-label="Pause and controls">Ⅱ</button></div>
+    </header>
+    <main id="view" aria-label="Escape room">
+      <canvas id="world" tabindex="0" aria-label="First-person room. Use W A S D to move and arrow keys or mouse to look."></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="room-status" hidden>
+        <div><span class="status-light"></span><span id="door-status">Exit locked</span></div>
+        <div id="evidence-count">Evidence 0 / 0</div>
+        <div id="objective">Inspect the lit clues, then use the puzzle device.</div>
+      </div>
+      <div class="session-progress" hidden aria-label="Room progress"></div>
+      <div id="reticle" aria-hidden="true" hidden></div>
+      <button id="interaction" type="button" data-action="interact" hidden><kbd></kbd><span></span></button>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="touch-move" aria-hidden="true"><span></span></div>
+      <section id="briefing" class="briefing" aria-labelledby="brief-title">
+        <div class="brief-code" id="brief-code">Connecting to EXIT404</div>
+        <h1 id="brief-title">First-person investigation</h1>
+        <p id="brief-desc" role="status">Establishing a secure room session…</p>
+        <div class="brief-actions">
+          <button type="button" class="primary" id="enter" disabled><span>Enter room</span><kbd data-prompt="interact">E</kbd></button>
+          <a href="/" id="fallback" hidden>Open the 2D edition</a>
+        </div>
+      </section>
+    </main>
+    <footer class="command-bar" aria-label="Game controls">
+      <div class="move-help"><kbd id="move-prompt">WASD</kbd><span>Move</span><kbd id="look-prompt">Mouse</kbd><span>Look</span></div>
+      <nav aria-label="Field tools">
+        <button type="button" data-action="evidence"><kbd data-prompt="evidence">I</kbd> Evidence</button>
+        <button type="button" data-action="agent"><kbd data-prompt="agent">Y</kbd> AI Agent</button>
+        <button type="button" data-action="hint"><kbd data-prompt="hint">H</kbd> Hints</button>
+      </nav>
+      <span id="device-status">Keyboard &amp; mouse</span>
+    </footer>
+  </div>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header class="panel-head">
+      <div><div id="panel-context"></div><h2 id="panel-title"></h2></div>
+      <button type="button" class="close" aria-label="Back" data-action="back"><kbd data-prompt="back">B</kbd> Back</button>
+    </header>
+    <div id="panel-content"></div>
+  </dialog>
+  <script type="module" src="./game.js?v=17"></script>
+</body>
+</html>

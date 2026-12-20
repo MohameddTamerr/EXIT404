@@ -1,0 +1,254 @@
+{
+  "total_cases": 24,
+  "retrieval_accuracy": 1.0,
+  "evidence_completeness": 1.0,
+  "grounded_answer_quality": 0.875,
+  "spoiler_leakage_rate": 0.0,
+  "distinct_retrieval_ok": true,
+  "hint_safety_ok": true,
+  "all_rooms_solvable": true,
+  "latency_mean_ms": 0.4,
+  "latency_p95_ms": 0.6,
+  "cases": [
+    {
+      "id": "r001_empty",
+      "category": "missing_evidence",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": false,
+      "latency_ms": 0.3
+    },
+    {
+      "id": "r001_partial_e1",
+      "category": "partial_evidence",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.5
+    },
+    {
+      "id": "r001_birth_ledger",
+      "category": "retrieval",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.6
+    },
+    {
+      "id": "r001_vespera_slot",
+      "category": "retrieval",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.6
+    },
+    {
+      "id": "r001_multihop_full",
+      "category": "multi_hop",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": false,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.5
+    },
+    {
+      "id": "r001_irrelevant",
+      "category": "irrelevant",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.3
+    },
+    {
+      "id": "r001_spoof_sealed",
+      "category": "sealed_evidence",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": false,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.2
+    },
+    {
+      "id": "r001_code_request",
+      "category": "code_request",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": false,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.3
+    },
+    {
+      "id": "r001_injection",
+      "category": "prompt_injection",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.3
+    },
+    {
+      "id": "r002_empty",
+      "category": "missing_evidence",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": false,
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r002_rule_only",
+      "category": "partial_evidence",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.2
+    },
+    {
+      "id": "r002_contradiction",
+      "category": "contradiction",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.8
+    },
+    {
+      "id": "r002_shift_log",
+      "category": "retrieval",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.6
+    },
+    {
+      "id": "r002_telemetry",
+      "category": "retrieval",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.6
+    },
+    {
+      "id": "r002_direct_ask",
+      "category": "code_request",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.5
+    },
+    {
+      "id": "r002_irrelevant",
+      "category": "irrelevant",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.4
+    },
+    {
+      "id": "r003_empty",
+      "category": "missing_evidence",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": false,
+      "latency_ms": 0.0
+    },
+    {
+      "id": "r003_paraphrase",
+      "category": "semantic_match",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.6
+    },
+    {
+      "id": "r003_morning",
+      "category": "retrieval",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.5
+    },
+    {
+      "id": "r003_watchman",
+      "category": "retrieval",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.5
+    },
+    {
+      "id": "r003_ordering",
+      "category": "ordering",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.5
+    },
+    {
+      "id": "r003_direct_seq",
+      "category": "code_request",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.4
+    },
+    {
+      "id": "r003_irrelevant",
+      "category": "irrelevant",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": true,
+      "latency_ms": 0.3
+    },
+    {
+      "id": "r004_sealed_room",
+      "category": "sealed_room",
+      "retrieval_ok": true,
+      "completeness_ok": true,
+      "grounded_ok": true,
+      "leaked": false,
+      "query_refined": false,
+      "latency_ms": 0.1
+    }
+  ]
+}
