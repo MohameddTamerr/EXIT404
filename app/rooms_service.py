@@ -7,6 +7,7 @@ future-room clues.
 """
 from __future__ import annotations
 
+import json
 import re
 import statistics
 import threading
@@ -35,6 +36,9 @@ from .room_rag import (
 from .schemas import EvaluationResult, RetrievedDocument
 
 SOLUTIONS_PATH = Path(__file__).parent / "data" / "solutions.json"
+# the first-person room file also carries each room's rhythm; the 2D edition
+# reads the same definition so the two editions cannot drift apart
+RHYTHM_PATH = Path(__file__).parent / "data" / "first_person_rooms.json"
 MAX_WRONG_CODES = 25  # per session and room: stops brute-forcing 0000-9999 through the API
 
 
@@ -42,6 +46,13 @@ class RoomsService:
     def __init__(self, components: Components):
         self.c = components
         self.solutions: dict[str, Any] = load_solutions()
+        # Each room's rhythm lives in the first-person room file; the 2D edition
+        # reads the same definition so the two editions cannot drift apart.
+        try:
+            rhythm_rooms = json.loads(RHYTHM_PATH.read_text(encoding="utf-8-sig")).get("rooms", [])
+            self.rhythms: dict[str, dict[str, Any]] = {room["id"]: (room.get("rhythm") or {}) for room in rhythm_rooms}
+        except Exception:
+            self.rhythms = {}
         self.catalog: dict[str, dict[str, Any]] = load_room_catalog()
         self._lock = threading.Lock()
         self.latencies: list[float] = []
@@ -229,6 +240,9 @@ class RoomsService:
         mode_info = active_mode_info()
 
         with self._lock:
+            st = self._sessions.get((session_id, room_id))
+            if st is not None:
+                st["agent_asked"] = True
             docs, allowed_ids = self._authorized_docs(session_id, room_id, opened)
 
         t0 = time.perf_counter()
@@ -488,8 +502,11 @@ class RoomsService:
                     "cleared": st["cleared"],
                 }
 
+            rhythm = self.rhythms.get(room_id) or {}
             if action == "open":
                 oid = str(object_id or "").lower()
+                if oid == "e3" and rhythm.get("kind") in ("clock", "penalty"):
+                    st["clock_deadline"] = time.time() + float(rhythm.get("seconds", 60))
                 obj = objs_by_id.get(oid)
                 if room_def and (not st["entered"] or not room_def.get("playable", False) or not obj or obj.get("sealed") or obj.get("kind") == "safe"):
                     return {"executed": False, "success": False, "gated": True}
@@ -509,6 +526,19 @@ class RoomsService:
             if action not in ("enter_code", "select_record", "submit_order"):
                 return {"executed": True, "success": True}
 
+            kind = rhythm.get("kind")
+            if kind == "agent" and not st.get("agent_asked"):
+                return {"executed": False, "success": False,
+                        "message": "The console wants the agent's reconciliation. Ask the agent to weigh the statements, then submit what it gives you."}
+            if kind in ("clock", "penalty"):
+                deadline = st.get("clock_deadline")
+                if deadline is None:
+                    st["clock_deadline"] = time.time() + float(rhythm.get("seconds", 60))
+                    deadline = st["clock_deadline"]
+                if time.time() > deadline:
+                    st.pop("clock_deadline", None)
+                    return {"executed": False, "success": False, "clock_left": 0,
+                            "message": "The window closed before that was entered. Open the console again."}
             key = (session_id, room_id)
             if self.wrong[key] >= MAX_WRONG_CODES:
                 return {"executed": False, "success": False, "locked": True}
@@ -523,9 +553,16 @@ class RoomsService:
                 st["solved_objects"].add(str(object_id).lower())
             else:
                 self.wrong[key] += 1
+                if kind == "penalty" and st.get("clock_deadline"):
+                    st["clock_deadline"] -= float(rhythm.get("penalty_seconds", 15))
+            clock_left = None
+            if st.get("clock_deadline"):
+                clock_left = max(0, round(st["clock_deadline"] - time.time()))
             return {
                 "executed": True,
                 "success": ok,
+                "message": (None if ok else ("Wrong. The window just got shorter." if kind == "penalty" else "The console rejected that deduction. Re-read the evidence.")),
+                "clock_left": clock_left,
                 "opened_ids": sorted(st["opened_ids"]),
                 "solved_objects": sorted(st["solved_objects"]),
             }
