@@ -737,6 +737,13 @@
    "rhythm": {
     "kind": "chain",
     "seconds": null
+   },
+   "chain": {
+    "object": "e1",
+    "needs": [
+     "e4"
+    ],
+    "hidden": "The strip of paper is blank where the addresses should be. The archivist copied them onto the card index."
    }
   },
   {
