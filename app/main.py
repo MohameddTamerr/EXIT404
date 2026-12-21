@@ -34,6 +34,7 @@ from .rooms_service import RoomsService
 from .schemas import (APIResponse, BenchmarkRunRequest, CreateSessionRequest, DecisionRequest, GameActRequest,
                       GameAskRequest, GameHintRequest, NotebookSearchRequest, QueryRequest)
 from .service import AppService, SessionNotFound
+from .stats import telemetry
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -257,6 +258,28 @@ def qr(request: Request, url: Optional[str] = None):
 @app.get("/qr/target")
 def qr_target(request: Request):
     return {"url": os.getenv("PUBLIC_URL") or str(request.base_url)}
+
+
+# ---------------- player telemetry (fair build) ----------------
+@app.post("/api/telemetry")
+async def api_telemetry(request: Request):
+    try:
+        payload = await request.json()
+    except Exception:
+        return {"ok": False, "detail": "Unreadable telemetry payload."}
+    if isinstance(payload, dict):
+        telemetry.record(payload)
+    return {"ok": True}
+
+
+@app.get("/api/first-person/stats")
+def first_person_stats():
+    return telemetry.summary()
+
+
+@app.get("/stats", include_in_schema=False)
+def stats_page():
+    return FileResponse(STATIC_DIR / "stats.html")
 
 
 # The game front end (index.html, style.css, app.js, rooms.json, ...) is served from "/".

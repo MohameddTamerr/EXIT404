@@ -18,7 +18,13 @@ from .rooms_service import MAX_WRONG_CODES, RoomsService
 
 CONTENT_PATH = Path(__file__).parent / "data" / "first_person_rooms.json"
 DISCOVERY_PATH = Path(__file__).parent / "data" / "first_person_discoveries.json"
-PuzzleAction = Literal["enter_code", "select_record", "submit_order"]
+PuzzleAction = Literal["enter_code", "select_record", "submit_order", "enter_value"]
+PUZZLE_ACTIONS: dict[str, PuzzleAction] = {
+    "code": "enter_code",
+    "value": "enter_value",
+    "select": "select_record",
+    "order": "submit_order",
+}
 ARCHIVE_ROOM = "001"
 ARCHIVE_BOX = "e2"
 ARCHIVE_REFERENCES = {"e1", "e4"}
@@ -43,7 +49,8 @@ class FirstPersonLaunch(BaseModel):
 
 class FirstPersonAction(BaseModel):
     room_id: str = Field(min_length=3, max_length=3)
-    action: Literal["inspect", "search_archive", "solve_discovery", "enter_code", "select_record", "submit_order", "advance"]
+    action: Literal["inspect", "search_archive", "solve_discovery", "enter_code", "select_record",
+                    "submit_order", "enter_value", "advance"]
     object_id: str = Field(default="", max_length=40)
     value: str | None = Field(default=None, max_length=256)
 
@@ -66,15 +73,22 @@ class FirstPersonService(RoomsService):
         self._single_room_sessions: set[str] = set()
         self._puzzles: dict[str, dict] = {}
         self._additional_rooms = self._load_additional_rooms()
-        self._discoveries = json.loads(DISCOVERY_PATH.read_text(encoding="utf-8-sig"))
+        # Rooms that ship their own puzzle in first_person_rooms.json use their own
+        # mechanic; the older discovery stations only apply to the original rooms.
+        self._discoveries = {
+            room_id: discovery
+            for room_id, discovery in json.loads(DISCOVERY_PATH.read_text(encoding="utf-8-sig")).items()
+            if room_id not in self._additional_rooms
+        }
         for room_id, room in self.catalog.items():
             if room_id in self._additional_rooms:
                 self._configure_new_room(room, self._additional_rooms[room_id])
             elif room.get("playable"):
                 self._configure_existing_room(room)
-            if room_id == ARCHIVE_ROOM:
+            custom = room_id in self._additional_rooms
+            if room_id == ARCHIVE_ROOM and not custom:
                 self._configure_archive_search(room)
-            if discovery := self._discoveries.get(room_id):
+            if not custom and (discovery := self._discoveries.get(room_id)):
                 for obj in room["objects"]:
                     if obj["id"] == discovery["target"]:
                         obj["label"] = discovery["label"]
@@ -120,16 +134,19 @@ class FirstPersonService(RoomsService):
     def _configure_new_room(self, room: dict, content: dict) -> None:
         puzzle = content["puzzle"]
         console = next(obj for obj in content["objects"] if obj["id"] == puzzle["id"])
-        action: PuzzleAction = "select_record" if puzzle["type"] == "select" else "submit_order"
+        action = PUZZLE_ACTIONS[puzzle.get("type", "select")]
         options = puzzle.get("orderItems") or puzzle.get("candidates") or []
         self._puzzles[room["id"]] = {
             "id": puzzle["id"],
             "title": console.get("title") or console["label"],
             "instructions": puzzle["prompt"],
             "action": action,
+            "mechanic": puzzle.get("mechanic", ""),
+            "widget": puzzle.get("widget", {}),
             "options": options,
-            "slots": puzzle.get("matchItems", []),
-            "length": len(puzzle["answer"]),
+            "slots": [{"id": str(index), "label": slot["label"]}
+                      for index, slot in enumerate(puzzle.get("matchItems", []))],
+            "length": puzzle.get("length") or len(puzzle["answer"]),
             "requires": puzzle["requires"],
             "answer": ",".join(puzzle["answer"]),
         }
@@ -173,7 +190,8 @@ class FirstPersonService(RoomsService):
 
     def _standalone_case_copies(self) -> str:
         copies = []
-        for room_id, object_id in self._discoveries["008"]["earlier"].values():
+        earlier = self._discoveries.get("008", {}).get("earlier", {})
+        for room_id, object_id in earlier.values():
             obj = next(obj for obj in self.catalog[room_id]["objects"] if obj["id"] == object_id)
             copies.append(f"Room {room_id} copy · {self._label(obj)}\n{extract_object_text(obj, paragraphs=True)}")
         return "\n\n".join(copies)
@@ -187,7 +205,7 @@ class FirstPersonService(RoomsService):
             {"id": obj["id"], "kind": obj["kind"], "label": self._label(obj)}
             for obj in room["objects"] if not obj.get("sealed")
         ]
-        if room_id == ARCHIVE_ROOM and ARCHIVE_BOX not in state["opened_ids"]:
+        if room_id == ARCHIVE_ROOM and room_id not in self._additional_rooms and ARCHIVE_BOX not in state["opened_ids"]:
             ready = ARCHIVE_REFERENCES <= state["opened_ids"]
             public_room["search_objective"] = (
                 "Use the filing note and transfer tag to choose a file in the archive box."
@@ -306,11 +324,13 @@ class FirstPersonService(RoomsService):
                     raise HTTPException(404, "This object is unavailable.")
                 if object_id == puzzle["id"]:
                     result["puzzle"] = {
-                        key: puzzle[key] for key in ("id", "title", "instructions", "action", "length")
+                        key: puzzle[key]
+                        for key in ("id", "title", "instructions", "action", "length", "mechanic", "widget")
                     }
                     result["puzzle"]["options"] = self._listed_choices(puzzle["options"])
                     result["puzzle"]["slots"] = self._listed_choices(puzzle.get("slots", []))
-                elif room_id == ARCHIVE_ROOM and object_id == ARCHIVE_BOX and object_id not in state["opened_ids"]:
+                elif (room_id == ARCHIVE_ROOM and room_id not in self._additional_rooms
+                      and object_id == ARCHIVE_BOX and object_id not in state["opened_ids"]):
                     if not ARCHIVE_REFERENCES <= state["opened_ids"]:
                         return {
                             "success": False,
@@ -388,7 +408,7 @@ class FirstPersonService(RoomsService):
             self._require_active(session_id, room_id)
             state = self._sessions[(session_id, room_id)]
             state["hint_level"] = max(state["hint_level"], request.level)
-            if room_id == ARCHIVE_ROOM and ARCHIVE_BOX not in state["opened_ids"]:
+            if room_id == ARCHIVE_ROOM and room_id not in self._additional_rooms and ARCHIVE_BOX not in state["opened_ids"]:
                 hints = (
                     "The pinned note and the filing cabinet both have information about the archive box.",
                     "Compare the holes on the cabinet’s transfer tag with the categories in the filing note.",
