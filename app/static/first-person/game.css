@@ -532,3 +532,9 @@ a#fallback:not([hidden]) { display: inline-flex; align-items: center; justify-co
   .room-status { max-width: calc(100% - 1.6rem); }
   .briefing { max-height: none; }
 }
+
+/* portrait phone: a long grounded answer fits without scrolling the dialog */
+@media (orientation: portrait) {
+  dialog { max-height: 94dvh; }
+  dialog .panel-head { padding: .45rem .8rem; }
+}
