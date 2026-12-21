@@ -79,7 +79,7 @@ export class World {
       this.applyPixelRatio();
       this.renderer.setSize(w, h, false);
       this.camera.aspect = w / h;
-      this.camera.fov = w / h < 0.9 ? 82 : 69;
+      this.camera.fov = w / h < 0.9 ? (w / h < 0.7 ? 90 : 82) : 69;
       this.camera.updateProjectionMatrix();
       this.render();
     });
