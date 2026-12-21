@@ -235,6 +235,7 @@ function setPanel(type, title, context, preferred) {
   input.releasePointer();
   if (!panel.open) focusBeforePanel = document.activeElement;
   activePanel = type;
+  panel.dataset.panel = type;
   get('panel-title').textContent = title;
   get('panel-context').textContent = context;
   content.replaceChildren();

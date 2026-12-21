@@ -405,26 +405,47 @@ dialog[data-input="touch"] button kbd { display: none; }
 .end-actions button { text-align: center; min-width: 9rem; }
 @media (prefers-reduced-motion: reduce) { .end-card { animation: none; } }
 
-/* short landscape phones: keep a whole puzzle console above the fold */
+/* short landscape phones: fit a whole puzzle console above the fold */
 @media (max-height: 430px) {
-  dialog { max-height: 94dvh; }
-  .panel-head { padding: .45rem .8rem; }
-  .panel-head h2 { font-size: 1.05rem; margin-top: .1rem; }
-  #panel-content { padding: .55rem .8rem .8rem; }
-  .mechanic { gap: .35rem; margin-block: .35rem; }
-  .mechanic .prose, #panel-content > .prose { line-height: 1.45; margin-block: .35rem; }
-  .dial-row { gap: .35rem; }
-  .dial-row > span { flex: 1 1 6rem; font-size: .82rem; }
-  .dial-value { font-size: 1.05rem; min-width: 2.3rem; }
-  .mechanic button, .mechanic .dial-key { min-height: 36px; padding: .3rem .5rem; }
-  .drawer-stack button, .breaker { min-height: 34px; font-size: .82rem; }
-  .piano-key { min-height: 62px; font-size: .62rem; }
-  .piano-key.black { min-height: 44px; }
-  .shelf-cell { min-height: 42px; }
-  .numpad { grid-template-columns: repeat(3, minmax(0, 3.1rem)); gap: .3rem; margin-top: .4rem; }
-  .numpad button { min-height: 34px; }
-  .code-entry { min-height: 38px; font-size: 1.05rem; }
-  .feedback { margin-block: .3rem; min-height: 1.15em; }
-  .actions { margin-top: .5rem; gap: .4rem; }
-  .actions button { min-height: 38px; }
+  dialog[data-panel="puzzle"] .panel-head { padding: .22rem .6rem; }
+  dialog[data-panel="puzzle"] #panel-context { display: none; }
+  dialog[data-panel="puzzle"] .panel-head h2 { font-size: .9rem; margin: 0; }
+  dialog[data-panel="puzzle"] #panel-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 0 .8rem; align-content: start; align-items: start; padding: .45rem .7rem .6rem; }
+  dialog[data-panel="puzzle"] #panel-content > .prose { grid-column: 1; margin: 0; font-size: .8rem; line-height: 1.4; }
+  dialog[data-panel="puzzle"] #panel-content > form { grid-column: 2; margin: 0; }
+  dialog[data-panel="puzzle"] .mechanic > p.subtle { display: none; }
+  dialog[data-panel="puzzle"] .mechanic { margin: 0; gap: .2rem; }
+  dialog[data-panel="puzzle"] .drawer-stack { grid-template-columns: repeat(7, minmax(0,1fr)); gap: .18rem; }
+  dialog[data-panel="puzzle"] .drawer-stack button { min-height: 26px; font-size: .72rem; padding: .1rem; }
+  dialog[data-panel="puzzle"] .numpad { grid-template-columns: repeat(10, minmax(0,1fr)); gap: .18rem; margin-top: .2rem; }
+  dialog[data-panel="puzzle"] .numpad button { min-height: 26px; padding: .05rem; font-size: .78rem; }
+  dialog[data-panel="puzzle"] .code-entry { min-height: 30px; font-size: .95rem; }
+  dialog[data-panel="puzzle"] .feedback { margin-block: .15rem; min-height: .9em; font-size: .76rem; line-height: 1.3; }
+  dialog[data-panel="puzzle"] .actions { margin-top: .25rem; }
+  dialog[data-panel="puzzle"] .actions button { min-height: 30px; font-size: .82rem; }
+  dialog[data-panel="puzzle"] .dial-row { gap: .25rem; }
+  dialog[data-panel="puzzle"] .dial-row > span { flex: 1 1 4.5rem; font-size: .74rem; }
+  dialog[data-panel="puzzle"] .dial-value { font-size: .95rem; min-width: 2rem; }
+  dialog[data-panel="puzzle"] .mechanic button { min-height: 28px; padding: .15rem .4rem; font-size: .82rem; }
+  dialog[data-panel="puzzle"] .cipher-row { gap: .25rem; }
+  dialog[data-panel="puzzle"] .cipher-field, dialog[data-panel="puzzle"] .shelf-answer, dialog[data-panel="puzzle"] .tape-count { min-height: 28px; padding: .1rem .25rem; }
+  dialog[data-panel="puzzle"] .piano-key { min-height: 46px; font-size: .55rem; padding: .15rem; }
+  dialog[data-panel="puzzle"] .piano-key.black { min-height: 32px; }
+  dialog[data-panel="puzzle"] .sequence { font-size: .76rem; padding-left: 1.2rem; }
+  dialog[data-panel="puzzle"] .shelf-grid { max-width: 12rem; gap: .2rem; }
+  dialog[data-panel="puzzle"] .shelf-cell { min-height: 28px; font-size: .64rem; }
+  dialog[data-panel="puzzle"] .memory-row { font-size: .78rem; }
+  dialog[data-panel="puzzle"] .mechanic.memory { grid-template-columns: auto 1fr; align-items: start; column-gap: .6rem; }
+  dialog[data-panel="puzzle"] .mechanic.memory > .feedback, dialog[data-panel="puzzle"] .mechanic.memory > button { grid-column: 1 / -1; }
+  dialog[data-panel="puzzle"] .mechanic.memory > .stack { grid-column: 2; }
+  dialog[data-panel="puzzle"] .suspect-card { padding: .3rem .45rem; }
+  dialog[data-panel="puzzle"] .suspect-card strong { font-size: .7rem; }
+  dialog[data-panel="puzzle"] .suspect-card span { font-size: .74rem; line-height: 1.3; }
+  dialog[data-panel="puzzle"] .breaker-board { gap: .25rem; }
+  dialog[data-panel="puzzle"] .breaker { min-height: 30px; font-size: .78rem; }
+
+  dialog[data-panel="puzzle"] .piano-key { overflow-wrap: normal; word-break: keep-all; white-space: normal; line-height: 1.15; }
+  dialog[data-panel="puzzle"] .mechanic.memory > .stack { max-width: 11rem; }
+  dialog[data-panel="puzzle"] .mechanic button { min-height: 26px; }
+  dialog[data-panel="puzzle"] .actions button { min-height: 28px; }
 }
