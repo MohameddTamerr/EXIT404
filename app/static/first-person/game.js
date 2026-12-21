@@ -283,6 +283,8 @@ function explore() {
   telemetry('room_start');
   canvas.focus({ preventScroll: true });
   if (!audioMuted) toggleAmbience(true);
+  const review = new URLSearchParams(location.search).get('review');
+  if (review) setTimeout(() => interact(review), 600);
 }
 
 function toggleAmbience(on) {
@@ -395,9 +397,10 @@ function dispatch(action) {
   if (action === 'previous' || action === 'next') cycleEvidence(action === 'next' ? 1 : -1);
 }
 
-async function interact() {
+async function interact(forceId) {
   if (!entered || busy) return;
-  const prop = world.target();
+  const forced = forceId ? (state.room.objects || []).find(o => o.id === forceId) : null;
+  const prop = forced || world.target();
   if (!prop) return;
   const door = prop.kind === 'exit';
   if (door && state.solved_objects.length) return exitSequence();
