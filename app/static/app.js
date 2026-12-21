@@ -927,7 +927,7 @@ function openMechanicPuzzle(o) {
   wrap.appendChild(mechanic.element);
   /* a room with a window: show it counting down in the card, and use the
      server's own remaining seconds whenever it answers */
-  const rhythm = r.rhythm || {};
+  const rhythm = (room() || {}).rhythm || {};
   let clockEl = null;
   let clockLeft = rhythm.kind === 'clock' || rhythm.kind === 'penalty' ? Number(rhythm.seconds || 60) : null;
   if (clockLeft !== null) {
