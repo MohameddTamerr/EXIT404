@@ -116,7 +116,10 @@
      "big": "Four years after the fire. Not five.",
      "note": "the seal is dated by the transfer year, never the fire year"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "silent"
+   }
   },
   {
    "id": "002",
@@ -236,7 +239,11 @@
      "big": "Bay one held at 9 was rejected: too warm.",
      "note": "nine is above the hold bay one needs"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "oneshot",
+    "lock_seconds": 45
+   }
   },
   {
    "id": "003",
@@ -798,7 +805,12 @@
      "big": "The room will show you again if you ask it to.",
      "note": "asking again costs nothing but time"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "penalty",
+    "seconds": 90,
+    "penalty_seconds": 15
+   }
   },
   {
    "id": "007",
@@ -948,7 +960,13 @@
      "big": "The extract fan only runs with pressure up.",
      "note": "pressure before extraction"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "order",
+    "before": "e5",
+    "after": "e4",
+    "message": "You read the label plate before the handover book. Read the book, then the plate again."
+   }
   },
   {
    "id": "008",
