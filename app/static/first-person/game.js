@@ -345,6 +345,11 @@ async function interact() {
     tell(error.message);
     if (error.status === 409) {
       try { await transition(await request(sessionPath())); } catch (recoveryError) { tell(recoveryError.message); }
+    } else if (error.status === 404) {
+      // The free host restarts and drops in-memory sessions: reopen the room instead of
+      // leaving the player in a room that no longer answers.
+      tell('The room session expired. Reopening the room.');
+      await start(true);
     }
   } finally { busy = false; }
 }
@@ -651,6 +656,11 @@ function mechanicPuzzle(definition, mechanic) {
       }
     } catch (error) {
       feedback.textContent = error.message;
+      if (error.status === 404) {
+        tell('The room session expired. Reopening the room.');
+        closePanel();
+        await start(true);
+      }
     } finally {
       busy = false;
       submit.disabled = locked;
