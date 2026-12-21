@@ -915,16 +915,24 @@ function openMechanicPuzzle(o) {
   try { mechanic = api.buildMechanic(definition, { node: mkNode, button: mkButton }); }
   catch (e) { return false; }
   if (!mechanic) return false;
-  openCard(`${o.label || 'Console'} · ${definition.title}`, `
+  const kicker = (o.label && o.label !== definition.title) ? `${o.label} · ${definition.title}` : (o.label || definition.title);
+  openCard(kicker, `
     <h3>${esc(o.stencil || 'Console')}</h3>
     <p>${esc(definition.instructions)}</p>
     <div class="mechanic-wrap" id="puzMechanic"></div>
     <p class="micro" id="puzFeedback">Work the mechanism, then submit your deduction.</p>
     <div class="win-actions"><button type="button" class="btn primary" id="puzSubmit">Submit deduction</button></div>
   `);
-  $('#puzMechanic').appendChild(mechanic.element);
+  const wrap = $('#puzMechanic');
+  wrap.appendChild(mechanic.element);
   const btn = $('#puzSubmit');
   const fb = $('#puzFeedback');
+  /* a refusal belongs to the value that was refused: clear it as soon as the
+     mechanism changes, so nobody reads it as the answer to the new setting */
+  const clearFeedback = () => { if (fb.classList.contains('bad')) { fb.classList.remove('bad'); fb.textContent = 'Work the mechanism, then submit your deduction.'; } };
+  wrap.addEventListener('input', clearFeedback);
+  wrap.addEventListener('change', clearFeedback);
+  wrap.addEventListener('click', clearFeedback);
   btn.addEventListener('click', async () => {
     const value = mechanic.read();
     if (!value) {

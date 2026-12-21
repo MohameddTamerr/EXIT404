@@ -1500,3 +1500,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 }
 .exseq.clicked .exseq-lock .shackle { transform: rotate(-32deg) translateY(-2px); }
 .exseq.open .exseq-lock { opacity: 0; }
+
+/* the console never hides behind a note: props stack in a fixed order */
+#scenes .obj { z-index: 2; }
+#scenes .obj.safe { z-index: 5; }
+#scenes .obj.note { z-index: 3; }
