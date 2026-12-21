@@ -374,19 +374,27 @@
      "big": "The code spells what this room is for.",
      "note": "four letters, one word"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "chain",
+    "object": "e1",
+    "needs": [
+     "e4"
+    ],
+    "hidden": "The strip of paper is blank where the addresses should be. The archivist copied them onto the card index."
+   }
   },
   {
    "id": "004",
    "puzzle": {
-    "id": "e3",
+    "id": "e2",
     "type": "value",
     "mechanic": "tape_count",
     "length": 3,
-    "prompt": "Play the reel and count the clear tones in each burst. Enter the three counts in the order they sound.",
+    "prompt": "No console in this room takes input. Set the counts on the reel machine itself: play the reel, count the tones in each burst, and enter the three counts here.",
     "requires": [
      "e1",
-     "e2"
+     "e4"
     ],
     "answer": [
      "3",
@@ -442,10 +450,10 @@
      "kind": "box",
      "short": "Reel 4",
      "label": "Reel 4 on the machine",
-     "title": "Reel 4",
-     "lead": "Threaded and ready, leader wound to the head.",
+     "title": "Reel machine",
+     "lead": "The transport takes the counts directly.",
      "big": "Reel 4 · band 2 · engineer's tape",
-     "note": "the transport runs from the leader forward"
+     "note": "type the counts on the machine, not on the console"
     },
     {
      "id": "e3",
@@ -453,7 +461,8 @@
      "short": "Tape console",
      "label": "Tape console",
      "title": "Tape console",
-     "lead": "A transport, a speaker and three numbered wheels."
+     "lead": "A transport, a speaker and three numbered wheels.",
+     "note": "Dead console. The machine takes the counts."
     },
     {
      "id": "e4",
@@ -485,7 +494,10 @@
      "big": "The leader tape is silent.",
      "note": "the leader is not a burst"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "inline"
+   }
   },
   {
    "id": "005",
@@ -655,7 +667,11 @@
      "big": "The console reads the written key, never the sounding pitch.",
      "note": "no transposing"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "clock",
+    "seconds": 60
+   }
   },
   {
    "id": "006",
@@ -1068,7 +1084,10 @@
      "big": "Orr passed Renn in the corridor at ten.",
      "note": "Orr and Renn corroborate each other"
     }
-   ]
+   ],
+   "rhythm": {
+    "kind": "agent"
+   }
   }
  ]
 }
