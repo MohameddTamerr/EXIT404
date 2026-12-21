@@ -9,3 +9,4 @@ pytest>=8.0
 pandas>=2.0          # notebooks 13/14
 matplotlib>=3.8      # notebooks 13/14
 openai>=1.30         # only needed when EXIT404_LLM=openai
+psycopg2-binary>=2.9   # player telemetry on Postgres when EXIT404_DATABASE_URL is set
