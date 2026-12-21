@@ -512,7 +512,7 @@
      },
      {
       "id": "cs",
-      "label": "C sharp"
+      "label": "C♯"
      },
      {
       "id": "d",
@@ -520,7 +520,7 @@
      },
      {
       "id": "eb",
-      "label": "E flat"
+      "label": "E♭"
      },
      {
       "id": "e",
@@ -532,7 +532,7 @@
      },
      {
       "id": "fs",
-      "label": "F sharp"
+      "label": "F♯"
      },
      {
       "id": "g",
@@ -540,7 +540,7 @@
      },
      {
       "id": "ab",
-      "label": "A flat"
+      "label": "A♭"
      },
      {
       "id": "a",
@@ -548,7 +548,7 @@
      },
      {
       "id": "bb",
-      "label": "B flat"
+      "label": "B♭"
      },
      {
       "id": "b",
@@ -570,7 +570,8 @@
      }
     ],
     "widget": {
-     "rule": "the written key, never the sounding pitch"
+     "rule": "the written key, never the sounding pitch",
+     "notation": "C C♯ D E♭ E F F♯ G A♭ A B♭ B"
     }
    },
    "hints": [
