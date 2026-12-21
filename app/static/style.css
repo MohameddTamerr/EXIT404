@@ -1362,4 +1362,6 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   .modal.on .win-actions button { height: 26px; min-height: 26px; font-size: .76rem; }
   .modal.on .card p { margin-block: 2px; font-size: .76rem; line-height: 1.35; }
   .modal.on .card h1, .modal.on .card h2, .modal.on .card h3 { font-size: .95rem; margin-block: 2px; }
+  .modal.on .puz-list { gap: 3px; }
+  .modal.on .puz-opt { height: 26px; min-height: 26px; padding: 0 8px; font-size: .78rem; }
 }
