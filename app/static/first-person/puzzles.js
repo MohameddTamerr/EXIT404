@@ -295,6 +295,49 @@ const BUILDERS = {
   },
 };
 
+BUILDERS.breaker_match = (w, def, node, button) => {
+  const element = node('div', '', 'mechanic breakers match');
+  const lines = w.lines || [];
+  const breakers = w.breakers || [];
+  const picks = lines.map(() => '');
+  const feedback = node('output', 'Match every line to the breaker that drives it, then energise.', 'feedback');
+  feedback.setAttribute('aria-live', 'polite');
+  lines.forEach((line, index) => {
+    const row = node('label', '', 'match-row');
+    row.append(node('span', line.label, 'match-line'));
+    const select = document.createElement('select');
+    select.className = 'match-select';
+    select.setAttribute('aria-label', 'Breaker for ' + line.label);
+    const blank = document.createElement('option');
+    blank.value = '';
+    blank.textContent = 'Choose a breaker';
+    select.append(blank);
+    for (const breaker of breakers) {
+      const option = document.createElement('option');
+      option.value = breaker.id;
+      option.textContent = breaker.label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => { picks[index] = select.value; paint(); });
+    row.append(select);
+    if (!index) select.dataset.puzzleFocus = '';
+    element.append(row);
+  });
+  function paint() {
+    const chosen = picks.filter(Boolean);
+    const ready = chosen.length === lines.length && new Set(chosen).size === chosen.length;
+    feedback.textContent = ready ? 'Every line matched. Energise when ready.'
+      : chosen.length === lines.length ? 'Each breaker drives one line only.' : 'Match every line to a breaker.';
+    element.dataset.ready = String(ready);
+  }
+  paint();
+  return {
+    element,
+    read: () => (picks.every(Boolean) && new Set(picks).size === picks.length) ? picks.join(',') : null,
+    focus: element.querySelector('select'),
+  };
+};
+
 function tone(context, frequency, at, seconds, gainPeak) {
   const oscillator = context.createOscillator();
   const gain = context.createGain();
@@ -328,3 +371,5 @@ export function buildMechanic(definition, ui) {
   if (!builder) return null;
   return builder(definition.widget || {}, definition, ui.node, ui.button);
 }
+
+if (typeof window !== 'undefined') window.EXIT404Puzzles = { buildMechanic };
