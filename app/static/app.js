@@ -940,7 +940,11 @@ function openMechanicPuzzle(o) {
       if (!document.body.contains(clockEl)) { clearInterval(tick); return; }
       clockLeft = Math.max(0, clockLeft - 1);
       clockEl.textContent = clockLeft > 0 ? 'Window: ' + clockLeft + 's' : 'The window closed. Close the console and open it again.';
-      if (clockLeft === 0) clearInterval(tick);
+      if (clockLeft === 0) {
+        clearInterval(tick);
+        const submitBtn = $('#puzSubmit');
+        if (submitBtn) submitBtn.disabled = true;
+      }
     }, 1000);
   }
   const btn = $('#puzSubmit');
@@ -1139,6 +1143,20 @@ function openOrderPuzzle(o) {
 }
 
 function showCard(o, first) {
+  /* a chained clue: the writing does not resolve until the object that carries
+     the addresses has been opened in this room */
+  const chain = room().chain;
+  if (chain && chain.object === o.id) {
+    const missing = (chain.needs || []).filter(id => !state.opened.has(id));
+    if (missing.length) {
+      openCard(`${o.label || o.short || 'Evidence'} · ${o.id.toUpperCase()}`, `
+        <h3>${o.title || o.label || ''}</h3>
+        ${o.lead ? `<p>${o.lead}</p>` : ''}
+        <div class="big">${esc(chain.hidden || 'The writing does not resolve yet.')}</div>
+        <p class="micro">Something in this room carries the rest.</p>`);
+      return;
+    }
+  }
   const carried = room().id === '008' && o.id === 'e1' ? (o.crossRoomRefs || []).map(ref => {
     const source = ROOMS.find(x => x.id === ref.roomId);
     const clue = source && source.objects.find(x => x.id === ref.objectId);
