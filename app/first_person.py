@@ -348,7 +348,7 @@ class FirstPersonService(RoomsService):
                     result["puzzle"]["slots"] = self._listed_choices(puzzle.get("slots", []))
                     rhythm = self._rhythms.get(room_id) or {}
                     result["puzzle"]["rhythm"] = rhythm.get("kind", "")
-                    if rhythm.get("kind") == "clock":
+                    if rhythm.get("kind") in ("clock", "penalty"):
                         # inspecting the console starts the window
                         state["clock_deadline"] = time.time() + float(rhythm.get("seconds", 45))
                         result["puzzle"]["clock_seconds"] = float(rhythm.get("seconds", 45))
@@ -373,6 +373,7 @@ class FirstPersonService(RoomsService):
                         result["discovery"] = {key: discovery[key] for key in keys if key in discovery}
                 else:
                     state["opened_ids"].add(object_id)
+                    state.setdefault("opened_order", []).append(object_id)
                     result["evidence"] = self._evidence_object(session_id, room_id, object_id)
                 result["success"] = True
             else:
@@ -411,7 +412,22 @@ class FirstPersonService(RoomsService):
         if not set(puzzle["requires"]) <= state["opened_ids"]:
             return {"success": False, "message": "Inspect the remaining evidence before submitting."}
         rhythm = self._rhythms.get(request.room_id) or {}
-        if rhythm.get("kind") == "agent" and not state.get("agent_asked"):
+        kind = rhythm.get("kind")
+        if kind == "order":
+            order = state.get("opened_order") or []
+            first, then = rhythm.get("before"), rhythm.get("after")
+            # the most recent reading of each decides, so re-reading the earlier clue fixes it
+            def last(oid):
+                return len(order) - 1 - order[::-1].index(oid) if oid in order else -1
+            if last(first) >= 0 and last(then) >= 0 and last(then) < last(first):
+                return {"success": False,
+                        "message": rhythm.get("message") or "You read these out of order. Read the earlier clue again first."}
+        if kind == "oneshot":
+            locked_until = state.get("locked_until")
+            if locked_until and time.time() < locked_until:
+                return {"success": False,
+                        "message": "The console is locked for %d more seconds." % int(locked_until - time.time())}
+        if kind == "agent" and not state.get("agent_asked"):
             return {"success": False,
                     "message": "The console wants the agent's reconciliation. Ask the agent to weigh the statements, then submit what it gives you."}
         if rhythm.get("kind") == "clock":
@@ -430,6 +446,17 @@ class FirstPersonService(RoomsService):
             return {"success": False, "message": "Enter your deduction to submit it."}
         if submitted != expected:
             self.wrong[key] += 1
+            if kind == "silent":
+                return {"success": False, "message": "Nothing happens. The console gives no sign of what it wants."}
+            if kind == "oneshot":
+                state["locked_until"] = time.time() + float(rhythm.get("lock_seconds", 45))
+                return {"success": False,
+                        "message": "Wrong, and the console only takes one answer at a time. It is locked for %d seconds."
+                                   % int(rhythm.get("lock_seconds", 45))}
+            if kind == "penalty":
+                if state.get("clock_deadline"):
+                    state["clock_deadline"] -= float(rhythm.get("penalty_seconds", 15))
+                return {"success": False, "message": "Wrong. The window just got shorter."}
             return {"success": False, "message": "The console rejected that deduction. Review your evidence."}
         state["solved_objects"].add(object_id)
         return {"success": True, "message": "The exit is unlocked."}
