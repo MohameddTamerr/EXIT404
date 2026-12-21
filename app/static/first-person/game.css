@@ -429,11 +429,11 @@ dialog[data-input="touch"] button kbd { display: none; }
   dialog[data-panel="puzzle"] .mechanic button { min-height: 28px; padding: .15rem .4rem; font-size: .82rem; }
   dialog[data-panel="puzzle"] .cipher-row { gap: .25rem; }
   dialog[data-panel="puzzle"] .cipher-field, dialog[data-panel="puzzle"] .shelf-answer, dialog[data-panel="puzzle"] .tape-count { min-height: 28px; padding: .1rem .25rem; }
-  dialog[data-panel="puzzle"] .piano-key { min-height: 46px; font-size: .55rem; padding: .15rem; }
+  dialog[data-panel="puzzle"] .piano-key { min-height: 46px; font-size: .66rem; padding: .2rem .05rem; letter-spacing: 0; white-space: nowrap; }
   dialog[data-panel="puzzle"] .piano-key.black { min-height: 32px; }
   dialog[data-panel="puzzle"] .sequence { font-size: .76rem; padding-left: 1.2rem; }
-  dialog[data-panel="puzzle"] .shelf-grid { max-width: 12rem; gap: .2rem; }
-  dialog[data-panel="puzzle"] .shelf-cell { min-height: 28px; font-size: .64rem; }
+  dialog[data-panel="puzzle"] .shelf-grid { max-width: 16rem; gap: .25rem; }
+  dialog[data-panel="puzzle"] .shelf-cell { min-height: 30px; font-size: .78rem; }
   dialog[data-panel="puzzle"] .memory-row { font-size: .78rem; }
   dialog[data-panel="puzzle"] .mechanic.memory { grid-template-columns: auto 1fr; align-items: start; column-gap: .6rem; }
   dialog[data-panel="puzzle"] .mechanic.memory > .feedback, dialog[data-panel="puzzle"] .mechanic.memory > button { grid-column: 1 / -1; }
@@ -445,7 +445,8 @@ dialog[data-input="touch"] button kbd { display: none; }
   dialog[data-panel="puzzle"] .breaker { min-height: 30px; font-size: .78rem; }
 
   dialog[data-panel="puzzle"] .piano-key { overflow-wrap: normal; word-break: keep-all; white-space: normal; line-height: 1.15; }
-  dialog[data-panel="puzzle"] .mechanic.memory > .stack { max-width: 11rem; }
+  dialog[data-panel="puzzle"] .mechanic.memory > .stack { max-width: 12rem; }
+  dialog[data-panel="puzzle"] .mechanic.memory > .feedback { min-height: .8em; margin-block: .1rem; }
   dialog[data-panel="puzzle"] .mechanic button { min-height: 26px; }
   dialog[data-panel="puzzle"] .actions button { min-height: 28px; }
 }
