@@ -700,6 +700,32 @@ function mechanicPuzzle(definition, mechanic) {
   submit.type = 'submit';
   let locked = state.solved_objects.includes(definition.id);
   feedback.textContent = locked ? 'The exit is unlocked. Use the transit door to continue.' : '';
+  const rhythm = definition.rhythm || '';
+  let clockTimer = null;
+  if (rhythm === 'clock' && definition.clock_seconds) {
+    /* a window that runs while the player works: the server holds the deadline,
+       the panel shows it, and the submit closes when it runs out */
+    const clock = node('div', '', 'clock');
+    let left = Math.round(definition.clock_seconds);
+    const paint = () => {
+      clock.textContent = 'Window: ' + Math.max(0, left) + 's';
+      clock.dataset.state = left <= 10 ? 'urgent' : 'open';
+    };
+    paint();
+    clockTimer = setInterval(() => {
+      left -= 1;
+      paint();
+      if (left <= 0) {
+        clearInterval(clockTimer);
+        clockTimer = null;
+        submit.disabled = true;
+        feedback.textContent = 'The window closed. Start the console again.';
+        const again = button('Start the console again', () => interact());
+        form.append(again);
+      }
+    }, 1000);
+    form.append(clock);
+  }
   form.append(mechanic.element, feedback, actionBar(submit));
   submit.disabled = locked;
   form.addEventListener('submit', async event => {
