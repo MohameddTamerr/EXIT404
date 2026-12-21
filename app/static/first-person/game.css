@@ -494,7 +494,7 @@ dialog[data-input="touch"] button kbd { display: none; }
 .hud-room span { font: 600 .8rem/1.1 'Archivo Black', sans-serif; color: #E7EAD8;
   letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud-chip { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 36px; padding: .2em .55em; border: 1px solid #4E5742;
+  min-width: 44px; min-height: 44px; padding: .2em .55em; border: 1px solid #4E5742;
   background: rgba(13,18,13,.85); color: #E7EAD8; font: 600 .7rem/1 JBM, monospace;
   letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
 .hud-chip:hover, .hud-chip:focus-visible { background: #1b2318; border-color: #A7B690; }
@@ -502,7 +502,7 @@ dialog[data-input="touch"] button kbd { display: none; }
   .hud { padding: .3rem .45rem; }
   .hud-timer { font-size: .7rem; padding: .22em .4em; }
   .hud-room span { font-size: .72rem; }
-  .hud-chip { min-height: 32px; }
+  .hud-chip { min-height: 44px; }
 }
 @media (max-width: 430px) {
   .hud-room span { max-width: 42vw; }
@@ -513,7 +513,15 @@ dialog[data-input="touch"] button kbd { display: none; }
   background: rgba(13,18,13,.9); color: #E7EAD8; font: 600 .95rem/1 JBM, monospace;
   letter-spacing: .02em; border-radius: 2px; }
 .brief-name input:focus { outline: 2px solid #A7B690; outline-offset: 1px; }
-.brief-link { align-self: center; margin-top: .5rem; font: 600 .68rem/1 JBM, monospace;
+.brief-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; align-self: center; margin-top: .35rem; font: 600 .68rem/1 JBM, monospace;
   letter-spacing: .14em; text-transform: uppercase; color: #9AA594; text-decoration: none;
   border-bottom: 1px solid #4E5742; padding-bottom: .15em; }
 .brief-link:hover { color: #E7EAD8; }
+
+/* phone: the pause/settings dialog fits without scrolling inside it */
+@media (orientation: landscape) and (max-height: 560px) {
+  dialog { max-height: 96dvh; }
+  dialog .panel-head { padding: .35rem .7rem; }
+  #panel-content { padding: .55rem .8rem .7rem; }
+}
+a#fallback { display: inline-flex; align-items: center; min-height: 44px; }
