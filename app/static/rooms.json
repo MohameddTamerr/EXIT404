@@ -1044,7 +1044,56 @@
      },
      "puzzleAction": "submit_order",
      "puzzlePrompt": "Press the four keys of the programme, in programme order, then submit the sequence.",
-     "options": [],
+     "options": [
+      {
+       "id": "c",
+       "label": "C"
+      },
+      {
+       "id": "cs",
+       "label": "C♯"
+      },
+      {
+       "id": "d",
+       "label": "D"
+      },
+      {
+       "id": "eb",
+       "label": "E♭"
+      },
+      {
+       "id": "e",
+       "label": "E"
+      },
+      {
+       "id": "f",
+       "label": "F"
+      },
+      {
+       "id": "fs",
+       "label": "F♯"
+      },
+      {
+       "id": "g",
+       "label": "G"
+      },
+      {
+       "id": "ab",
+       "label": "A♭"
+      },
+      {
+       "id": "a",
+       "label": "A"
+      },
+      {
+       "id": "bb",
+       "label": "B♭"
+      },
+      {
+       "id": "b",
+       "label": "B"
+      }
+     ],
      "length": 4,
      "slots": [
       {
