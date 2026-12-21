@@ -513,7 +513,7 @@ dialog[data-input="touch"] button kbd { display: none; }
   background: rgba(13,18,13,.9); color: #E7EAD8; font: 600 .95rem/1 JBM, monospace;
   letter-spacing: .02em; border-radius: 2px; }
 .brief-name input:focus { outline: 2px solid #A7B690; outline-offset: 1px; }
-.brief-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; align-self: center; margin-top: .35rem; font: 600 .68rem/1 JBM, monospace;
+.brief-link { display: flex; width: fit-content; align-items: center; justify-content: center; min-height: 44px; align-self: center; margin-top: .35rem; font: 600 .68rem/1 JBM, monospace;
   letter-spacing: .14em; text-transform: uppercase; color: #9AA594; text-decoration: none;
   border-bottom: 1px solid #4E5742; padding-bottom: .15em; }
 .brief-link:hover { color: #E7EAD8; }
@@ -524,4 +524,11 @@ dialog[data-input="touch"] button kbd { display: none; }
   dialog .panel-head { padding: .35rem .7rem; }
   #panel-content { padding: .55rem .8rem .7rem; }
 }
-a#fallback { display: inline-flex; align-items: center; min-height: 44px; }
+a#fallback:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+
+/* portrait phone: the status card sits clear of the HUD row, not under it */
+@media (max-width: 610px) {
+  .room-status, .session-progress { top: 4.05rem; }
+  .room-status { max-width: calc(100% - 1.6rem); }
+  .briefing { max-height: none; }
+}
