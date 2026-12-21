@@ -1365,3 +1365,13 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   .modal.on .puz-list { gap: 3px; }
   .modal.on .puz-opt { height: 26px; min-height: 26px; padding: 0 8px; font-size: .78rem; }
 }
+
+/* ---- phone fit: every control is at least a thumb, nothing clipped ---- */
+@media (max-width: 900px) {
+  .mutebtn, .ex-hbtn, .backbtn, .agentbtn, .view-switch, .close, .ptab, .mini,
+  #askGo, #bootGo, .btn, #askIn { min-height: 44px; }
+  #askIn { padding-block: .5em; }
+  .p-head { padding: 12px 14px 10px; }
+  .p-body { padding: 12px 14px 20px; }
+  .exit, .term { min-height: 44px; }
+}
