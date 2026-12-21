@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151915">
+  <title>EXIT404 · Player stats</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: dark; --ink:#e8e4d2; --dim:#9aa08c; --line:#2c3326; --hot:#e6e3a3; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:28px 20px 60px; background:#111410; color:var(--ink);
+      font:15px/1.5 "IBM Plex Mono", ui-monospace, monospace; }
+    h1 { font-size:22px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 4px; }
+    p.lead { color:var(--dim); margin:0 0 22px; max-width:70ch; }
+    table { border-collapse:collapse; width:100%; max-width:1000px; font-size:13px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+    th { color:var(--dim); font-weight:500; text-transform:uppercase; letter-spacing:.08em; font-size:11px; }
+    td.num { text-align:right; font-variant-numeric:tabular-nums; }
+    tr.zero td { color:#5f6657; }
+    .totals { display:flex; gap:26px; flex-wrap:wrap; margin:0 0 24px; max-width:1000px; }
+    .totals div { border:1px solid var(--line); padding:10px 14px; min-width:120px; }
+    .totals b { display:block; font-size:22px; color:var(--hot); }
+    .totals span { color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+    .note { color:var(--dim); font-size:12px; margin-top:22px; max-width:80ch; }
+  </style>
+</head>
+<body>
+  <h1>Player stats</h1>
+  <p class="lead">Real play from the fair build: attempts per room, time to solve, the clue opened last before a solve, and give-ups. Refreshes every 15 seconds.</p>
+  <div class="totals" id="totals"></div>
+  <table>
+    <thead><tr><th>Room</th><th>Starts</th><th>Solves</th><th>Give-ups</th><th>Wrong tries</th><th>Median time</th><th>Best</th><th>Clue opened last</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="8">Loading…</td></tr></tbody>
+  </table>
+  <p class="note" id="note"></p>
+  <script>
+    const clock = seconds => seconds == null ? '—' : Math.floor(seconds / 60) + ':' + String(Math.round(seconds % 60)).padStart(2, '0');
+    const cell = (text, className) => { const td = document.createElement('td'); td.textContent = text; if (className) td.className = className; return td; };
+    async function load() {
+      try {
+        const data = await (await fetch('/api/first-person/stats', { cache: 'no-store' })).json();
+        const totals = data.totals || {};
+        const box = document.getElementById('totals');
+        box.replaceChildren();
+        for (const [label, value] of [['starts', totals.starts], ['solves', totals.solves], ['give-ups', totals.giveups], ['wrong tries', totals.attempts], ['solve rate', totals.solve_rate == null ? '—' : Math.round(totals.solve_rate * 100) + '%']]) {
+          const div = document.createElement('div');
+          const b = document.createElement('b');
+          b.textContent = value ?? 0;
+          const span = document.createElement('span');
+          span.textContent = label;
+          div.append(b, span);
+          box.append(div);
+        }
+        const rows = document.getElementById('rows');
+        rows.replaceChildren();
+        for (const room of data.rooms || []) {
+          const tr = document.createElement('tr');
+          if (!room.starts) tr.className = 'zero';
+          tr.append(cell(room.room), cell(room.starts, 'num'), cell(room.solves, 'num'), cell(room.giveups, 'num'),
+            cell(room.attempts, 'num'), cell(clock(room.median_seconds), 'num'), cell(clock(room.best_seconds), 'num'),
+            cell(room.last_clue || '—'));
+          rows.append(tr);
+        }
+        if (!rows.childElementCount) rows.append(Object.assign(document.createElement('tr'), {}));
+        document.getElementById('note').textContent = data.remote
+          ? 'Counts are mirrored to the remote store every few seconds.'
+          : 'Counts live on this instance and its local log; a redeploy clears them.';
+      } catch (error) {
+        document.getElementById('rows').replaceChildren();
+        document.getElementById('note').textContent = 'Stats are unavailable right now.';
+      }
+    }
+    load();
+    setInterval(load, 15000);
+  </script>
+</body>
+</html>
