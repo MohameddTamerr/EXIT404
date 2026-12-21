@@ -1,6 +1,8 @@
 import { World } from './world.js?v=18';
 import { Input, CONTROLLER_ACTIONS, buttonName } from './input.js';
 import { buildDiscoveryControls } from './discovery.js?v=20';
+import { buildMechanic } from './puzzles.js?v=1';
+import { runExit } from './exit.js?v=1';
 
 const get = id => document.getElementById(id);
 const canvas = get('world');
@@ -24,6 +26,23 @@ let inventoryReturn = null;
 let audio;
 let audioMuted = true;
 let agentMode = 'auto';
+let roomStartedAt = 0;
+const roomCodes = {};
+const roomAttempts = {};
+
+function telemetry(event, extra = {}) {
+  try {
+    const body = JSON.stringify({
+      event,
+      room: state?.room?.id || '',
+      session: state?.session_id || '',
+      seconds: roomStartedAt ? Math.round((performance.now() - roomStartedAt) / 1000) : 0,
+      ...extra,
+    });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/telemetry', new Blob([body], { type: 'application/json' }));
+    else fetch('/api/telemetry', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {});
+  } catch { /* telemetry never blocks play */ }
+}
 
 function node(tag, value = '', className = '') {
   const element = document.createElement(tag);
@@ -185,6 +204,8 @@ function explore() {
   document.querySelector('.room-status').hidden = false;
   document.querySelector('.session-progress').hidden = Boolean(state.single_room);
   get('reticle').hidden = false;
+  roomStartedAt = performance.now();
+  telemetry('room_start');
   canvas.focus({ preventScroll: true });
   if (!audioMuted) toggleAmbience(true);
 }
@@ -302,20 +323,21 @@ async function interact() {
   if (!entered || busy) return;
   const prop = world.target();
   if (!prop) return;
+  const door = prop.kind === 'exit';
+  if (door && state.solved_objects.length) return exitSequence();
   busy = true;
   try {
-    const door = prop.kind === 'exit';
     const result = await request(sessionPath('/act'), {
       room_id: state.room.id, object_id: door ? '' : prop.id, action: door ? 'advance' : 'inspect',
     });
-    if (door && result.success) {
-      await transition(result.state);
-      return;
-    }
     state = result.state;
     refreshHud();
     if (!result.success) return tell(result.message || 'This object is unavailable.');
-    if (result.evidence) detail(result.evidence);
+    if (door) return tell('The transit door is open.');
+    if (result.evidence) {
+      telemetry('clue', { object: prop.id, opened: state.opened_ids.length });
+      detail(result.evidence);
+    }
     if (result.archive_search) archiveSearch(prop.id, result.archive_search);
     if (result.discovery) openDiscovery(prop.id, result.discovery);
     if (result.puzzle) puzzle(result.puzzle);
@@ -488,6 +510,8 @@ function cycleEvidence(direction) {
 }
 
 function puzzle(definition) {
+  const mechanic = definition.mechanic ? buildMechanic(definition, { node, button }) : null;
+  if (mechanic) return mechanicPuzzle(definition, mechanic);
   const ready = setPanel('puzzle', definition.title, 'Room ' + state.room.id + ' / Console', '[data-puzzle-focus]');
   const feedback = node('output', '', 'feedback');
   feedback.setAttribute('aria-live', 'polite');
@@ -583,6 +607,113 @@ function puzzle(definition) {
   content.append(instructions, form);
   ready();
   if (locked) panel.querySelector('.close').focus();
+}
+
+function mechanicPuzzle(definition, mechanic) {
+  const roomId = state.room.id;
+  const ready = setPanel('puzzle', definition.title, 'Room ' + roomId + ' / Console', '[data-puzzle-focus]');
+  const feedback = node('output', '', 'feedback');
+  feedback.setAttribute('aria-live', 'polite');
+  const form = node('form');
+  const submit = button('Submit', () => {}, 'primary');
+  submit.type = 'submit';
+  let locked = state.solved_objects.includes(definition.id);
+  feedback.textContent = locked ? 'The exit is unlocked. Use the transit door to continue.' : '';
+  form.append(mechanic.element, feedback, actionBar(submit));
+  submit.disabled = locked;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (locked || busy) return;
+    const value = mechanic.read();
+    if (value === null) {
+      feedback.textContent = 'Finish the console before submitting.';
+      return;
+    }
+    busy = true;
+    submit.disabled = true;
+    feedback.textContent = 'Checking the console…';
+    try {
+      const result = await request(sessionPath('/act'), {
+        room_id: roomId, object_id: definition.id, action: definition.action, value,
+      });
+      state = result.state;
+      refreshHud();
+      if (result.success) {
+        locked = true;
+        roomCodes[roomId] = value;
+        feedback.textContent = result.message || 'The exit is unlocked.';
+        closePanel();
+        await exitSequence();
+      } else {
+        roomAttempts[roomId] = (roomAttempts[roomId] || 0) + 1;
+        telemetry('attempt', { tries: roomAttempts[roomId] });
+        feedback.textContent = result.message;
+      }
+    } catch (error) {
+      feedback.textContent = error.message;
+    } finally {
+      busy = false;
+      submit.disabled = locked;
+    }
+  });
+  content.append(node('p', definition.instructions, 'prose'), form);
+  ready();
+  if (locked) panel.querySelector('.close').focus();
+}
+
+async function exitSequence() {
+  if (transitioning) return;
+  transitioning = true;
+  busy = true;
+  closePanel();
+  get('interaction').hidden = true;
+  input.releasePointer();
+  const room = state.room;
+  const seconds = roomStartedAt ? (performance.now() - roomStartedAt) / 1000 : 0;
+  const code = roomCodes[room.id] || 'the room code';
+  const last = Boolean(state.single_room) || room.id === '008';
+  telemetry('solve', { code, seconds: Math.round(seconds), tries: roomAttempts[room.id] || 0 });
+  try {
+    await runExit({
+      world, state, code, seconds, tell,
+      options: {
+        last,
+        done: async () => {
+          telemetry('exit', { code, seconds: Math.round(seconds) });
+          const result = await request(sessionPath('/act'), { room_id: room.id, object_id: '', action: 'advance' }).catch(() => null);
+          transitioning = false;
+          busy = false;
+          if (!result?.state) return;
+          state = result.state;
+          if (state.completed) {
+            entered = false;
+            get('game').classList.remove('playing');
+            get('reticle').hidden = true;
+            get('briefing').hidden = false;
+            briefing();
+            return;
+          }
+          roomStartedAt = performance.now();
+          world.build(state.room);
+          refreshHud();
+          tell('Room ' + state.room.id + ' opened');
+          telemetry('room_start');
+          canvas.focus({ preventScroll: true });
+        },
+        stay: () => {
+          transitioning = false;
+          busy = false;
+          world.build(state.room);
+          refreshHud();
+          canvas.focus({ preventScroll: true });
+        },
+      },
+    });
+  } catch (error) {
+    tell(error.message);
+    transitioning = false;
+    busy = false;
+  }
 }
 
 function hints() {
@@ -730,6 +861,13 @@ function pause() {
     button('Input settings', settings),
     button(audioMuted ? 'Enable ambient audio' : 'Mute ambient audio', () => { toggleAmbience(audioMuted); pause(); }),
   );
+  if (state && entered && !state.solved_objects.length) {
+    list.append(button('Give up on this room', () => {
+      telemetry('giveup');
+      closePanel();
+      start(true);
+    }));
+  }
   if (state && Number(state.room.id) <= 3) {
     list.append(button('Switch to 2D view', () => { location.assign(get('view2d').href); }));
   }
@@ -838,6 +976,9 @@ enter.addEventListener('keydown', event => {
   }
 });
 enter.addEventListener('click', explore);
+window.addEventListener('pagehide', () => {
+  if (state && entered && !state.solved_objects.length) telemetry('giveup', { reason: 'left' });
+});
 updatePrompts();
 try {
   world = new World(canvas);

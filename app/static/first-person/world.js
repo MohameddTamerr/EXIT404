@@ -151,6 +151,7 @@ export class World {
     const doorwayLight = new THREE.PointLight(style.fill, 14, 6, 2);
     doorwayLight.position.set(0, 2.45, -5.55);
     this.scene.add(doorwayLight);
+    this.doorwayLight = doorwayLight;
 
     this.floorRoute(style.furniture, style);
     this.door(room, style);
@@ -246,13 +247,50 @@ export class World {
 
   door(room, style) {
     this.box(0, 1.26, -6.39, 2.11, 2.58, .28, 'metal', true);
-    this.box(0, 1.2, -6.2, 1.65, 2.35, .15, 'black', true, EXIT);
+    this.exitPanel = this.box(0, 1.2, -6.2, 1.65, 2.35, .15, 'black', true, EXIT);
     for (const x of [-.94, .94]) this.box(x, 1.29, -6.03, .12, 2.58, .12, 'edge');
     this.box(0, 2.55, -6.03, 2, .11, .12, 'edge');
     this.box(0, 1.43, -6.107, .62, .43, .05, 'metal');
     this.box(.51, 1.32, -6.085, .14, .26, .08, 'brass');
     this.box(0, 2.38, -6.02, .32, .08, .1, 'led');
     this.sign([style.sign, 'SECTOR ' + room.id + '  /  TRANSIT'], 0, 2.96, -6.376, 2.62, .52, style);
+  }
+
+  openExit() {
+    const panel = this.exitPanel;
+    const light = this.doorwayLight;
+    if (!panel) return Promise.resolve();
+    const start = performance.now();
+    return new Promise(resolve => {
+      const step = now => {
+        const t = Math.min(1, (now - start) / 1500);
+        const ease = t * t * (3 - 2 * t);
+        panel.position.x = -1.34 * ease;
+        panel.scale.x = 1 - .8 * ease;
+        if (light) light.intensity = 14 + 36 * ease;
+        this.render();
+        if (t < 1) requestAnimationFrame(step); else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  walkOut(ms = 2000) {
+    const start = performance.now();
+    const from = this.camera.position.z;
+    const yaw = this.yaw || 0;
+    return new Promise(resolve => {
+      const step = now => {
+        const t = Math.min(1, (now - start) / ms);
+        const ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        this.camera.position.z = from + (-7.7 - from) * ease;
+        this.camera.position.x = this.camera.position.x * (1 - ease);
+        this.camera.rotation.set(-.035, yaw * (1 - ease), 0);
+        this.render();
+        if (t < 1) requestAnimationFrame(step); else resolve();
+      };
+      requestAnimationFrame(step);
+    });
   }
 
   floorRoute(kind, style) {
