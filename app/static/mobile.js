@@ -83,10 +83,13 @@
 
   function sync() {
     if (!overlay) return;
-    var show = isPhone() && isPortrait();
+    /* Portrait is a supported layout now: the corridor and the room both fit a
+       phone held upright, so the gate never blocks play. It stays out of the way
+       entirely rather than asking the player to turn the phone. */
+    var show = false;
     overlay.classList.toggle('on', show);
-    overlay.setAttribute('aria-hidden', show ? 'false' : 'true');
-    document.documentElement.classList.toggle('rg-blocked', show);
+    overlay.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('rg-blocked');
     if (!show) return;
     /* an open agent sheet or card would sit under the gate; close it so the
        player comes back to a clean room when the phone is turned */
