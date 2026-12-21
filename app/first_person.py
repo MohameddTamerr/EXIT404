@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
@@ -72,6 +73,9 @@ class FirstPersonService(RoomsService):
         self._expeditions: dict[str, str] = {}
         self._single_room_sessions: set[str] = set()
         self._puzzles: dict[str, dict] = {}
+        # How a room is played, not just what its console asks: a chained reveal,
+        # an agent-combined answer, a running clock, or an answer typed in the room.
+        self._rhythms: dict[str, dict] = {}
         self._additional_rooms = self._load_additional_rooms()
         # Rooms that ship their own puzzle in first_person_rooms.json use their own
         # mechanic; the older discovery stations only apply to the original rooms.
@@ -150,6 +154,7 @@ class FirstPersonService(RoomsService):
             "requires": puzzle["requires"],
             "answer": ",".join(puzzle["answer"]),
         }
+        self._rhythms[room["id"]] = content.get("rhythm") or {}
         room.update(playable=True, objects=content["objects"], puzzleType=action,
                     code={"from": puzzle["requires"]})
 
@@ -178,6 +183,18 @@ class FirstPersonService(RoomsService):
         if not obj or obj.get("sealed") or object_id not in opened:
             raise HTTPException(404, "This evidence has not been discovered.")
         text = extract_object_text(obj, paragraphs=True)
+        rhythm = self._rhythms.get(room_id) or {}
+        if rhythm.get("kind") == "chain" and object_id == rhythm.get("object"):
+            needs = set(rhythm.get("needs") or [])
+            if not needs <= opened:
+                return {
+                    "id": object_id,
+                    "room_id": room_id,
+                    "title": obj.get("title") or self._label(obj),
+                    "label": self._label(obj),
+                    "text": rhythm.get("hidden") or "The writing is there, but it does not resolve yet.",
+                    "redacted": True,
+                }
         if room_id == "008" and object_id == "e1" and session_id in self._single_room_sessions:
             text += "\n\n" + self._standalone_case_copies()
         return {
@@ -329,6 +346,14 @@ class FirstPersonService(RoomsService):
                     }
                     result["puzzle"]["options"] = self._listed_choices(puzzle["options"])
                     result["puzzle"]["slots"] = self._listed_choices(puzzle.get("slots", []))
+                    rhythm = self._rhythms.get(room_id) or {}
+                    result["puzzle"]["rhythm"] = rhythm.get("kind", "")
+                    if rhythm.get("kind") == "clock":
+                        # inspecting the console starts the window
+                        state["clock_deadline"] = time.time() + float(rhythm.get("seconds", 45))
+                        result["puzzle"]["clock_seconds"] = float(rhythm.get("seconds", 45))
+                    if rhythm.get("kind") == "inline":
+                        result["puzzle"]["inline"] = True
                 elif (room_id == ARCHIVE_ROOM and room_id not in self._additional_rooms
                       and object_id == ARCHIVE_BOX and object_id not in state["opened_ids"]):
                     if not ARCHIVE_REFERENCES <= state["opened_ids"]:
@@ -385,6 +410,17 @@ class FirstPersonService(RoomsService):
             return {"success": True, "message": "The exit is unlocked."}
         if not set(puzzle["requires"]) <= state["opened_ids"]:
             return {"success": False, "message": "Inspect the remaining evidence before submitting."}
+        rhythm = self._rhythms.get(request.room_id) or {}
+        if rhythm.get("kind") == "agent" and not state.get("agent_asked"):
+            return {"success": False,
+                    "message": "The console wants the agent's reconciliation. Ask the agent to weigh the statements, then submit what it gives you."}
+        if rhythm.get("kind") == "clock":
+            deadline = state.get("clock_deadline")
+            if deadline is None:
+                return {"success": False, "message": "Start the console again: the window is not open."}
+            if time.time() > deadline:
+                state.pop("clock_deadline", None)
+                return {"success": False, "message": "The window closed before that was entered. Start the console again."}
         key = (session_id, request.room_id)
         if self.wrong[key] >= MAX_WRONG_CODES:
             return {"success": False, "message": "The console has locked after too many attempts."}
@@ -436,6 +472,9 @@ class FirstPersonService(RoomsService):
     def expedition_ask(self, session_id: str, request: FirstPersonQuestion) -> dict:
         with self._lock:
             self._require_active(session_id, request.room_id)
+            state = self._sessions.get((session_id, request.room_id))
+            if state is not None:
+                state["agent_asked"] = True
         return self.ask(request.question, {"id": request.room_id}, [], session_id, request.mode, strict=True)
 
     def _authorized_docs(self, session_id: str, room_id: str, client_opened: list[dict]) -> tuple[list[dict], set[str]]:
