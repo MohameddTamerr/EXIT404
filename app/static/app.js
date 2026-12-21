@@ -8,6 +8,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+/* first person is the entry view; ?view=2d asks for the 2D room instead */
+const TWO_D = new URLSearchParams(location.search).get('view') === '2d';
 let ROOMS = [];
 let PIPE = [];
 let BENCH = '';
@@ -761,6 +763,9 @@ function enter() {
     $('#pct').textContent = '100%';
     remain = state.times[r.id] != null ? state.times[r.id] : (r.timer || 300);
     if (window.EX && EX.syncAction) EX.syncAction(r.id, '', 'enter_room');
+    /* the room opens in first person by default; the 2D room stays one link away
+       in the first-person header, and ?view=2d still opens it directly */
+    if (r.playable && !TWO_D) { location.assign('first-person/?room=' + encodeURIComponent(r.id)); return; }
     show('room');
     syncRoom();
     const w = (r.stage || {}).window;

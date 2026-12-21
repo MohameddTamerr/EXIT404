@@ -576,7 +576,9 @@ function mountNotebookSearch(tabs) {
       }
       const available = collections.filter(item => item.available);
       if (!available.length) {
-        status.textContent = 'Run notebooks 05 and 06 to generate the processed data.';
+        form.style.display = 'none';
+        status.textContent = 'This demo runs without the notebook datasets, so this tab has nothing to search. '
+          + 'The room game and the agent on the trace tab work on the bundled clue data.';
         return;
       }
       dataset.value = available.find(item => item.id === 'musique')?.id || available[0].id;
