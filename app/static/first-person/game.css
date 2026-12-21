@@ -404,3 +404,27 @@ dialog[data-input="touch"] button kbd { display: none; }
 .end-actions { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
 .end-actions button { text-align: center; min-width: 9rem; }
 @media (prefers-reduced-motion: reduce) { .end-card { animation: none; } }
+
+/* short landscape phones: keep a whole puzzle console above the fold */
+@media (max-height: 430px) {
+  dialog { max-height: 94dvh; }
+  .panel-head { padding: .45rem .8rem; }
+  .panel-head h2 { font-size: 1.05rem; margin-top: .1rem; }
+  #panel-content { padding: .55rem .8rem .8rem; }
+  .mechanic { gap: .35rem; margin-block: .35rem; }
+  .mechanic .prose, #panel-content > .prose { line-height: 1.45; margin-block: .35rem; }
+  .dial-row { gap: .35rem; }
+  .dial-row > span { flex: 1 1 6rem; font-size: .82rem; }
+  .dial-value { font-size: 1.05rem; min-width: 2.3rem; }
+  .mechanic button, .mechanic .dial-key { min-height: 36px; padding: .3rem .5rem; }
+  .drawer-stack button, .breaker { min-height: 34px; font-size: .82rem; }
+  .piano-key { min-height: 62px; font-size: .62rem; }
+  .piano-key.black { min-height: 44px; }
+  .shelf-cell { min-height: 42px; }
+  .numpad { grid-template-columns: repeat(3, minmax(0, 3.1rem)); gap: .3rem; margin-top: .4rem; }
+  .numpad button { min-height: 34px; }
+  .code-entry { min-height: 38px; font-size: 1.05rem; }
+  .feedback { margin-block: .3rem; min-height: 1.15em; }
+  .actions { margin-top: .5rem; gap: .4rem; }
+  .actions button { min-height: 38px; }
+}
