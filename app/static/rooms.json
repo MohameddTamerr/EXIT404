@@ -103,81 +103,136 @@
     {
      "id": "e1",
      "kind": "note",
-     "short": "Note",
-     "label": "Pinned note · date of birth",
+     "short": "Transfer order",
+     "label": "Transfer order pinned above the drawers",
+     "aria": "Transfer order pinned above the drawers",
      "style": "left:34%;top:22%;width:132px;height:158px",
-     "aria": "Pinned paper note",
-     "onPaper": "<span>Archive note</span><b>08 · 01</b><b>1987</b>date of birth,<br>the archivist.",
-     "title": "Archive note",
-     "lead": "Pinned to the wall above the safe, in the archivist's hand.",
-     "big": "08 · 01 · 1987",
-     "note": "date of birth, the archivist",
-     "find": "08·01·1987",
-     "rest": "wall"
+     "title": "Transfer order",
+     "lead": "Pinned above the filing cabinet, in the archivist's hand.",
+     "big": "The box moves four years after the fire. The fire was 1983.",
+     "note": "Seal year only. Never the fire year.",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Transfer order"
     },
     {
      "id": "e2",
      "kind": "box",
      "short": "Tape 07",
      "label": "Archive box · tape 07",
+     "aria": "Archive box · tape 07",
      "style": "left:44%;bottom:26%;width:150px;height:96px",
-     "aria": "Archive tape box",
-     "onBox": [
-      "Tape 07",
-      "1987 · reel 2"
-     ],
      "title": "Tape 07",
      "lead": "The lid lifts. A single reel, labelled by hand.",
-     "big": "1987 · REEL 2",
+     "big": "1987 · reel 2",
      "note": "catalogue entry 07 · reel 2",
-     "find": "tape 07, 1987",
-     "rest": "shelf"
+     "rest": "shelf",
+     "onBox": [
+      "Tape 07",
+      "The lid lifts. A single reel"
+     ]
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Index card",
-     "label": "Safe interior",
+     "short": "Catalogue console",
+     "label": "Catalogue console",
+     "aria": "Catalogue console",
      "style": "left:7%;top:26%;width:180px;height:196px",
-     "aria": "Safe, needs a four digit code",
-     "stencil": "SL-87",
-     "tag": "A1 · safe — 4-digit code",
-     "title": "The safe is open",
-     "lead": "The bolts retract. Inside there is one thing: an index card, typed on the same machine as the rest of the archive.",
-     "big": "EXIT NOT FILED",
-     "note": "ROOM 001 · catalogue entry 07",
-     "find": "index card",
+     "title": "Catalogue console",
+     "lead": "A keypad and a drawer stack, wired to the transit door.",
+     "big": "",
+     "note": "",
      "rest": "wall",
-     "codeHash": "cb2a0571d12409121dc9852848575e2359d775757d69ad58f3d2cec588d443b9"
+     "mechanic": "year_drawers",
+     "widget": {
+      "years": [
+       1979,
+       1980,
+       1981,
+       1982,
+       1983,
+       1984,
+       1985,
+       1986,
+       1987,
+       1988,
+       1989,
+       1990,
+       1991
+      ],
+      "year": 1987,
+      "card": "08 01",
+      "drawerLabel": "Year"
+     },
+     "puzzleAction": "enter_code",
+     "puzzlePrompt": "The console wants the four digits typed on the card filed in the right drawer. The transfer order gives you the year; the drawers are labelled by year.",
+     "options": [],
+     "length": 4,
+     "slots": [],
+     "stencil": "CONSOLE",
+     "requiredEvidence": [
+      {
+       "roomId": "001",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "001",
+       "objectId": "e4"
+      }
+     ]
     },
     {
      "id": "e4",
      "kind": "drawer",
-     "cls": "cab",
-     "short": "Brass key",
-     "label": "Drawer contents",
+     "short": "Filing cabinet",
+     "label": "Filing cabinet, one drawer per year",
+     "aria": "Filing cabinet, one drawer per year",
      "style": "right:9%;bottom:20%;width:196px;height:238px",
-     "aria": "Filing cabinet with a drawer",
      "title": "Filing cabinet",
-     "lead": "The drawer pulls out on a dry runner. One thing inside: a brass key, tagged in the archivist's hand.",
-     "big": "BRASS KEY",
-     "note": "tag reads: exit latch · room 001",
-     "find": "brass key",
+     "lead": "The drawer fronts are labelled in brass.",
+     "big": "Drawers 1979 to 1991, one per year.",
+     "note": "one year per drawer, in order, no gaps",
      "rest": "floor"
+    },
+    {
+     "id": "e5",
+     "kind": "note",
+     "short": "Accession ledger",
+     "label": "Accession ledger on the desk",
+     "aria": "Accession ledger on the desk",
+     "style": "left:10%;bottom:30%;width:150px;height:118px",
+     "title": "Accession ledger",
+     "lead": "Bound, ruled, and half empty.",
+     "big": "The annex opened in 1978. Nine years of transfers, one drawer each.",
+     "note": "1978 is not a transfer year.",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>5</b>Accession ledger"
+    },
+    {
+     "id": "e6",
+     "kind": "book",
+     "short": "Carbon copy",
+     "label": "Carbon copy of the transfer order",
+     "aria": "Carbon copy of the transfer order",
+     "style": "left:30%;bottom:28%;width:150px;height:118px",
+     "title": "Carbon copy",
+     "lead": "Under the ledger, smudged but legible.",
+     "big": "Four years after the fire. Not five.",
+     "note": "the seal is dated by the transfer year, never the fire year",
+     "rest": "shelf"
     }
    ],
    "code": {
     "from": [
      "e1",
-     "e2"
+     "e4"
     ],
-    "label": "code candidate"
+    "label": "evidence-supported answer"
    },
    "hints": [
-    "No hint issued. Ask when you are stuck; the hint never states the answer.",
-    "The note is not decoration. Something on it is a number.",
-    "Four digits, in the order they are written. The tape box only confirms the year.",
-    "The safe wants the first four digits on the note, then nothing else. Type them and press enter."
+    "The transfer order is arithmetic, not a code. Work out the year first.",
+    "The fire was 1983. The box moves four years after the fire.",
+    "That is 1987. Open the 1987 drawer and type the four digits on the card inside."
    ],
    "stage": {
     "floor": 56,
@@ -193,7 +248,8 @@
      "y": 44,
      "desk": true
     }
-   }
+   },
+   "puzzleType": "enter_code"
   },
   {
    "id": "002",
@@ -291,49 +347,123 @@
     {
      "id": "e1",
      "kind": "note",
-     "short": "Pump log",
-     "label": "Pump log · water line",
+     "short": "Chill order",
+     "label": "Chill order clipped to the rack",
+     "aria": "Chill order clipped to the rack",
      "style": "left:38%;top:16%;width:132px;height:158px",
-     "aria": "Pump log pinned to the wall",
-     "onPaper": "<span>Pump log · cold store 02</span><b>03:41</b><b>1.4 m</b>pump stopped,<br>water still rising.",
-     "title": "Pump log",
-     "lead": "Pinned beside the pipes, in the store keeper's hand. The last line was written standing in water.",
-     "big": "03:41 · WATER 1.4 m",
-     "note": "pump stopped at 03:41, water at 1.4 m",
-     "find": "03:41, pump stopped",
-     "rest": "wall"
+     "title": "Chill order",
+     "lead": "Typed on a works order, dated this week.",
+     "big": "Hold each bay at one degree per two kilos of the crate stored in it.",
+     "note": "Bays read in whole degrees.",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Chill order"
     },
     {
      "id": "e2",
-     "kind": "crate",
-     "short": "Silted crate",
-     "label": "Silted crate · docket",
+     "kind": "box",
+     "short": "Crate tags",
+     "label": "Three crates on the rack",
+     "aria": "Three crates on the rack",
      "style": "left:24%;bottom:20%;width:170px;height:120px",
-     "aria": "Silted crate",
-     "stencil": "COLD · 02",
-     "title": "Silted crate",
-     "lead": "The lid comes up with a wet crack. Inside, wrapped in oilcloth, the store's sealing docket.",
-     "big": "SEALED 11 NOV 1991 · 03:41",
-     "note": "docket · lot 14 · sealed at the same minute the pump stopped",
-     "find": "sealed 03:41, 11 Nov 1991",
-     "rest": "floor"
+     "title": "Crate tags",
+     "lead": "Stencilled on the lids, bay by bay.",
+     "big": "BAY 1 · 12 kg\nBAY 2 · 4 kg\nBAY 3 · 18 kg",
+     "note": "weights are nett, crates already counted",
+     "rest": "shelf",
+     "onBox": [
+      "Crate tags",
+      "Stencilled on the lids, bay "
+     ]
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Drain key",
-     "label": "Locker",
+     "short": "Chill console",
+     "label": "Chill console",
+     "aria": "Chill console",
      "style": "left:52%;top:34%;width:170px;height:190px",
-     "aria": "Locker, needs a four digit code",
-     "stencil": "CS-02",
-     "tag": "B2 · locker — 4-digit code",
-     "title": "The locker is open",
-     "lead": "The bolt drops and the door swings on a stiff hinge. Inside there is one thing: a drain key on a wire.",
-     "big": "DRAIN KEY",
-     "note": "tag reads: hatch · room 002",
-     "find": "drain key",
+     "title": "Chill console",
+     "lead": "Three brass thermostats under one glass face.",
+     "big": "",
+     "note": "",
      "rest": "wall",
-     "codeHash": "47509070b82f67cfec9bc0e8fbe5b71f487df202343f60a687001ebcaec8e493"
+     "mechanic": "thermostats",
+     "widget": {
+      "dials": [
+       {
+        "id": "A",
+        "label": "Bay 1"
+       },
+       {
+        "id": "B",
+        "label": "Bay 2"
+       },
+       {
+        "id": "C",
+        "label": "Bay 3"
+       }
+      ],
+      "min": 0,
+      "max": 20,
+      "unit": "°"
+     },
+     "puzzleAction": "submit_order",
+     "puzzlePrompt": "Set the three bay thermostats to the hold the chill order asks for, then submit all three readings.",
+     "options": [],
+     "length": 3,
+     "slots": [],
+     "stencil": "CONSOLE",
+     "requiredEvidence": [
+      {
+       "roomId": "002",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "002",
+       "objectId": "e2"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "crate",
+     "short": "Returned crate",
+     "label": "Returned crate by the door",
+     "aria": "Returned crate by the door",
+     "style": "left:46%;top:12%;width:150px;height:118px",
+     "title": "Returned crate",
+     "lead": "Left outside the bay, tagged and struck through.",
+     "big": "BAY 4 · 20 kg · RETURNED",
+     "note": "there are three bays, not four",
+     "rest": "floor",
+     "stencil": "Returned crate"
+    },
+    {
+     "id": "e5",
+     "kind": "note",
+     "short": "Thermostat card",
+     "label": "Thermostat card taped inside the console",
+     "aria": "Thermostat card taped inside the console",
+     "style": "left:10%;bottom:30%;width:150px;height:118px",
+     "title": "Thermostat card",
+     "lead": "Faded card behind the glass.",
+     "big": "Bays read 0 to 20 in whole degrees. Left dial is bay one.",
+     "note": "whole degrees only, no halves",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>5</b>Thermostat card"
+    },
+    {
+     "id": "e6",
+     "kind": "book",
+     "short": "Shift log",
+     "label": "Shift log on the hook",
+     "aria": "Shift log on the hook",
+     "style": "left:30%;bottom:28%;width:150px;height:118px",
+     "title": "Shift log",
+     "lead": "Last week's page, still on the clipboard.",
+     "big": "Bay one held at 9 was rejected: too warm.",
+     "note": "nine is above the hold bay one needs",
+     "rest": "shelf"
     }
    ],
    "code": {
@@ -341,13 +471,12 @@
      "e1",
      "e2"
     ],
-    "label": "code candidate"
+    "label": "evidence-supported answer"
    },
    "hints": [
-    "No hint issued. Ask when you are stuck; the hint never states the answer.",
-    "The log is the important one. The store keeper wrote a time on it.",
-    "Four digits, in the order the log writes them: hour, then minute.",
-    "The docket only confirms the minute. Type the time the pump stopped into the locker and press enter."
+    "The chill order is a rate, not three temperatures.",
+    "One degree for every two kilos. Bay one's crate is 12 kg.",
+    "Halve each crate weight: bay one's 12 kg gives 6. Do the same for the other two bays."
    ],
    "stage": {
     "floor": 62,
@@ -363,7 +492,8 @@
      "y": 50,
      "desk": true
     }
-   }
+   },
+   "puzzleType": "submit_order"
   },
   {
    "id": "003",
@@ -435,49 +565,137 @@
    "objects": [
     {
      "id": "e1",
-     "kind": "book",
-     "short": "Book",
-     "label": "Closed book on the table",
+     "kind": "note",
+     "short": "Shelf note",
+     "label": "Shelf note tucked in the book",
+     "aria": "Shelf note tucked in the book",
      "style": "left:22%;bottom:25.5%;width:118px;height:32px",
-     "aria": "Closed book on the reading table",
-     "title": "The book on the table",
-     "lead": "A closed book left open to nothing, a brass bookmark still in it. On the flyleaf, in pencil: she left at twenty past eleven.",
-     "big": "PAGE 94",
-     "note": "bookmark at page 94 · pencil note: she left at twenty past eleven",
-     "find": "page 94, left at twenty past eleven",
-     "rest": "desk"
+     "title": "Shelf note",
+     "lead": "A strip of paper in the archivist's hand.",
+     "big": "p.94 line 3 word 2 · p.94 line 5 word 1 · p.108 line 1 word 2 · p.108 line 4 word 1",
+     "note": "first letter of each word, in this order",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Shelf note"
     },
     {
      "id": "e2",
-     "kind": "note",
-     "short": "Card",
-     "label": "Borrower's card · returned",
+     "kind": "book",
+     "short": "Open book",
+     "label": "The open book on the lectern",
+     "aria": "The open book on the lectern",
      "style": "left:24%;top:14%;width:120px;height:140px",
-     "aria": "Borrower's card pinned to the wall",
-     "onPaper": "<span>Borrower's card</span><b>11:20</b><b>12 · 05</b>returned, 1994.",
-     "title": "Borrower's card",
-     "lead": "The last card in the drawer, filled in by hand and never filed.",
-     "big": "11:20 · 12 MAY 1994",
-     "note": "returned at 11:20, the same minute the book was left",
-     "find": "11:20, 12 May 1994",
-     "rest": "wall"
+     "title": "The open book",
+     "lead": "Held open at page 94, a finger in at 108.",
+     "big": "p.94 line 3: the lamp is never lit before the page turns\np.94 line 5: all reading is arithmetic in this room\np.94 line 7: a cold archive keeps its marks in the margin\np.108 line 1: the margin marks are pressed in by hand\np.108 line 4: press the cabinet latch and read the card",
+     "note": "lines count from the top of the page",
+     "rest": "shelf"
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Door key",
-     "label": "Brass lock box",
+     "short": "Cipher console",
+     "label": "Cipher console",
+     "aria": "Cipher console",
      "style": "left:6%;top:24%;width:130px;height:140px",
-     "aria": "Brass lock box, needs a four digit code",
-     "stencil": "RR-94",
-     "tag": "C1 · brass box — 4-digit code",
-     "title": "The brass box is open",
-     "lead": "The lid lifts on a hinge. Inside: the bookmark's twin, and the door key beneath it.",
-     "big": "DOOR KEY",
-     "note": "room 003 · brass box",
-     "find": "door key",
+     "title": "Cipher console",
+     "lead": "Four letter wheels under a brass plate.",
+     "big": "",
+     "note": "",
      "rest": "wall",
-     "codeHash": "1397249b688ec4bcfcf1b12bcaa825ec640eb1cf011be166c7167ef2e8decb3b"
+     "mechanic": "book_cipher",
+     "widget": {
+      "rule": "first letter of the word at each address",
+      "addresses": [
+       {
+        "page": 94,
+        "line": 3,
+        "word": 2
+       },
+       {
+        "page": 94,
+        "line": 5,
+        "word": 1
+       },
+       {
+        "page": 108,
+        "line": 1,
+        "word": 2
+       },
+       {
+        "page": 108,
+        "line": 4,
+        "word": 1
+       }
+      ],
+      "pages": {
+       "94": {
+        "3": "the lamp is never lit before the page turns",
+        "5": "all reading is arithmetic in this room",
+        "7": "a cold archive keeps its marks in the margin"
+       },
+       "108": {
+        "1": "the margin marks are pressed in by hand",
+        "4": "press the cabinet latch and read the card"
+       }
+      }
+     },
+     "puzzleAction": "submit_order",
+     "puzzlePrompt": "Take the first letter of the word at each address on the shelf note, in the order written, and submit the four letters.",
+     "options": [],
+     "length": 4,
+     "slots": [],
+     "stencil": "CONSOLE",
+     "requiredEvidence": [
+      {
+       "roomId": "003",
+       "objectId": "e1"
+      },
+      {
+       "roomId": "003",
+       "objectId": "e2"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "kind": "note",
+     "short": "Card index",
+     "label": "Card index drawer",
+     "aria": "Card index drawer",
+     "style": "left:46%;top:12%;width:150px;height:118px",
+     "title": "Card index",
+     "lead": "Rules for readers, typed and filed.",
+     "big": "Words count from one. Lines count from the top.",
+     "note": "there is no word zero",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>4</b>Card index"
+    },
+    {
+     "id": "e5",
+     "kind": "book",
+     "short": "Reading room rules",
+     "label": "Reading room rules on the wall",
+     "aria": "Reading room rules on the wall",
+     "style": "left:10%;bottom:30%;width:150px;height:118px",
+     "title": "Reading room rules",
+     "lead": "Framed, and older than the furniture.",
+     "big": "Letters, not words. The console takes four.",
+     "note": "only the first letter of a word is ever used",
+     "rest": "shelf"
+    },
+    {
+     "id": "e6",
+     "kind": "note",
+     "short": "Previous reader",
+     "label": "Slip left by the previous reader",
+     "aria": "Slip left by the previous reader",
+     "style": "left:30%;bottom:28%;width:150px;height:118px",
+     "title": "Previous reader's slip",
+     "lead": "Folded once, left in the gutter of the book.",
+     "big": "The code spells what this room is for.",
+     "note": "four letters, one word",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>6</b>Previous reader"
     }
    ],
    "code": {
@@ -485,13 +703,12 @@
      "e1",
      "e2"
     ],
-    "label": "code candidate"
+    "label": "evidence-supported answer"
    },
    "hints": [
-    "No hint issued. Ask when you are stuck; the hint never states the answer.",
-    "The book was left open in a hurry. Something in it marks the time.",
-    "Four digits: the hour, then the minutes, as the card writes them.",
-    "Twenty past eleven is 11:20. Type it into the brass box and press enter."
+    "A book cipher counts from the page, not from the sentence.",
+    "Words count from one. Take only the first letter of each word you land on.",
+    "Page 94 line 3 word 2 is lamp, so L. Continue the same way for the other three addresses."
    ],
    "stage": {
     "floor": 64,
@@ -507,7 +724,8 @@
      "y": 52,
      "desk": true
     }
-   }
+   },
+   "puzzleType": "submit_order"
   },
   {
    "id": "004",
@@ -580,62 +798,63 @@
     {
      "id": "e1",
      "kind": "note",
-     "short": "Refile order",
-     "label": "Refile order pinned to the wall",
+     "short": "Tape log",
+     "label": "Tape log clipped to the machine",
+     "aria": "Tape log clipped to the machine",
      "style": "left:8%;top:10%;width:154px;height:135px",
-     "aria": "Refile order pinned to the wall",
-     "title": "Refile order",
-     "lead": "Catalogue desk, afternoon shift",
-     "big": "The original face sheet is missing. File the surviving impression where someone who only knows the original heading can still find it.",
-     "note": "Use a folio approved for the job's docket. Several folios keep impressions, so check how each is indexed.",
+     "title": "Tape log",
+     "lead": "Engineer's handwriting, dated 1983.",
+     "big": "Reel 4, band 2: three bursts.",
+     "note": "count each burst, in the order it sounds",
      "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Refile order"
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Tape log"
     },
     {
      "id": "e2",
-     "kind": "book",
-     "short": "Blue folio",
-     "label": "Blue folio on the desk",
+     "kind": "box",
+     "short": "Reel 4",
+     "label": "Reel 4 on the machine",
+     "aria": "Reel 4 on the machine",
      "style": "left:32%;bottom:30%;width:150px;height:76px",
-     "aria": "Blue folio on the desk",
-     "title": "Blue folio",
-     "lead": "Folio classification card",
-     "big": "Keeps substitute impressions under their original heading. The original sheet is optional.",
-     "note": "Approved stock for BRACKET and AXLE.",
-     "rest": "shelf"
+     "title": "Reel 4",
+     "lead": "Threaded and ready, leader wound to the head.",
+     "big": "Reel 4 · band 2 · engineer's tape",
+     "note": "the transport runs from the leader forward",
+     "rest": "shelf",
+     "onBox": [
+      "Reel 4",
+      "Threaded and ready, leader w"
+     ]
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Catalogue cabinet",
-     "label": "Catalogue cabinet filing dial",
+     "short": "Tape console",
+     "label": "Tape console",
+     "aria": "Tape console",
      "style": "left:auto;right:8%;top:25%;width:170px;height:175px",
-     "aria": "Catalogue cabinet filing dial",
-     "title": "Catalogue cabinet filing dial",
-     "lead": "",
+     "title": "Tape console",
+     "lead": "A transport, a speaker and three numbered wheels.",
      "big": "",
      "note": "",
      "rest": "wall",
-     "stencil": "FOLIO INDEX · 04",
-     "prompt": "Choose a folio class that satisfies the refile order and is approved for the active docket.",
-     "candidates": [
-      {
-       "id": "glass",
-       "label": "Glass folio"
-      },
-      {
-       "id": "ash",
-       "label": "Ash folio"
-      },
-      {
-       "id": "blue",
-       "label": "Blue folio"
-      },
-      {
-       "id": "soot",
-       "label": "Soot folio"
-      }
-     ],
+     "mechanic": "tape_count",
+     "widget": {
+      "bursts": [
+       3,
+       5,
+       2
+      ],
+      "gapMs": 1600,
+      "toneHz": 660,
+      "hissHz": 120
+     },
+     "puzzleAction": "submit_order",
+     "puzzlePrompt": "Play the reel and count the clear tones in each burst. Enter the three counts in the order they sound.",
+     "options": [],
+     "length": 3,
+     "slots": [],
+     "stencil": "CONSOLE",
      "requiredEvidence": [
       {
        "roomId": "004",
@@ -644,72 +863,54 @@
       {
        "roomId": "004",
        "objectId": "e2"
-      },
-      {
-       "roomId": "004",
-       "objectId": "e4"
-      },
-      {
-       "roomId": "004",
-       "objectId": "e5"
-      },
-      {
-       "roomId": "004",
-       "objectId": "e6"
       }
-     ],
-     "puzzleType": "select_record",
-     "codeHash": "d8a8c2894495e7994239ba041139fe59c6f567b4f14f8296aef5a8b000e011a9"
-    },
-    {
-     "id": "e4",
-     "kind": "box",
-     "short": "Soot folio",
-     "label": "Soot folio in the open drawer",
-     "style": "left:48%;bottom:22%;width:154px;height:90px",
-     "aria": "Soot folio in the open drawer",
-     "title": "Soot folio",
-     "lead": "Folio classification card",
-     "big": "Holds an impression behind its original face sheet. If the face sheet is lost, the two pieces cannot be registered together.",
-     "note": "Approved stock for BRACKET and SPOOL.",
-     "rest": "shelf",
-     "onBox": [
-      "Soot folio",
-      "Folio classification card"
      ]
     },
     {
-     "id": "e5",
+     "id": "e4",
      "kind": "note",
-     "short": "Glass and Ash folios",
-     "label": "Two folio cards on the side table",
-     "style": "left:auto;right:29%;top:12%;width:174px;height:125px",
-     "aria": "Two folio cards on the side table",
-     "title": "Glass and Ash folios",
-     "lead": "Folio classification cards",
-     "big": "Glass: Holds replacement impressions under a new accession number. A search for the former heading returns no entry. Approved for SPOOL and AXLE.\nAsh: Holds replacement impressions written up under their original headings. Approved for SPOOL only.",
-     "note": "",
+     "short": "Machine card",
+     "label": "Machine card under the transport",
+     "aria": "Machine card under the transport",
+     "style": "left:48%;bottom:22%;width:154px;height:90px",
+     "title": "Machine card",
+     "lead": "Service card, stamped and initialled.",
+     "big": "Two seconds of hiss between bursts.",
+     "note": "hiss is not a tone",
      "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>05</b>Glass and Ash folios"
+     "onPaper": "<span>FILED EVIDENCE</span><b>4</b>Machine card"
+    },
+    {
+     "id": "e5",
+     "kind": "book",
+     "short": "Engineer's note",
+     "label": "Engineer's note on the wall",
+     "aria": "Engineer's note on the wall",
+     "style": "left:auto;right:29%;top:12%;width:174px;height:125px",
+     "title": "Engineer's note",
+     "lead": "Pinned over the machine, blunt.",
+     "big": "Count only the clear tones.",
+     "note": "bursts are three, no more",
+     "rest": "shelf"
     },
     {
      "id": "e6",
      "kind": "book",
-     "short": "Docket register",
-     "label": "Docket register beside the card index",
+     "short": "Spare leader",
+     "label": "Spare leader tape",
+     "aria": "Spare leader tape",
      "style": "left:auto;right:30%;bottom:24%;width:174px;height:105px",
-     "aria": "Docket register beside the card index",
-     "title": "Docket register",
-     "lead": "Active work jackets",
-     "big": "VESPERA · BRACKET\nFINCH · SPOOL\nMINNOW · AXLE",
-     "note": "The refile order on the wall belongs to the Vespera work jacket.",
+     "title": "Spare leader",
+     "lead": "A loose coil of leader in the drawer.",
+     "big": "The leader tape is silent.",
+     "note": "the leader is not a burst",
      "rest": "shelf"
     }
    ],
    "hints": [
-    "Start with the refile order. Identify what has to remain searchable.",
-    "Find the active work jacket in the docket register and compare it with the approval notes on the folios.",
-    "Test each class on three points. It must accept an impression alone, keep the original heading searchable, and be approved for this docket."
+    "Play the reel twice. The counts are short numbers.",
+    "There are three bursts, separated by hiss. Count the tones inside each burst.",
+    "Count the tones inside each burst, not the hiss between them."
    ],
    "stage": {
     "floor": 64,
@@ -719,14 +920,11 @@
      "desk": false
     }
    },
-   "puzzleType": "select_record",
+   "puzzleType": "submit_order",
    "code": {
     "from": [
      "e1",
-     "e2",
-     "e4",
-     "e5",
-     "e6"
+     "e2"
     ],
     "label": "evidence-supported answer"
    }
@@ -802,63 +1000,71 @@
     {
      "id": "e1",
      "kind": "note",
-     "short": "Reader instructions",
-     "label": "Ivory message reader instructions",
+     "short": "Programme",
+     "label": "Recital programme on the music stand",
+     "aria": "Recital programme on the music stand",
      "style": "left:8%;top:10%;width:180px;height:145px",
-     "aria": "Ivory message reader instructions",
-     "title": "Using the four-strip reader",
-     "lead": "Instructions engraved inside the cover",
-     "big": "Begin at the hollow circle and finish at the solid square. Butt each strip's right edge against the matching cut on the next strip's left edge. Read the resulting message from left to right.",
-     "note": "The blanks in the reader are all the same width. Use the cuts and end marks to orient the message.",
+     "title": "Recital programme",
+     "lead": "Printed for one evening in 2003.",
+     "big": "1 Prelude in C\n2 Nocturne in E flat\n3 Etude in A\n4 Aria in F sharp",
+     "note": "press the keys of the programme in programme order",
      "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Reader instructions"
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Programme"
     },
     {
      "id": "e2",
      "kind": "note",
-     "short": "Wax strip",
-     "label": "Message strip in a wax-lined tray",
+     "short": "Key signature card",
+     "label": "Key signature card on the piano lid",
+     "aria": "Key signature card on the piano lid",
      "style": "left:30%;bottom:29%;width:150px;height:82px",
-     "aria": "Message strip in a wax-lined tray",
-     "title": "Wax strip",
-     "lead": "Left edge: single tooth. Right edge: wide notch.",
-     "big": "wrap the carbon impression",
-     "note": "",
-     "rest": "shelf",
-     "onPaper": "<span>FILED EVIDENCE</span><b>02</b>Wax strip"
+     "title": "Key signature card",
+     "lead": "Teaching card, corners soft.",
+     "big": "E flat is the black key between E and D. F sharp is the black key between F and G.",
+     "note": "flats and sharps sit above the white keys",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>2</b>Key signature card"
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Message reader",
-     "label": "Four-strip message reader on the plinth",
+     "short": "Keyboard console",
+     "label": "Keyboard console",
+     "aria": "Keyboard console",
      "style": "left:auto;right:8%;top:24%;width:180px;height:180px",
-     "aria": "Four-strip message reader on the plinth",
-     "title": "Four-strip message reader on the plinth",
-     "lead": "",
+     "title": "Keyboard console",
+     "lead": "Twelve keys, wired to the transit door.",
      "big": "",
      "note": "",
      "rest": "wall",
-     "stencil": "STRIP READER · 05",
-     "prompt": "Rebuild the message in the reader. Select the fragments in reading order.",
-     "orderItems": [
+     "mechanic": "piano_order",
+     "widget": {
+      "rule": "the written key, never the sounding pitch",
+      "notation": "C C♯ D E♭ E F F♯ G A♭ A B♭ B"
+     },
+     "puzzleAction": "submit_order",
+     "puzzlePrompt": "Press the four keys of the programme, in programme order, then submit the sequence.",
+     "options": [],
+     "length": 4,
+     "slots": [
       {
-       "id": "wax",
-       "label": "wrap the carbon impression"
+       "id": "0",
+       "label": "First piece"
       },
       {
-       "id": "ivory",
-       "label": "for hand delivery"
+       "id": "1",
+       "label": "Second piece"
       },
       {
-       "id": "press",
-       "label": "and mark the wrapper"
+       "id": "2",
+       "label": "Third piece"
       },
       {
-       "id": "obsidian",
-       "label": "at the close of shift"
+       "id": "3",
+       "label": "Fourth piece"
       }
      ],
+     "stencil": "CONSOLE",
      "requiredEvidence": [
       {
        "roomId": "005",
@@ -867,69 +1073,54 @@
       {
        "roomId": "005",
        "objectId": "e2"
-      },
-      {
-       "roomId": "005",
-       "objectId": "e4"
-      },
-      {
-       "roomId": "005",
-       "objectId": "e5"
-      },
-      {
-       "roomId": "005",
-       "objectId": "e6"
       }
-     ],
-     "puzzleType": "submit_order",
-     "codeHash": "7a3ba767fddfa60f516bb72b5b243fc2f5e36601015f79cadcbd23b0e6f9106a"
+     ]
     },
     {
      "id": "e4",
-     "kind": "note",
-     "short": "Obsidian strip",
-     "label": "Message strip against the black stone",
+     "kind": "book",
+     "short": "Tuning sheet",
+     "label": "Tuning sheet inside the bench",
+     "aria": "Tuning sheet inside the bench",
      "style": "left:47%;bottom:23%;width:170px;height:80px",
-     "aria": "Message strip against the black stone",
-     "title": "Obsidian strip",
-     "lead": "Left edge: hollow circle. Right edge: single tooth.",
-     "big": "at the close of shift",
-     "note": "",
-     "rest": "shelf",
-     "onPaper": "<span>FILED EVIDENCE</span><b>04</b>Obsidian strip"
+     "title": "Tuning sheet",
+     "lead": "Tuner's sheet, dated last month.",
+     "big": "Concert pitch A440. Every key tuned, black keys included.",
+     "note": "the room is in tune; the console reads the written key",
+     "rest": "shelf"
     },
     {
      "id": "e5",
-     "kind": "note",
-     "short": "Ivory strip",
-     "label": "Message strip under the ivory weight",
+     "kind": "book",
+     "short": "Practice log",
+     "label": "Practice log on the wall",
+     "aria": "Practice log on the wall",
      "style": "left:auto;right:29%;top:11%;width:170px;height:145px",
-     "aria": "Message strip under the ivory weight",
-     "title": "Ivory strip",
-     "lead": "Left edge: double tooth. Right edge: solid square.",
-     "big": "for hand delivery",
-     "note": "",
-     "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>05</b>Ivory strip"
+     "title": "Practice log",
+     "lead": "One line per evening, in pencil.",
+     "big": "The nocturne is always played after the prelude.",
+     "note": "programme order is the playing order",
+     "rest": "shelf"
     },
     {
      "id": "e6",
-     "kind": "book",
-     "short": "Press copy",
-     "label": "Press copy with a message strip clipped to it",
+     "kind": "note",
+     "short": "Do not transpose",
+     "label": "Note taped under the lid",
+     "aria": "Note taped under the lid",
      "style": "left:auto;right:30%;bottom:24%;width:172px;height:100px",
-     "aria": "Press copy with a message strip clipped to it",
-     "title": "Press copy",
-     "lead": "Attached strip. Left edge: wide notch. Right edge: double tooth.",
-     "big": "and mark the wrapper",
-     "note": "Residual impressions from the press: Vespera's wrapper was stamped with a notch on the right. Finch's wrapper was stamped with a notch on the left.",
-     "rest": "shelf"
+     "title": "Do not transpose",
+     "lead": "Two words, underlined twice.",
+     "big": "The console reads the written key, never the sounding pitch.",
+     "note": "no transposing",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>6</b>Do not transpose"
     }
    ],
    "hints": [
-    "Read the engraving on the cover before trying to arrange the message.",
-    "Note both edges of each fragment. The engraving distinguishes the end marks from the cuts that join two strips.",
-    "Anchor the fragments carrying the end marks. Follow the exposed cut from the starting fragment, and verify that each joint and the last edge fit."
+    "The programme lists four pieces. Each piece names a key.",
+    "C is a white key. E flat and F sharp are the black keys between them.",
+    "The four keys are the ones written in the programme. C is white; E flat and F sharp are black."
    ],
    "stage": {
     "floor": 62,
@@ -943,10 +1134,7 @@
    "code": {
     "from": [
      "e1",
-     "e2",
-     "e4",
-     "e5",
-     "e6"
+     "e2"
     ],
     "label": "evidence-supported answer"
    }
@@ -1015,77 +1203,79 @@
     {
      "id": "e1",
      "kind": "note",
-     "short": "Claims notice",
-     "label": "Claims notice above the trunks",
+     "short": "Room note",
+     "label": "Room note screwed to the door",
+     "aria": "Room note screwed to the door",
      "style": "left:8%;top:9%;width:164px;height:158px",
-     "aria": "Claims notice above the trunks",
-     "title": "Unclaimed locker keys",
-     "lead": "End-of-shift notice",
-     "big": "The three locker envelopes are filed by call sign. Restore the names of the staff who claimed them. Compare issue marks with the actual key returns. Cancelled cards are still in the drawer.",
-     "note": "",
+     "title": "Room note",
+     "lead": "Stencilled on a metal plate.",
+     "big": "The room forgets nothing. Watch where the items sit before the lights drop.",
+     "note": "the console asks for the key, then the ledger, then the reel",
      "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Claims notice"
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Room note"
     },
     {
      "id": "e2",
-     "kind": "book",
-     "short": "Key returns",
-     "label": "Key return ledger on the desk",
+     "kind": "box",
+     "short": "Item tray",
+     "label": "Item tray on the shelf",
+     "aria": "Item tray on the shelf",
      "style": "left:27%;bottom:27%;width:170px;height:106px",
-     "aria": "Key return ledger on the desk",
-     "title": "Key return ledger",
-     "lead": "Three active returns",
-     "big": "Nell Ives · brass key on canvas string\nOren Vale · iron key on wool string\nSima Rook · brass key on wool string",
-     "note": "Mara Pell's key assignment was cancelled. Her card was kept for the end-of-month count.",
-     "rest": "shelf"
+     "title": "Item tray",
+     "lead": "Three impressions in the dust.",
+     "big": "brass key · leather ledger · tape reel",
+     "note": "three items, three shelves",
+     "rest": "shelf",
+     "onBox": [
+      "Item tray",
+      "Three impressions in the dus"
+     ]
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Locker index",
-     "label": "Locker claim index on the standing cabinet",
+     "short": "Recall console",
+     "label": "Recall console",
+     "aria": "Recall console",
      "style": "left:auto;right:8%;top:22%;width:174px;height:180px",
-     "aria": "Locker claim index on the standing cabinet",
-     "title": "Locker claim index on the standing cabinet",
-     "lead": "",
+     "title": "Recall console",
+     "lead": "A shelf plan and a keypad, wired to the door.",
      "big": "",
      "note": "",
      "rest": "wall",
-     "stencil": "CLAIM BOARD · 06",
-     "prompt": "Assign each call sign to the staff member whose returned key matches both marks.",
-     "candidates": [
-      {
-       "id": "pell",
-       "label": "Mara Pell"
-      },
-      {
-       "id": "rook",
-       "label": "Sima Rook"
-      },
-      {
-       "id": "ives",
-       "label": "Nell Ives"
-      },
-      {
-       "id": "vale",
-       "label": "Oren Vale"
-      }
-     ],
-     "matchItems": [
-      {
-       "id": "moth",
-       "label": "Moth"
-      },
-      {
-       "id": "tern",
-       "label": "Tern"
-      },
-      {
-       "id": "wren",
-       "label": "Wren"
-      }
-     ],
-     "puzzleMode": "match",
+     "mechanic": "memory_grid",
+     "widget": {
+      "shelves": 9,
+      "showMs": 4200,
+      "items": [
+       {
+        "id": "key",
+        "label": "Brass key",
+        "shelf": 7
+       },
+       {
+        "id": "ledger",
+        "label": "Leather ledger",
+        "shelf": 2
+       },
+       {
+        "id": "reel",
+        "label": "Tape reel",
+        "shelf": 9
+       }
+      ],
+      "ask": [
+       "key",
+       "ledger",
+       "reel"
+      ]
+     },
+     "puzzleAction": "submit_order",
+     "puzzlePrompt": "The shelves hold three items for four seconds. When the lights drop, name the shelf each item was on, in the order the console asks.",
+     "options": [],
+     "length": 3,
+     "slots": [],
+     "stencil": "CONSOLE",
      "requiredEvidence": [
       {
        "roomId": "006",
@@ -1094,72 +1284,55 @@
       {
        "roomId": "006",
        "objectId": "e2"
-      },
-      {
-       "roomId": "006",
-       "objectId": "e4"
-      },
-      {
-       "roomId": "006",
-       "objectId": "e5"
-      },
-      {
-       "roomId": "006",
-       "objectId": "e6"
       }
-     ],
-     "puzzleType": "submit_order",
-     "codeHash": "e962f8930ece9d6512218a90ca317fa0eedb8d649af6dbb2a6eaa8340efe9466"
+     ]
     },
     {
      "id": "e4",
-     "kind": "box",
-     "short": "Locker envelopes",
-     "label": "Locker envelopes inside an open trunk",
+     "kind": "note",
+     "short": "Shelf plan",
+     "label": "Shelf plan on the wall",
+     "aria": "Shelf plan on the wall",
      "style": "left:48%;bottom:22%;width:170px;height:115px",
-     "aria": "Locker envelopes inside an open trunk",
-     "title": "Locker envelopes",
-     "lead": "Read the marks on the backs.",
-     "big": "MOTH · diamond stamp, dry-knot ticket\nTERN · ring stamp, soft-knot ticket\nWREN · diamond stamp, soft-knot ticket",
-     "note": "The same stamp appears on multiple envelopes. The knot ticket is a second check.",
-     "rest": "floor",
-     "onBox": [
-      "Locker envelopes",
-      "Read the marks on the backs."
-     ]
+     "title": "Shelf plan",
+     "lead": "Nine squares, numbered.",
+     "big": "Nine shelves, numbered 1 to 9, left to right, top row first.",
+     "note": "row one is 1, 2, 3",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>4</b>Shelf plan"
     },
     {
      "id": "e5",
      "kind": "book",
-     "short": "Stamp guide",
-     "label": "Stamp guide in the dispatch box",
+     "short": "Attendant's log",
+     "label": "Attendant's log on the hook",
+     "aria": "Attendant's log on the hook",
      "style": "left:auto;right:29%;top:10%;width:190px;height:148px",
-     "aria": "Stamp guide in the dispatch box",
-     "title": "Dispatch office stamp guide",
-     "lead": "Locker stamps and transfer marks",
-     "big": "A diamond denotes brass. A ring denotes iron.",
-     "note": "For hand-delivered wrappers only: a right-hand notch is the witness mark for MOTH. A left-hand notch is the witness mark for TERN.",
-     "rest": "wall"
+     "title": "Attendant's log",
+     "lead": "One entry, written in a hurry.",
+     "big": "Lights drop four seconds after the room is entered.",
+     "note": "the room will not wait",
+     "rest": "shelf"
     },
     {
      "id": "e6",
      "kind": "note",
-     "short": "Knot tickets",
-     "label": "Knot ticket chart under the bare bulb",
+     "short": "Second look",
+     "label": "Note taped to the console",
+     "aria": "Note taped to the console",
      "style": "left:auto;right:28%;bottom:22%;width:180px;height:120px",
-     "aria": "Knot ticket chart under the bare bulb",
-     "title": "Knot ticket chart",
-     "lead": "Stockroom, pasted into the back of a ticket book",
-     "big": "Canvas string dries stiff and takes a DRY-KNOT ticket. Wool string takes a SOFT-KNOT ticket.",
-     "note": "",
-     "rest": "shelf",
-     "onPaper": "<span>FILED EVIDENCE</span><b>06</b>Knot tickets"
+     "title": "Second look",
+     "lead": "Small, careful capitals.",
+     "big": "The room will show you again if you ask it to.",
+     "note": "asking again costs nothing but time",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>6</b>Second look"
     }
    ],
    "hints": [
-    "Look for one record filed by name and another filed by call sign.",
-    "Gather the envelopes, the key return ledger, and the guides that explain their marks.",
-    "Translate each envelope's two marks into material and string. Compare those two attributes together against each active return."
+    "Watch the shelves before the lights drop, then answer from memory.",
+    "Shelves run 1 to 9, left to right, top row first. The key is not on the bottom row.",
+    "The key sits in the top row, the ledger and the reel lower down. Watch once more before the lights drop."
    ],
    "stage": {
     "floor": 60,
@@ -1180,10 +1353,7 @@
    "code": {
     "from": [
      "e1",
-     "e2",
-     "e4",
-     "e5",
-     "e6"
+     "e2"
     ],
     "label": "evidence-supported answer"
    }
@@ -1255,62 +1425,96 @@
     {
      "id": "e1",
      "kind": "note",
-     "short": "Shutter ticket",
-     "label": "Shutter ticket clipped to the tool crate",
+     "short": "Lockout sheet",
+     "label": "Lockout sheet on the panel",
+     "aria": "Lockout sheet on the panel",
      "style": "left:8%;top:10%;width:170px;height:155px",
-     "aria": "Shutter ticket clipped to the tool crate",
-     "title": "Shutter held pending review",
-     "lead": "Training sorter exercise",
-     "big": "The room exit is held until the simulated sorter's malfunction is classified. An operator reported that the status board keeps showing the previous drawer. Use the test run and inspect the output before filing a diagnosis.",
-     "note": "",
+     "title": "Lockout sheet",
+     "lead": "Laminated, grease along one edge.",
+     "big": "Restore in flow order: the feed line first, the exhaust last.",
+     "note": "flow order, not breaker number order",
      "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Shutter ticket"
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Lockout sheet"
     },
     {
      "id": "e2",
-     "kind": "book",
-     "short": "Sorter event log",
-     "label": "Sorter event log at the instrument bench",
+     "kind": "note",
+     "short": "Schematic",
+     "label": "Schematic taped inside the panel door",
+     "aria": "Schematic taped inside the panel door",
      "style": "left:28%;bottom:28%;width:175px;height:112px",
-     "aria": "Sorter event log at the instrument bench",
-     "title": "Sorter event log",
-     "lead": "Training run · card Q7",
-     "big": "Arrival sensor registered a card. Tag reader decoded Q7. The routing table assigned Q7 to drawer four. Tray position feedback reported drawer four.",
-     "note": "The status board still displayed drawer two, the previous run's destination.",
-     "rest": "shelf"
+     "title": "Schematic",
+     "lead": "Folded once, drawing worn through at the creases.",
+     "big": "FEED to COOLANT PUMP to PRESS to EXTRACT FAN to EXHAUST",
+     "note": "the arrow runs feed first, exhaust last",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>2</b>Schematic"
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Shutter review panel",
-     "label": "Shutter review panel",
+     "short": "Breaker console",
+     "label": "Breaker console",
+     "aria": "Breaker console",
      "style": "left:auto;right:8%;top:22%;width:180px;height:175px",
-     "aria": "Shutter review panel",
-     "title": "Shutter review panel",
-     "lead": "",
+     "title": "Breaker console",
+     "lead": "Five handles under a steel guard.",
      "big": "",
      "note": "",
      "rest": "wall",
-     "stencil": "SORTER REVIEW · 07",
-     "prompt": "Identify the failed stage of the training sorter.",
-     "candidates": [
-      {
-       "id": "drive",
-       "label": "Drawer drive"
-      },
-      {
-       "id": "sensor",
-       "label": "Arrival sensor"
-      },
-      {
-       "id": "display",
-       "label": "Display cache"
-      },
-      {
-       "id": "reader",
-       "label": "Tag reader"
-      }
-     ],
+     "mechanic": "breaker_match",
+     "widget": {
+      "lines": [
+       {
+        "id": "feed",
+        "label": "FEED"
+       },
+       {
+        "id": "pump",
+        "label": "COOLANT PUMP"
+       },
+       {
+        "id": "press",
+        "label": "PRESS"
+       },
+       {
+        "id": "extract",
+        "label": "EXTRACT FAN"
+       },
+       {
+        "id": "exhaust",
+        "label": "EXHAUST"
+       }
+      ],
+      "breakers": [
+       {
+        "id": "b1",
+        "label": "B1"
+       },
+       {
+        "id": "b2",
+        "label": "B2"
+       },
+       {
+        "id": "b3",
+        "label": "B3"
+       },
+       {
+        "id": "b4",
+        "label": "B4"
+       },
+       {
+        "id": "b5",
+        "label": "B5"
+       }
+      ]
+     },
+     "puzzleAction": "submit_order",
+     "puzzlePrompt": "Match each line to the breaker that drives it, then energise them in flow order. The schematic gives the flow; the label plate gives which breaker drives which line.",
+     "options": [],
+     "length": 5,
+     "slots": [],
+     "stencil": "CONSOLE",
      "requiredEvidence": [
       {
        "roomId": "007",
@@ -1323,68 +1527,55 @@
       {
        "roomId": "007",
        "objectId": "e4"
-      },
-      {
-       "roomId": "007",
-       "objectId": "e5"
-      },
-      {
-       "roomId": "007",
-       "objectId": "e6"
       }
-     ],
-     "puzzleType": "select_record",
-     "codeHash": "20e6ac3793fce428e59aed2a265f7c22341d9a8803d87f42de1376257abcf104"
-    },
-    {
-     "id": "e4",
-     "kind": "box",
-     "short": "Test drawer",
-     "label": "Test drawer beside the sorter bench",
-     "style": "left:49%;bottom:22%;width:174px;height:104px",
-     "aria": "Test drawer beside the sorter bench",
-     "title": "Test drawer inspection",
-     "lead": "Drawer four, opened by the training operator",
-     "big": "The test card is physically present in drawer four. Its printed tag reads Q7.",
-     "note": "The operator left the card in place so the next reviewer could verify the result.",
-     "rest": "shelf",
-     "onBox": [
-      "Test drawer",
-      "Drawer four, opened by the training "
      ]
     },
     {
-     "id": "e5",
+     "id": "e4",
      "kind": "note",
-     "short": "Sorter diagram",
-     "label": "Sorter diagram on the workshop wall",
-     "style": "left:auto;right:29%;top:10%;width:190px;height:150px",
-     "aria": "Sorter diagram on the workshop wall",
-     "title": "Sorter training diagram",
-     "lead": "Four stages of a successful test",
-     "big": "Arrival sensor notices the inserted card. Tag reader reads its identifier. Drawer drive sends the card to the assigned drawer. Display cache keeps a copy of the last reported position for the status board.",
-     "note": "The display cache does not direct the drawer drive.",
+     "short": "Breaker labels",
+     "label": "Breaker label plate",
+     "aria": "Breaker label plate",
+     "style": "left:49%;bottom:22%;width:174px;height:104px",
+     "title": "Breaker labels",
+     "lead": "Engraved plate, bolted on.",
+     "big": "B1 COOLANT PUMP · B2 EXTRACT FAN · B3 FEED · B4 EXHAUST · B5 PRESS",
+     "note": "the numbers do not follow the flow",
      "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>05</b>Sorter diagram"
+     "onPaper": "<span>FILED EVIDENCE</span><b>4</b>Breaker labels"
+    },
+    {
+     "id": "e5",
+     "kind": "book",
+     "short": "Shift handover",
+     "label": "Shift handover book",
+     "aria": "Shift handover book",
+     "style": "left:auto;right:29%;top:10%;width:190px;height:150px",
+     "title": "Shift handover",
+     "lead": "Last page, ballpoint.",
+     "big": "Never energise the press before the pump.",
+     "note": "pump before press",
+     "rest": "shelf"
     },
     {
      "id": "e6",
-     "kind": "book",
-     "short": "Vespera trip sheet",
-     "label": "Vespera trip sheet in the records tray",
+     "kind": "note",
+     "short": "Valve card",
+     "label": "Valve card by the extract fan",
+     "aria": "Valve card by the extract fan",
      "style": "left:auto;right:7%;bottom:24%;width:186px;height:125px",
-     "aria": "Vespera trip sheet in the records tray",
-     "title": "Vespera trip sheet",
-     "lead": "Copy enclosed for the eventual case review",
-     "big": "Receipt recorded at intake. No departure receipt on file. Its dispatch line was left blank.",
-     "note": "There is a pencil note in the margin: The stock board said OUT. Check the receipts.",
-     "rest": "shelf"
+     "title": "Valve card",
+     "lead": "Wire-tied to the fan housing.",
+     "big": "The extract fan only runs with pressure up.",
+     "note": "pressure before extraction",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>6</b>Valve card"
     }
    ],
    "hints": [
-    "Check where the test card actually ended up.",
-    "Compare the test drawer and event log against the diagram. The trip sheet is a separate record worth keeping.",
-    "Trace the card from insertion to its observed destination. For each stage, ask what would have changed in the evidence if that stage had failed."
+    "The lockout sheet gives the order of the lines, not the order of the breakers.",
+    "Read the schematic for the flow order, then the breaker labels for which breaker drives each line.",
+    "Flow is feed, pump, press, extract, exhaust. Those are B3, B1, B5, B2, B4."
    ],
    "stage": {
     "floor": 58,
@@ -1394,14 +1585,12 @@
      "desk": true
     }
    },
-   "puzzleType": "select_record",
+   "puzzleType": "submit_order",
    "code": {
     "from": [
      "e1",
      "e2",
-     "e4",
-     "e5",
-     "e6"
+     "e4"
     ],
     "label": "evidence-supported answer"
    }
@@ -1470,102 +1659,84 @@
      "id": "e1",
      "kind": "note",
      "short": "Case brief",
-     "label": "Vespera case brief pinned to the board",
+     "label": "Case brief pinned to the board",
+     "aria": "Case brief pinned to the board",
      "style": "left:8%;top:10%;width:180px;height:150px",
-     "aria": "Vespera case brief pinned to the board",
-     "title": "Vespera investigation",
-     "lead": "Final assessment",
-     "big": "The original case review stops at three blank findings. Establish the filing docket, the witness to the wrapped impression, and the last supported custody state.",
-     "note": "The expedition's evidence inventory retains copies of records from earlier rooms.",
+     "title": "Case brief",
+     "lead": "One paragraph, typed on case stock.",
+     "big": "Exactly one of the three statements is false, and the liar took the file.",
+     "note": "name the liar, not the file number",
      "rest": "wall",
-     "onPaper": "<span>FILED EVIDENCE</span><b>01</b>Case brief",
-     "crossRoomRefs": [
-      {
-       "roomId": "004",
-       "objectId": "e6"
-      },
-      {
-       "roomId": "005",
-       "objectId": "e6"
-      },
-      {
-       "roomId": "006",
-       "objectId": "e5"
-      },
-      {
-       "roomId": "007",
-       "objectId": "e6"
-      }
-     ]
+     "onPaper": "<span>FILED EVIDENCE</span><b>1</b>Case brief"
     },
     {
      "id": "e2",
-     "kind": "book",
-     "short": "Filing index",
-     "label": "Filing index on the interview desk",
+     "kind": "note",
+     "short": "Statements",
+     "label": "Three statements on the board",
+     "aria": "Three statements on the board",
      "style": "left:29%;bottom:25%;width:168px;height:104px",
-     "aria": "Filing index on the interview desk",
-     "title": "Filing index",
-     "lead": "Docket precedes transfer",
-     "big": "A docket mark identifies the original work jacket. Later wrapper marks describe handling and cannot identify the jacket.",
-     "note": "For the docket finding, consult the original docket register.",
-     "rest": "shelf"
+     "title": "Statements",
+     "lead": "Three cards, each signed and dated.",
+     "big": "VALE: I was in the reading room until nine.\nRENN: Vale left before eight. I signed the desk log at ten.\nORR: Renn was still in the building at ten.",
+     "note": "one of the three is false",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>2</b>Statements"
     },
     {
      "id": "e3",
      "kind": "safe",
-     "short": "Case board",
-     "label": "Final case board",
+     "short": "Case console",
+     "label": "Case console",
+     "aria": "Case console",
      "style": "left:auto;right:8%;top:22%;width:184px;height:180px",
-     "aria": "Final case board",
-     "title": "Final case board",
-     "lead": "",
+     "title": "Case console",
+     "lead": "Three name plates and a brass key, wired to the door.",
      "big": "",
      "note": "",
      "rest": "wall",
-     "stencil": "CASE BOARD · 08",
-     "prompt": "Complete the case from your recovered records. File one supported finding under each heading.",
-     "candidates": [
+     "mechanic": "deduction_board",
+     "widget": {
+      "statements": [
+       {
+        "id": "vale",
+        "name": "Mara Vale",
+        "file": "2207",
+        "text": "I was in the reading room until nine."
+       },
+       {
+        "id": "renn",
+        "name": "Ivo Renn",
+        "file": "4117",
+        "text": "Vale left before eight. I signed the desk log at ten."
+       },
+       {
+        "id": "orr",
+        "name": "Sable Orr",
+        "file": "5108",
+        "text": "Renn was still in the building at ten."
+       }
+      ]
+     },
+     "puzzleAction": "select_record",
+     "puzzlePrompt": "Exactly one statement is false, and the liar took the file. Name the culprit.",
+     "options": [
       {
-       "id": "spool",
-       "label": "Spool"
+       "id": "vale",
+       "label": "Mara Vale · file 2207"
       },
       {
-       "id": "released",
-       "label": "Released"
+       "id": "renn",
+       "label": "Ivo Renn · file 4117"
       },
       {
-       "id": "tern",
-       "label": "Tern"
-      },
-      {
-       "id": "bracket",
-       "label": "Bracket"
-      },
-      {
-       "id": "intake",
-       "label": "Held at intake"
-      },
-      {
-       "id": "moth",
-       "label": "Moth"
+       "id": "orr",
+       "label": "Sable Orr · file 5108"
       }
      ],
-     "matchItems": [
-      {
-       "id": "docket",
-       "label": "Original docket"
-      },
-      {
-       "id": "witness",
-       "label": "Transfer witness"
-      },
-      {
-       "id": "custody",
-       "label": "Last verified custody"
-      }
-     ],
-     "puzzleMode": "match",
+     "length": 1,
+     "slots": [],
+     "stencil": "CONSOLE",
      "requiredEvidence": [
       {
        "roomId": "008",
@@ -1578,81 +1749,55 @@
       {
        "roomId": "008",
        "objectId": "e4"
-      },
-      {
-       "roomId": "008",
-       "objectId": "e5"
-      },
-      {
-       "roomId": "008",
-       "objectId": "e6"
-      },
-      {
-       "roomId": "004",
-       "objectId": "e6"
-      },
-      {
-       "roomId": "005",
-       "objectId": "e6"
-      },
-      {
-       "roomId": "006",
-       "objectId": "e5"
-      },
-      {
-       "roomId": "007",
-       "objectId": "e6"
       }
-     ],
-     "puzzleType": "submit_order",
-     "codeHash": "ed2ebf1a482aa4ae1ef3dec1ae7937a5941dd563523ae6aa3002ad9e2ed7e3e4"
+     ]
     },
     {
      "id": "e4",
-     "kind": "note",
-     "short": "Witness standard",
-     "label": "Witness standard in the case folder",
+     "kind": "book",
+     "short": "Access log",
+     "label": "Access log on the desk",
+     "aria": "Access log on the desk",
      "style": "left:50%;bottom:22%;width:180px;height:105px",
-     "aria": "Witness standard in the case folder",
-     "title": "Witness standard",
-     "lead": "Handling records",
-     "big": "Record the call sign carried by a hand-delivery wrapper. Read the physical mark on the press copy and look it up in the dispatch office's stamp guide.",
-     "note": "A name or unsigned note does not stand in for the witness mark.",
-     "rest": "shelf",
-     "onPaper": "<span>FILED EVIDENCE</span><b>04</b>Witness standard"
+     "title": "Access log",
+     "lead": "Machine-stamped, one line per movement.",
+     "big": "19:40 VALE out\n20:02 RENN signed the desk log\n22:00 RENN out",
+     "note": "the log is stamped, not written",
+     "rest": "shelf"
     },
     {
      "id": "e5",
-     "kind": "book",
-     "short": "Custody standard",
-     "label": "Custody standard by the board",
+     "kind": "note",
+     "short": "Custody slip",
+     "label": "Custody slip in the file box",
+     "aria": "Custody slip in the file box",
      "style": "left:auto;right:29%;top:10%;width:186px;height:150px",
-     "aria": "Custody standard by the board",
-     "title": "Custody standard",
-     "lead": "Receipt policy",
-     "big": "Classify as Released when a signed departure receipt exists. If intake is receipted and departure is unverified, classify as Held at intake.",
-     "note": "Stock board messages do not establish a custody event.",
-     "rest": "wall"
+     "title": "Custody slip",
+     "lead": "Carbon, torn at one corner.",
+     "big": "The file left the cage between 20:00 and 22:00.",
+     "note": "nobody was signed in before eight",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>5</b>Custody slip"
     },
     {
      "id": "e6",
      "kind": "note",
-     "short": "Filed objection",
-     "label": "Filed objection beside the desk lamp",
+     "short": "Interview note",
+     "label": "Interview note clipped behind the brief",
+     "aria": "Interview note clipped behind the brief",
      "style": "left:auto;right:7%;bottom:24%;width:184px;height:126px",
-     "aria": "Filed objection beside the desk lamp",
-     "title": "Filed objection",
-     "lead": "Uncorroborated statement",
-     "big": "A typed note says the Vespera case shows OUT on the stock board and should be closed as a release.",
-     "note": "The author did not attach a receipt or sign the note.",
-     "rest": "shelf",
-     "onPaper": "<span>FILED EVIDENCE</span><b>06</b>Filed objection"
+     "title": "Interview note",
+     "lead": "Interviewer's shorthand, transcribed.",
+     "big": "Orr passed Renn in the corridor at ten.",
+     "note": "Orr and Renn corroborate each other",
+     "rest": "wall",
+     "onPaper": "<span>FILED EVIDENCE</span><b>6</b>Interview note"
     }
    ],
    "hints": [
-    "Read the case brief. You will need to reopen older records in your evidence inventory.",
-    "Use the docket register for filing, the press copy and stamp guide for handling, and the trip sheet for custody.",
-    "Keep the three questions separate. Who witnessed handling depends on the wrapper mark. Whether custody changed depends on which event has a receipt."
+    "Two statements are true. One contradicts the record.",
+    "Check Vale's claim against the access log.",
+    "The log shows Vale out at 19:40. Compare that with what she claimed."
    ],
    "stage": {
     "floor": 62,
@@ -1662,14 +1807,12 @@
      "desk": false
     }
    },
-   "puzzleType": "submit_order",
+   "puzzleType": "select_record",
    "code": {
     "from": [
      "e1",
      "e2",
-     "e4",
-     "e5",
-     "e6"
+     "e4"
     ],
     "label": "evidence-supported answer"
    }

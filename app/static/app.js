@@ -875,6 +875,7 @@ function openObject(id) {
       return;
     }
   }
+  if (o.mechanic && !state.opened.has(o.id) && openMechanicPuzzle(o)) return;
   if (o.puzzleType === 'select_record' && !state.opened.has(o.id)) return openSelectPuzzle(o);
   if (o.puzzleType === 'submit_order' && !state.opened.has(o.id)) return openOrderPuzzle(o);
   if (o.kind === 'safe' && !state.opened.has(o.id)) return safePad(o);
@@ -883,6 +884,103 @@ function openObject(id) {
   state.anim[o.id] = true;
   syncRoom();
   showCard(o, first);
+}
+
+/* ---- shared puzzle mechanics: the same eight widgets the 3D edition uses ---- */
+function mkNode(tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value || '';
+  if (className) element.className = className;
+  return element;
+}
+function mkButton(label, action, className) {
+  const element = mkNode('button', label, className || '');
+  element.type = 'button';
+  if (action) element.addEventListener('click', action);
+  return element;
+}
+
+function openMechanicPuzzle(o) {
+  const api = window.EXIT404Puzzles;
+  if (!api || !api.buildMechanic) return false;
+  const definition = {
+    id: o.id, mechanic: o.mechanic, widget: o.widget || {},
+    title: o.title || o.short || 'Console',
+    instructions: o.puzzlePrompt || o.prompt || '',
+    length: o.length || 0,
+    action: o.puzzleAction || 'submit_order',
+    options: o.options || [], slots: o.slots || [],
+  };
+  let mechanic;
+  try { mechanic = api.buildMechanic(definition, { node: mkNode, button: mkButton }); }
+  catch (e) { return false; }
+  if (!mechanic) return false;
+  openCard(`${o.label || 'Console'} · ${definition.title}`, `
+    <h3>${esc(o.stencil || 'Console')}</h3>
+    <p>${esc(definition.instructions)}</p>
+    <div class="mechanic-wrap" id="puzMechanic"></div>
+    <p class="micro" id="puzFeedback">Work the mechanism, then submit your deduction.</p>
+    <div class="win-actions"><button type="button" class="btn primary" id="puzSubmit">Submit deduction</button></div>
+  `);
+  $('#puzMechanic').appendChild(mechanic.element);
+  const btn = $('#puzSubmit');
+  const fb = $('#puzFeedback');
+  btn.addEventListener('click', async () => {
+    const value = mechanic.read();
+    if (!value) {
+      fb.textContent = 'The mechanism is not finished yet.';
+      fb.classList.add('bad');
+      return;
+    }
+    btn.disabled = true;
+    const ok = window.EX && EX.verifyPuzzleAction
+      ? await EX.verifyPuzzleAction(o, definition.action, value, 'player')
+      : false;
+    btn.disabled = false;
+    if (ok) {
+      log(o);
+      state.anim[o.id] = true;
+      closeCard();
+      syncRoom();
+      exitSequence(o, value);
+    } else {
+      SFX.play('deny');
+      fb.textContent = 'The console rejected that. Re-read the opened evidence and try again.';
+      fb.classList.add('bad');
+    }
+  });
+  const focus = mechanic.focus || mechanic.element.querySelector('button, input, select');
+  if (focus && focus.focus) setTimeout(() => focus.focus(), 60);
+  return true;
+}
+
+/* ---- the way out, as in the 3D edition: lock click, door, end card ---- */
+function exitSequence(o, code) {
+  const r = room();
+  const used = (r.timer || 300) - remain;
+  const stage = document.querySelector('#scenes .scene.sc-on');
+  SFX.play('unlock');
+  if (!stage) { clearRoom(); return; }
+  const wrap = document.createElement('div');
+  wrap.className = 'exseq';
+  wrap.innerHTML = '<div class="exseq-light"></div>'
+    + '<div class="exseq-lock"><i class="shackle"></i><b>UNLOCKED</b></div>'
+    + '<div class="exseq-leaf l"></div><div class="exseq-leaf r"></div>';
+  stage.appendChild(wrap);
+  setTimeout(() => wrap.classList.add('clicked'), 80);
+  setTimeout(() => { wrap.classList.add('open'); SFX.play(r.sound || 'creak'); }, 760);
+  setTimeout(() => {
+    wrap.remove();
+    state.cleared[r.id] = { secs: used, hints: state.hint, code: code };
+    stopTimer();
+    SFX.ambStop(); SFX.musicStop(0.6);
+    state.kept[r.id] = state.opened;
+    state.hints[r.id] = state.hint;
+    if (window.EX && EX.syncAction) EX.syncAction(r.id, '', 'clear_room');
+    paintDoors();
+    if (window.EX && EX.onClear) EX.onClear(r, used);
+    showVictory(r, used, code);
+  }, 1900);
 }
 
 function openSelectPuzzle(o) {
@@ -918,7 +1016,7 @@ function openSelectPuzzle(o) {
       state.anim[o.id] = true;
       closeCard();
       syncRoom();
-      showCard(o, true);
+      exitSequence(o, value);
     } else {
       SFX.play('deny');
       fb.textContent = 'Contradiction detected — that record violates the audit rule. Re-check the clues or ask the Agent.';
@@ -951,7 +1049,7 @@ function openMatchPuzzle(o) {
     const ok = window.EX && EX.verifyPuzzleAction
       ? await EX.verifyPuzzleAction(o, 'submit_order', picks.join(','), 'player') : false;
     if (ok) {
-      SFX.play('unlock'); log(o); state.anim[o.id] = true; closeCard(); syncRoom(); showCard(o, true);
+      SFX.play('unlock'); log(o); state.anim[o.id] = true; closeCard(); syncRoom(); exitSequence(o, picks.join(','));
     } else {
       SFX.play('deny'); fb.textContent = 'One or more matches conflict with the opened evidence. Recheck the records.'; fb.classList.add('bad');
     }
@@ -1000,7 +1098,7 @@ function openOrderPuzzle(o) {
       state.anim[o.id] = true;
       closeCard();
       syncRoom();
-      showCard(o, true);
+      exitSequence(o, value);
     } else {
       SFX.play('deny');
       fb.textContent = 'Incorrect sequence — check the timestamps and semantic matches in the room clues.';
@@ -1080,7 +1178,7 @@ function press(k, o) {
       state.anim[o.id] = true;
       closeCard();
       syncRoom();
-      showCard(o, true);
+      exitSequence(o, value);
       return;
     }
     padVal = '';
@@ -1462,7 +1560,7 @@ function openCard(kicker, html) {
   $('#modal').classList.add('on');
   $('#modal').setAttribute('aria-hidden', 'false');
 }
-function showVictory(r, usedSecs) {
+function showVictory(r, usedSecs, code) {
   const total = (r.objects || []).length;
   const elapsed = Math.max(0, usedSecs || 0);
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
@@ -1475,6 +1573,7 @@ function showVictory(r, usedSecs) {
       <div class="win-stat"><span>Evidence</span><b>${state.opened.size} / ${total}</b></div>
       <div class="win-stat"><span>Time</span><b>${mm}:${ss}</b></div>
       <div class="win-stat"><span>Hints</span><b>${state.hint} / 3</b></div>
+      ${code ? `<div class="win-stat"><span>Code</span><b>${esc(code)}</b></div>` : ''}
     </div>
     <div class="win-actions">
       ${hasNext ? '<button class="btn primary" id="winNext">Next room</button>' : ''}

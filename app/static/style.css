@@ -1375,3 +1375,128 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   .p-body { padding: 12px 14px 20px; }
   .exit, .term { min-height: 44px; }
 }
+/* ---- shared puzzle mechanics, scoped to the 2D console card ---- */
+.mechanic-wrap { --ink:#101410; --panel:#1b211a; --line:#475143; --muted:#b9c0ad; --paper:#f1efe0; --green:#c4d394; --amber:#eaba81; color:var(--paper); font:13px/1.45 JBM, ui-monospace, monospace; }
+.mechanic-wrap .prose { white-space: pre-wrap; line-height: 1.72; max-width: 70ch; }
+.mechanic-wrap .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.mechanic-wrap .actions label { display: flex; align-items: center; gap: .45rem; }
+.mechanic-wrap .stack { display: grid; gap: .4rem; margin-block: .75rem; }
+.mechanic-wrap .stack button { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.mechanic-wrap .stack small { color: var(--muted); flex: none; }
+.mechanic-wrap .dial-control { min-inline-size: 0; margin: 0; padding: .7rem; border: 1px solid var(--line); }
+.mechanic-wrap .dial-control legend { padding-inline: .35rem; color: var(--green); }
+.mechanic-wrap .dial-buttons { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; gap: .35rem; }
+.mechanic-wrap .dial-buttons button { padding-inline: 0; text-align: center; }
+.mechanic-wrap .sequence { color: var(--muted); padding-left: 1.6rem; }
+.mechanic-wrap .subtle { color: var(--muted); font-size: .8rem; }
+.mechanic-wrap .feedback { display: block; color: var(--amber); min-height: 1.5em; margin-block: .5rem; }
+.mechanic-wrap .numpad { display: grid; grid-template-columns: repeat(3, minmax(0, 4rem)); gap: .4rem; margin-top: .7rem; }
+.mechanic-wrap .numpad button { text-align: center; padding-inline: .3rem; }
+.mechanic-wrap .settings-row .actions { margin: 0; align-items: center; }
+.mechanic-wrap .settings-row .actions button { min-width: 44px; text-align: center; }
+.mechanic-wrap .record.prose { max-width: none; }
+.mechanic-wrap .mechanic { display: grid; gap: .6rem; margin-block: .8rem; }
+.mechanic-wrap .code-entry { width: 100%; max-width: 14rem; min-height: 46px; padding: .5rem .7rem;
+  background: #0f140f; border: 1px solid var(--line); letter-spacing: .5em; font-size: 1.25rem; }
+.mechanic-wrap .drawer-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: .35rem; }
+.mechanic-wrap .drawer-stack button { text-align: center; background: linear-gradient(#2b3428, #202820);
+  border-color: #3b4636; font-variant-numeric: tabular-nums; }
+.mechanic-wrap .drawer-stack button:hover { border-color: var(--amber); }
+.mechanic-wrap .dial-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.mechanic-wrap .dial-row > span { flex: 1 1 8rem; color: var(--muted); }
+.mechanic-wrap .dial-value { min-width: 3.2rem; text-align: center; font-size: 1.35rem; color: var(--amber); }
+.mechanic-wrap .dial-key { min-width: 44px; text-align: center; }
+.mechanic-wrap .cipher-row { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.mechanic-wrap .cipher-index { width: 1.2rem; color: var(--muted); }
+.mechanic-wrap .cipher-field { width: 4.2rem; min-height: 42px; padding: .35rem .45rem; background: #0f140f; border: 1px solid var(--line); }
+.mechanic-wrap .cipher-letter { min-width: 2rem; text-align: center; font-size: 1.15rem; color: var(--amber); }
+.mechanic-wrap .tape-counts { display: flex; gap: .8rem; flex-wrap: wrap; }
+.mechanic-wrap .tape-cell { display: grid; gap: .3rem; color: var(--muted); font-size: .8rem; }
+.mechanic-wrap .tape-count { width: 4.2rem; min-height: 44px; padding: .35rem; background: #0f140f; border: 1px solid var(--line); }
+.mechanic-wrap .piano-keys { display: flex; gap: .18rem; align-items: flex-start; }
+.mechanic-wrap .piano-key { flex: 1 1 0; min-width: 0; min-height: 92px; padding: .3rem; text-align: center;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: linear-gradient(#f3efdf, #d9d4c1); color: #1a1f18; border-color: #b8b2a0; font-size: .72rem; }
+.mechanic-wrap .piano-key.black { background: linear-gradient(#33362f, #171a16); color: #d9d4c1; border-color: #0c0f0b; min-height: 62px; }
+.mechanic-wrap .piano-key[aria-pressed="true"] { border-color: var(--amber); box-shadow: inset 0 -3px 0 var(--amber); }
+.mechanic-wrap .shelf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; max-width: 22rem; }
+.mechanic-wrap .shelf-cell { min-height: 62px; display: grid; place-items: center; text-align: center; padding: .25rem;
+  border: 1px solid #3b4636; background: #1d241c; color: var(--muted); font-size: .78rem; }
+.mechanic-wrap .shelf-cell.held { border-color: var(--amber); color: var(--paper); background: #2a3227; }
+.mechanic-wrap .memory-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; color: var(--muted); }
+.mechanic-wrap .shelf-answer { width: 4.5rem; min-height: 42px; padding: .3rem; background: #0f140f; border: 1px solid var(--line); }
+.mechanic-wrap .breaker-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); gap: .4rem; }
+.mechanic-wrap .breaker { text-align: center; min-height: 64px; background: linear-gradient(#2b3428, #1d241c); }
+.mechanic-wrap .breaker[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); box-shadow: inset 0 -4px 0 var(--amber); }
+.mechanic-wrap .suspect-card { display: grid; gap: .35rem; text-align: left; padding: .7rem .8rem; background: #202720; }
+.mechanic-wrap .suspect-card strong { font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.mechanic-wrap .suspect-card span { color: var(--paper); }
+.mechanic-wrap .suspect-card.named { border-color: var(--amber); box-shadow: inset 3px 0 0 var(--amber); }
+.mechanic-wrap dialog[data-panel="puzzle"] #panel-content > .prose { grid-column: 1; margin: 0; font-size: .8rem; line-height: 1.4; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic > p.subtle { display: none; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic { margin: 0; gap: .2rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .drawer-stack { grid-template-columns: repeat(7, minmax(0,1fr)); gap: .18rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .drawer-stack button { min-height: 26px; font-size: .72rem; padding: .1rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .numpad { grid-template-columns: repeat(10, minmax(0,1fr)); gap: .18rem; margin-top: .2rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .numpad button { min-height: 26px; padding: .05rem; font-size: .78rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .code-entry { min-height: 30px; font-size: .95rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .feedback { margin-block: .15rem; min-height: .9em; font-size: .76rem; line-height: 1.3; }
+.mechanic-wrap dialog[data-panel="puzzle"] .actions { margin-top: .25rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .actions button { min-height: 30px; font-size: .82rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .dial-row { gap: .25rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .dial-row > span { flex: 1 1 4.5rem; font-size: .74rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .dial-value { font-size: .95rem; min-width: 2rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic button { min-height: 28px; padding: .15rem .4rem; font-size: .82rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .cipher-row { gap: .25rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .cipher-field, .mechanic-wrap dialog[data-panel="puzzle"] .shelf-answer, .mechanic-wrap dialog[data-panel="puzzle"] .tape-count { min-height: 28px; padding: .1rem .25rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .piano-key { min-height: 46px; font-size: .66rem; padding: .2rem .05rem; letter-spacing: 0; white-space: nowrap; }
+.mechanic-wrap dialog[data-panel="puzzle"] .piano-key.black { min-height: 32px; }
+.mechanic-wrap dialog[data-panel="puzzle"] .sequence { font-size: .76rem; padding-left: 1.2rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .shelf-grid { width: 12rem; max-width: 12rem; gap: .25rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .shelf-cell { min-height: 30px; font-size: .78rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .memory-row { font-size: .78rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic.memory { grid-template-columns: auto 1fr; align-items: start; column-gap: .6rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic.memory > .feedback, .mechanic-wrap dialog[data-panel="puzzle"] .mechanic.memory > button { grid-column: 1 / -1; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic.memory > .stack { grid-column: 2; }
+.mechanic-wrap dialog[data-panel="puzzle"] .suspect-card { padding: .3rem .45rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .suspect-card strong { font-size: .7rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .suspect-card span { font-size: .74rem; line-height: 1.3; }
+.mechanic-wrap dialog[data-panel="puzzle"] .breaker-board { gap: .25rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .breaker { min-height: 30px; font-size: .78rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .piano-key { overflow-wrap: normal; word-break: keep-all; white-space: normal; line-height: 1.15; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic.memory > .stack { max-width: 9.5rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic.memory > .feedback { min-height: .8em; margin-block: .1rem; }
+.mechanic-wrap dialog[data-panel="puzzle"] .mechanic button { min-height: 26px; }
+.mechanic-wrap dialog[data-panel="puzzle"] .actions button { min-height: 28px; }
+
+/* ---- exit sequence: the lock clicks, the door opens, the end card follows ---- */
+.exseq { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.exseq-light {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease .25s;
+  background: radial-gradient(circle at 50% 56%, #fff6dd 0%, rgba(255,246,221,.6) 30%, rgba(8,10,8,.94) 76%);
+}
+.exseq.open .exseq-light { opacity: 1; }
+.exseq-leaf {
+  position: absolute; top: 0; bottom: 0; width: 51%; transition: transform .95s cubic-bezier(.32,0,.2,1);
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1) 22%, rgba(255,255,255,.05) 46%, rgba(0,0,0,.35)),
+    repeating-linear-gradient(180deg, #23261f 0 46px, #1b1e18 46px 92px);
+  box-shadow: inset 0 0 80px rgba(0,0,0,.85);
+}
+.exseq-leaf.l { left: 0; border-right: 1px solid rgba(255,255,255,.07); }
+.exseq-leaf.r { right: 0; border-left: 1px solid rgba(255,255,255,.07); }
+.exseq.open .exseq-leaf.l { transform: translateX(-101%); }
+.exseq.open .exseq-leaf.r { transform: translateX(101%); }
+.exseq-lock {
+  position: absolute; left: 50%; top: 47%; transform: translate(-50%,-50%);
+  display: grid; justify-items: center; gap: .45rem;
+  padding: 14px 22px; border: 1px solid rgba(196,211,148,.45); background: rgba(10,12,9,.82);
+  font: 600 11px/1 JBM, ui-monospace, monospace; letter-spacing: .22em; color: #c4d394;
+  transition: opacity .35s ease;
+}
+.exseq-lock .shackle {
+  width: 26px; height: 26px; border: 3px solid #c4d394; border-bottom-color: transparent;
+  border-radius: 50% 50% 0 0; transform-origin: 12% 100%; transition: transform .45s cubic-bezier(.34,1.4,.5,1);
+}
+.exseq.clicked .exseq-lock .shackle { transform: rotate(-32deg) translateY(-2px); }
+.exseq.open .exseq-lock { opacity: 0; }
