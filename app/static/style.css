@@ -1319,3 +1319,50 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   .panel.crt .gate{grid-column:1;grid-row:auto}
   .panel.crt .ptabs,.panel.crt #pane-trace,.panel.crt #pane-pipe,.panel.crt .honesty{grid-column:1;grid-row:auto}
 }
+
+/* ================= PHONE: LANDSCAPE GATE + DOORWAY FIT ================= */
+/* the rotate prompt: a phone held upright gets this instead of a squashed room */
+.rotate-gate{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+  padding:24px;text-align:center;background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(166,180,119,.08), transparent 70%),
+    linear-gradient(180deg,#1B2018,#0C0F0A)}
+.rotate-gate.on{display:flex}
+.rotate-gate::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);opacity:.5}
+.rg-in{position:relative;z-index:1;max-width:320px}
+.rg-phone{width:64px;height:104px;margin:0 auto 22px;box-shadow:inset 0 0 0 1px var(--line2);
+  border-radius:8px;display:grid;place-items:center;background:rgba(9,11,8,.6);
+  animation:rgTurn 3.4s ease-in-out infinite}
+.rg-phone i{display:block;width:44px;height:1px;background:var(--accent);box-shadow:0 0 10px rgba(166,180,119,.7)}
+@keyframes rgTurn{0%,18%{transform:rotate(0)}42%,78%{transform:rotate(90deg)}100%{transform:rotate(0)}}
+.rg-kicker{font-family:'AB',sans-serif;font-size:15px;letter-spacing:.02em;color:var(--accent);margin-bottom:12px}
+.rg-kicker i{font-style:normal;color:var(--text)}
+.rotate-gate h2{font-family:'AB',sans-serif;font-weight:400;font-size:22px;letter-spacing:.01em;
+  text-transform:uppercase;margin-bottom:10px}
+.rotate-gate p{font-size:11.5px;line-height:1.75;color:var(--muted);letter-spacing:.04em;margin-bottom:20px}
+.rg-go{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;width:100%;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:var(--accent);color:#10130D;font-weight:700}
+.rg-go:active{background:#B9C68C}
+html.rg-blocked,html.rg-blocked body{overflow:hidden;overscroll-behavior:none}
+html.rg-still .rg-phone{animation:none}
+
+@media (max-width:760px){
+  /* a full -62deg swing on a ~260px frame throws the near edge of the door past the
+     frame and over the copy; a shallower swing at a longer lens keeps it inside */
+  .frame{overflow:hidden}
+  .door3d{perspective:4000px}
+  .door3d .panel{transition-duration:1s}
+  .door3d .panel.open{transform:rotateY(-44deg)}
+}
+
+/* phone on its side: give the door the height back */
+@media (orientation:landscape) and (max-height:520px){
+  .doorway{inset:0 0 112px 0}
+  .frame{width:min(40vh,300px);height:min(86%,420px)}
+  .unseal{height:112px;padding:0 18px}
+  .unseal h2{font-size:19px}
+  .unseal p{display:none}
+  .unseal .kicker{font-size:8px;margin-bottom:5px}
+  .unseal .bar{margin-top:6px}
+  .view{inset:52px 0 0 0}
+}
