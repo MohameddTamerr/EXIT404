@@ -93,7 +93,7 @@ kbd {
   pointer-events: none;
   background: radial-gradient(ellipse at 52% 47%, transparent 42%, #10150d59 78%, #0c100ab3);
 }
-.room-status, .session-progress { position: absolute; top: 1.35rem; color: var(--paper); }
+.room-status, .session-progress { position: absolute; top: 3.15rem; color: var(--paper); }
 .room-status {
   left: clamp(.85rem, 3vw, 2.7rem);
   padding: .6rem .8rem;
@@ -319,7 +319,7 @@ label { display: block; }
   .move-help { font-size: .65rem; }
   .command-bar nav { width: 100%; justify-content: center; }
   .command-bar button { padding-inline: .55rem; }
-  .room-status, .session-progress { top: .65rem; }
+  .room-status, .session-progress { top: 2.9rem; }
   .briefing { bottom: .85rem; }
 }
 @media (max-width: 355px) {
@@ -452,13 +452,13 @@ dialog[data-input="touch"] button kbd { display: none; }
 }
 
 /* ---- SHORT VIEWPORT / PHONE: fit the whole game, thumb-reachable pad ---- */
-#game { grid-template-rows: auto minmax(0, 1fr) auto; }
+#game { grid-template-rows: minmax(0, 1fr) auto; }
 @media (orientation: landscape) and (max-height: 560px) {
   .masthead { min-height: 42px; padding-block: .22rem; }
   .brand { font-size: 1.05rem; }
   .command-bar { min-height: 46px; padding-block: .18rem; }
   .command-bar button { padding-block: .28em; }
-  .room-status, .session-progress { top: .55rem; }
+  .room-status, .session-progress { top: 2.6rem; }
 }
 @media (pointer: coarse) {
   #touch-move {
@@ -471,3 +471,49 @@ dialog[data-input="touch"] button kbd { display: none; }
   }
   #touch-move span { width: 34px; height: 34px; }
 }
+
+/* ---- room HUD: running timer, room label, corridor and pause folded in ---- */
+.hud {
+  position: absolute; inset: 0 0 auto 0; z-index: 6;
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .5rem .7rem; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,14,10,.78), rgba(10,14,10,0));
+}
+.hud-left, .hud-right { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.hud-rec { display: flex; align-items: center; gap: 5px; font: 600 .62rem/1 JBM, monospace;
+  letter-spacing: .2em; text-transform: uppercase; color: #C97B5E; }
+.hud-rec i { width: 5px; height: 5px; border-radius: 50%; background: #C2553F;
+  box-shadow: 0 0 8px rgba(194,85,63,.9); animation: recpulse 1.9s ease-in-out infinite; }
+@keyframes recpulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.hud-timer { font: 600 .74rem/1 JBM, monospace; letter-spacing: .1em; color: #E7EAD8;
+  border: 1px solid #4E5742; background: rgba(13,18,13,.85); padding: .3em .45em;
+  border-radius: 2px; font-variant-numeric: tabular-nums; }
+.hud-room { display: flex; flex-direction: column; gap: .12rem; padding-left: .55rem;
+  border-left: 1px solid #4E5742; line-height: 1.15; min-width: 0; }
+.hud-room b { font: 600 .6rem/1 JBM, monospace; letter-spacing: .16em; text-transform: uppercase; color: #9AA584; }
+.hud-room span { font: 600 .8rem/1.1 'Archivo Black', sans-serif; color: #E7EAD8;
+  letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-chip { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 36px; padding: .2em .55em; border: 1px solid #4E5742;
+  background: rgba(13,18,13,.85); color: #E7EAD8; font: 600 .7rem/1 JBM, monospace;
+  letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+.hud-chip:hover, .hud-chip:focus-visible { background: #1b2318; border-color: #A7B690; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .hud { padding: .3rem .45rem; }
+  .hud-timer { font-size: .7rem; padding: .22em .4em; }
+  .hud-room span { font-size: .72rem; }
+  .hud-chip { min-height: 32px; }
+}
+@media (max-width: 430px) {
+  .hud-room span { max-width: 42vw; }
+}
+.brief-name { display: flex; flex-direction: column; gap: .35rem; margin: .15rem 0 .8rem;
+  font: 600 .62rem/1 JBM, monospace; letter-spacing: .16em; text-transform: uppercase; color: #9AA584; }
+.brief-name input { min-height: 44px; padding: .5em .65em; border: 1px solid #4E5742;
+  background: rgba(13,18,13,.9); color: #E7EAD8; font: 600 .95rem/1 JBM, monospace;
+  letter-spacing: .02em; border-radius: 2px; }
+.brief-name input:focus { outline: 2px solid #A7B690; outline-offset: 1px; }
+.brief-link { align-self: center; margin-top: .5rem; font: 600 .68rem/1 JBM, monospace;
+  letter-spacing: .14em; text-transform: uppercase; color: #9AA594; text-decoration: none;
+  border-bottom: 1px solid #4E5742; padding-bottom: .15em; }
+.brief-link:hover { color: #E7EAD8; }

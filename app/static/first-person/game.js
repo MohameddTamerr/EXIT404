@@ -27,6 +27,77 @@ let audio;
 let audioMuted = true;
 let agentMode = 'auto';
 let roomStartedAt = 0;
+
+// ---- player identity, run clock and the finishing leaderboard ----
+const NAME_KEY = 'exit404.player.name';
+const DEVICE_KEY = 'exit404.player.device';
+const RUN_KEY = 'exit404.run.start';
+const nameInput = get('player-name');
+const timerEl = get('room-timer');
+let playerName = '';
+let clockId = 0;
+
+function readStore(key) {
+  try { return localStorage.getItem(key) || ''; } catch { return ''; }
+}
+function writeStore(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* storage is optional */ }
+}
+function deviceId() {
+  // A browser cannot read a MAC address, so the device gets its own id once.
+  let id = readStore(DEVICE_KEY);
+  if (!id) {
+    id = typeof crypto !== 'undefined' && crypto.randomUUID
+      ? crypto.randomUUID()
+      : 'dev-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    writeStore(DEVICE_KEY, id);
+  }
+  return id;
+}
+function clockText(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+}
+function tickClock() {
+  if (timerEl) timerEl.textContent = clockText(roomStartedAt ? performance.now() - roomStartedAt : 0);
+}
+function startClock() {
+  stopClock();
+  tickClock();
+  clockId = setInterval(tickClock, 500);
+}
+function stopClock() {
+  if (clockId) clearInterval(clockId);
+  clockId = 0;
+}
+function syncNameGate() {
+  if (available) enter.disabled = !playerName;
+}
+function submitRun() {
+  const name = (playerName || readStore(NAME_KEY) || '').trim() || 'Anonymous';
+  const startedAt = Number(readStore(RUN_KEY) || 0);
+  const total = startedAt
+    ? Math.round((Date.now() - startedAt) / 1000)
+    : Math.round((roomStartedAt ? performance.now() - roomStartedAt : 0) / 1000);
+  const rooms = state && state.single_room ? 1 : 8;
+  try {
+    fetch('/api/runs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, device_id: deviceId(), total_seconds: total, rooms_cleared: rooms }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch { /* the leaderboard never blocks play */ }
+  try { localStorage.removeItem(RUN_KEY); } catch { /* optional */ }
+}
+if (nameInput) {
+  nameInput.value = readStore(NAME_KEY);
+  playerName = nameInput.value.trim();
+  nameInput.addEventListener('input', () => { playerName = nameInput.value.trim(); syncNameGate(); });
+  nameInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && playerName) { event.preventDefault(); explore(); }
+  });
+}
 const roomCodes = {};
 const roomAttempts = {};
 
@@ -144,7 +215,9 @@ function briefing() {
   enter.firstElementChild.textContent = state.completed ? (state.single_room ? 'Replay room' : 'New investigation') : 'Enter room';
   enter.hidden = false;
   enter.disabled = false;
-  enter.focus({ preventScroll: true });
+  syncNameGate();
+  if (playerName || !nameInput) enter.focus({ preventScroll: true });
+  else nameInput.focus({ preventScroll: true });
 }
 
 async function start(renew = false) {
@@ -205,6 +278,8 @@ function explore() {
   document.querySelector('.session-progress').hidden = Boolean(state.single_room);
   get('reticle').hidden = false;
   roomStartedAt = performance.now();
+  if (!readStore(RUN_KEY)) writeStore(RUN_KEY, String(Date.now()));
+  startClock();
   telemetry('room_start');
   canvas.focus({ preventScroll: true });
   if (!audioMuted) toggleAmbience(true);
@@ -697,6 +772,8 @@ async function exitSequence() {
           if (!result?.state) return;
           state = result.state;
           if (state.completed) {
+            stopClock();
+            submitRun();
             entered = false;
             get('game').classList.remove('playing');
             get('reticle').hidden = true;
@@ -705,6 +782,7 @@ async function exitSequence() {
             return;
           }
           roomStartedAt = performance.now();
+          startClock();
           world.build(state.room);
           refreshHud();
           tell('Room ' + state.room.id + ' opened');
@@ -881,6 +959,7 @@ function pause() {
   }
   if (state && Number(state.room.id) <= 3) {
     list.append(button('Switch to 2D view', () => { location.assign(get('view2d').href); }));
+    list.append(button('Leaderboard', () => { location.assign('/leaderboard'); }));
   }
   const keys = node('p', 'Keyboard and mouse: WASD to move, click or drag the room to look, and E to interact. Arrow keys also look around. Tab and Enter navigate panels.', 'subtle');
   const gamepad = node('p', 'Controller: left stick to move, right stick to look, D-pad or left stick to navigate panels. Press a button to connect and see your button prompts.', 'subtle');

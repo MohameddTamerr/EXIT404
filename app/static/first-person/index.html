@@ -8,16 +8,22 @@
   <link rel="icon" href="data:,">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="./game.css?v=23">
+  <link rel="stylesheet" href="./game.css?v=24">
 </head>
 <body>
   <div id="game">
-    <header class="masthead">
-      <a class="brand" href="/first-person/" aria-label="EXIT404 First Person">EXIT<span>404</span></a>
-      <div class="location"><span id="sector">Field investigation</span><strong id="location">First person</strong></div>
-      <div class="head-actions"><a id="view2d" href="/">2D edition</a><button type="button" data-action="pause" aria-label="Pause and controls">Ⅱ</button></div>
-    </header>
     <main id="view" aria-label="Escape room">
+      <div class="hud">
+        <div class="hud-left">
+          <span class="hud-rec"><i></i>Rec</span>
+          <span class="hud-timer" id="room-timer" aria-label="Room time">00:00</span>
+          <span class="hud-room"><b id="sector">Room</b><span id="location">First person</span></span>
+        </div>
+        <div class="hud-right">
+          <a class="hud-chip" id="view2d" href="/">2D</a>
+          <button class="hud-chip" type="button" data-action="pause" aria-label="Pause and controls">Ⅱ</button>
+        </div>
+      </div>
       <canvas id="world" tabindex="0" aria-label="First-person room. Use W A S D to move and arrow keys or mouse to look."></canvas>
       <div class="vignette" aria-hidden="true"></div>
       <div class="room-status" hidden>
@@ -34,9 +40,13 @@
         <div class="brief-code" id="brief-code">Connecting to EXIT404</div>
         <h1 id="brief-title">First-person investigation</h1>
         <p id="brief-desc" role="status">Establishing a secure room session…</p>
+        <label class="brief-name"><span>Your name</span>
+          <input id="player-name" maxlength="24" autocomplete="nickname" placeholder="Type your name" enterkeyhint="done">
+        </label>
         <div class="brief-actions">
           <button type="button" class="primary" id="enter" disabled><span>Enter room</span><kbd data-prompt="interact">E</kbd></button>
           <a href="/" id="fallback" hidden>Open the 2D edition</a>
+          <a href="/leaderboard" class="brief-link">Leaderboard</a>
         </div>
       </section>
     </main>
@@ -58,6 +68,6 @@
     <div id="panel-content"></div>
   </dialog>
   <script src="../mobile.js?v=1"></script>
-  <script type="module" src="./game.js?v=22"></script>
+  <script type="module" src="./game.js?v=23"></script>
 </body>
 </html>
