@@ -1346,9 +1346,10 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 html.rg-blocked,html.rg-blocked body{overflow:hidden;overscroll-behavior:none}
 html.rg-still .rg-phone{animation:none}
 
-@media (max-width:760px){
-  /* a full -62deg swing on a ~260px frame throws the near edge of the door past the
-     frame and over the copy; a shallower swing at a longer lens keeps it inside */
+@media (max-width:760px), (max-height:520px){
+  /* a full -62deg swing on a narrow frame throws the near edge of the door past the
+     frame and over the copy; a shallower swing at a longer lens keeps it inside.
+     A phone on its side is wide but short, so height is the test there. */
   .frame{overflow:hidden}
   .door3d{perspective:4000px}
   .door3d .panel{transition-duration:1s}
