@@ -788,10 +788,10 @@
    "id": "007",
    "puzzle": {
     "id": "e3",
-    "type": "order",
-    "mechanic": "power_sequence",
+    "type": "value",
+    "mechanic": "breaker_match",
     "length": 5,
-    "prompt": "Close the five breakers in the order that restores power, then submit the sequence.",
+    "prompt": "Match each line to the breaker that drives it, then energise them in flow order. The schematic gives the flow; the label plate gives which breaker drives which line.",
     "requires": [
      "e1",
      "e2",
@@ -804,52 +804,50 @@
      "b2",
      "b4"
     ],
-    "orderItems": [
-     {
-      "id": "b1",
-      "label": "B1"
-     },
-     {
-      "id": "b2",
-      "label": "B2"
-     },
-     {
-      "id": "b3",
-      "label": "B3"
-     },
-     {
-      "id": "b4",
-      "label": "B4"
-     },
-     {
-      "id": "b5",
-      "label": "B5"
-     }
-    ],
-    "matchItems": [
-     {
-      "label": "First"
-     },
-     {
-      "label": "Second"
-     },
-     {
-      "label": "Third"
-     },
-     {
-      "label": "Fourth"
-     },
-     {
-      "label": "Fifth"
-     }
-    ],
     "widget": {
      "lines": [
-      "FEED",
-      "COOLANT PUMP",
-      "PRESS",
-      "EXTRACT FAN",
-      "EXHAUST"
+      {
+       "id": "feed",
+       "label": "FEED"
+      },
+      {
+       "id": "pump",
+       "label": "COOLANT PUMP"
+      },
+      {
+       "id": "press",
+       "label": "PRESS"
+      },
+      {
+       "id": "extract",
+       "label": "EXTRACT FAN"
+      },
+      {
+       "id": "exhaust",
+       "label": "EXHAUST"
+      }
+     ],
+     "breakers": [
+      {
+       "id": "b1",
+       "label": "B1"
+      },
+      {
+       "id": "b2",
+       "label": "B2"
+      },
+      {
+       "id": "b3",
+       "label": "B3"
+      },
+      {
+       "id": "b4",
+       "label": "B4"
+      },
+      {
+       "id": "b5",
+       "label": "B5"
+      }
      ]
     }
    },

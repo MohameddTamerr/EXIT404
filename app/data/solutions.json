@@ -9,40 +9,40 @@
  "002": {
   "puzzle_type": "enter_code",
   "objects": {
-   "e3": "0341"
+   "e3": "6,2,9"
   },
   "room_code": "0341"
  },
  "003": {
   "puzzle_type": "enter_code",
   "objects": {
-   "e3": "1120"
+   "e3": "l,a,m,p"
   },
   "room_code": "1120"
  },
  "004": {
   "objects": {
-   "e3": "blue"
+   "e3": "3,5,2"
   }
  },
  "005": {
   "objects": {
-   "e3": "obsidian,wax,press,ivory"
+   "e3": "c,eb,a,fs"
   }
  },
  "006": {
   "objects": {
-   "e3": "ives,vale,rook"
+   "e3": "7,2,9"
   }
  },
  "007": {
   "objects": {
-   "e3": "display"
+   "e3": "b3,b1,b5,b2,b4"
   }
  },
  "008": {
   "objects": {
-   "e3": "bracket,moth,intake"
+   "e3": "vale"
   }
  }
 }
