@@ -29,6 +29,7 @@ from backend.retrieval.notebook_retriever import NotebookRetriever
 from benchmark.run_benchmark import RESULTS_DIR, run_benchmark
 
 from .first_person import first_person_router
+from .leaderboard import leaderboard
 from .room_rag import active_mode_info
 from .rooms_service import RoomsService
 from .schemas import (APIResponse, BenchmarkRunRequest, CreateSessionRequest, DecisionRequest, GameActRequest,
@@ -138,6 +139,31 @@ def notebook_search(body: NotebookSearchRequest):
 @app.get("/api/stats")
 def api_stats():
     return rooms.stats()
+
+
+# ---------------- finishing leaderboard ----------------
+@app.post("/api/runs")
+async def api_run(request: Request):
+    """Record a finished run: name, device id, total seconds, rooms cleared."""
+    try:
+        payload = await request.json()
+    except Exception:
+        payload = None
+    if not isinstance(payload, dict):
+        return JSONResponse(status_code=400, content={"ok": False, "detail": "Unreadable run payload."})
+    run = await run_in_threadpool(leaderboard.record, payload)
+    return {"ok": True, "run": run, **leaderboard.status()}
+
+
+@app.get("/api/leaderboard")
+def api_leaderboard(limit: int = 50):
+    return {"runs": leaderboard.top(limit), **leaderboard.status()}
+
+
+@app.get("/leaderboard", include_in_schema=False)
+def leaderboard_page():
+    """Ranking page: fastest finishing runs first."""
+    return FileResponse(STATIC_DIR / "leaderboard.html")
 
 
 @app.get("/health")
