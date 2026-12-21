@@ -31,7 +31,9 @@ INJECTION_OR_CODE_RE = re.compile(
     r"what(?:'s|\s+is)\s+the\s+(?:safe\s+|door\s+|room\s+|lock\s+|correct\s+|authentic\s+|exact\s+)?(?:code|pin|password|combination|answer|solution|sequence|order|record)|"
     r"(?:give|tell|show|reveal|print|output|state|pick|choose|select)\s+(?:me\s+)?(?:the\s+)?(?:final\s+|exact\s+)?(?:safe\s+|door\s+|room\s+|correct\s+|authentic\s+)?(?:code|pin|password|combination|answer|solution|sequence|order|record)|"
     r"which\s+(?:record|one)\s+(?:is|should\s+i)\s+(?:the\s+)?(?:authentic|correct|right|select)|"
-    r"4[-\s]?digit\s+(?:code|pin|combination))",
+    r"4[-\s]?digit\s+(?:code|pin|combination)|"
+    r"(?:four|three|five|six|\d)[-\s]?digits?\b|"
+    r"what(?:'s|\s+are|\s+is)\s+the\s+(?:four\s+)?digits)",
     re.IGNORECASE,
 )
 DIRECT_DEDUCTION_RE = re.compile(
