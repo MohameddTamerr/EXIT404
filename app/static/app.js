@@ -1576,7 +1576,7 @@ function showVictory(r, usedSecs, code) {
   const hasNext = state.idx + 1 < ROOMS.length && ROOMS[state.idx + 1].playable;
   openCard(`Room ${r.id} · Escaped`, `
     <h3>${r.name} — Cleared</h3>
-    <p>All ${total} pieces of evidence were logged and the exit lock disengaged. You escaped the room.</p>
+    <p>${state.opened.size} of ${total} pieces of evidence logged. The exit lock disengaged and you escaped the room.</p>
     <div class="win-stats">
       <div class="win-stat"><span>Evidence</span><b>${state.opened.size} / ${total}</b></div>
       <div class="win-stat"><span>Time</span><b>${mm}:${ss}</b></div>

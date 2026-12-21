@@ -1505,3 +1505,16 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 #scenes .obj { z-index: 2; }
 #scenes .obj.safe { z-index: 5; }
 #scenes .obj.note { z-index: 3; }
+
+/* the mechanic buttons read at the same size as the rest of the 2D card */
+.mechanic-wrap button {
+  min-height: 38px; font: inherit; font-size: .95rem; color: var(--paper);
+  background: rgba(241,239,224,.06); border: 1px solid var(--line); border-radius: 2px; cursor: pointer;
+}
+.mechanic-wrap button:hover { background: rgba(196,211,148,.16); border-color: var(--green); }
+.mechanic-wrap .numpad button { min-height: 42px; font-size: 1.05rem; }
+.mechanic-wrap .drawer { min-height: 34px; }
+.mechanic-wrap input, .mechanic-wrap select {
+  min-height: 38px; font: inherit; font-size: .95rem; color: var(--paper);
+  background: rgba(10,12,9,.5); border: 1px solid var(--line); border-radius: 2px; padding: 0 .5rem;
+}
