@@ -58,6 +58,7 @@ class Telemetry:
         self._last_push = 0.0
         self._db = None
         self._db_ready = False
+        self._retry_after = 0.0
         if DATABASE_URL:
             self._db_ready = self._open_database()
         if not self._db_ready:
@@ -113,8 +114,10 @@ class Telemetry:
             room["_exits"] = room.get("_exits", 0) + 1
 
     # ------------------------------------------------------------- database
-    def _open_database(self) -> bool:
-        """Create the table if needed and replay the stored events. Never fatal."""
+    def _connect(self) -> bool:
+        """Open the connection and make sure the table exists. Never replays."""
+        if time.time() < self._retry_after:
+            return False
         try:
             import psycopg2  # imported here so a host without it still boots
         except Exception:
@@ -124,41 +127,62 @@ class Telemetry:
             self._db.autocommit = True
             with self._db.cursor() as cursor:
                 cursor.execute(SCHEMA)
-                cursor.execute("SELECT payload FROM telemetry_events ORDER BY id")
-                rows = cursor.fetchall()
-            for (payload,) in rows:
-                if not isinstance(payload, dict):
-                    continue
-                event = str(payload.get("event") or "")[:24]
-                room_id = str(payload.get("room") or "")[:8]
-                if not event or not room_id:
-                    continue
-                seconds = payload.get("seconds")
-                try:
-                    seconds = max(0.0, min(86400.0, float(seconds)))
-                except (TypeError, ValueError):
-                    seconds = None
-                with self._lock:
-                    self._apply(payload, event, room_id, seconds)
-                    self._events += 1
+            self._db_ready = True
             return True
         except Exception:
             self._db = None
+            self._db_ready = False
+            # A wrong or unreachable DSN must not stall every event: back off briefly.
+            self._retry_after = time.time() + 30
             return False
 
-    def _store(self, payload: dict, event: str, room_id: str, seconds: float | None) -> None:
-        if not self._db_ready or self._db is None:
-            return
+    def _open_database(self) -> bool:
+        """Startup only: connect, then replay what is already stored."""
+        if not self._connect():
+            return False
         try:
             with self._db.cursor() as cursor:
-                cursor.execute(INSERT, (event, room_id, seconds, json.dumps(payload)))
+                cursor.execute("SELECT payload FROM telemetry_events ORDER BY id")
+                rows = cursor.fetchall()
         except Exception:
+            # Keep the connection for new events even if the replay read failed.
+            return True
+        for (payload,) in rows:
+            if not isinstance(payload, dict):
+                continue
+            event = str(payload.get("event") or "")[:24]
+            room_id = str(payload.get("room") or "")[:8]
+            if not event or not room_id:
+                continue
+            seconds = payload.get("seconds")
             try:
-                self._db.close()
+                seconds = max(0.0, min(86400.0, float(seconds)))
+            except (TypeError, ValueError):
+                seconds = None
+            with self._lock:
+                self._apply(payload, event, room_id, seconds)
+                self._events += 1
+        return True
+
+    def _store(self, payload: dict, event: str, room_id: str, seconds: float | None) -> None:
+        if not DATABASE_URL:
+            return
+        for _ in range(2):
+            if self._db is None and not self._connect():
+                return
+            try:
+                with self._db.cursor() as cursor:
+                    cursor.execute(INSERT, (event, room_id, seconds, json.dumps(payload)))
+                return
             except Exception:
-                pass
-            self._db = None
-            self._db_ready = False
+                # Neon's free compute sleeps after five idle minutes and drops the
+                # socket, so reconnect once and retry before losing the event.
+                try:
+                    self._db.close()
+                except Exception:
+                    pass
+                self._db = None
+                self._db_ready = False
 
     def _append(self, payload: dict) -> None:
         try:
