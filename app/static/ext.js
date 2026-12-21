@@ -192,6 +192,7 @@ EX.verifyPuzzleAction = async function (o, action, value, decision) {
       session_id: SESSION_ID, room_id: r.id, object_id: o.id,
       action, value, decision: decision || 'player'
     });
+    EX.lastAct = j;
     return !!j.success;
   } catch (e) { return false; }
 };

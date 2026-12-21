@@ -925,6 +925,24 @@ function openMechanicPuzzle(o) {
   `);
   const wrap = $('#puzMechanic');
   wrap.appendChild(mechanic.element);
+  /* a room with a window: show it counting down in the card, and use the
+     server's own remaining seconds whenever it answers */
+  const rhythm = r.rhythm || {};
+  let clockEl = null;
+  let clockLeft = rhythm.kind === 'clock' || rhythm.kind === 'penalty' ? Number(rhythm.seconds || 60) : null;
+  if (clockLeft !== null) {
+    clockEl = document.createElement('p');
+    clockEl.className = 'micro';
+    clockEl.id = 'puzClock';
+    clockEl.textContent = 'Window: ' + clockLeft + 's';
+    wrap.parentNode.insertBefore(clockEl, wrap.nextSibling);
+    const tick = setInterval(() => {
+      if (!document.body.contains(clockEl)) { clearInterval(tick); return; }
+      clockLeft = Math.max(0, clockLeft - 1);
+      clockEl.textContent = clockLeft > 0 ? 'Window: ' + clockLeft + 's' : 'The window closed. Close the console and open it again.';
+      if (clockLeft === 0) clearInterval(tick);
+    }, 1000);
+  }
   const btn = $('#puzSubmit');
   const fb = $('#puzFeedback');
   /* a refusal belongs to the value that was refused: clear it as soon as the
@@ -953,8 +971,13 @@ function openMechanicPuzzle(o) {
       exitSequence(o, value);
     } else {
       SFX.play('deny');
-      fb.textContent = 'The console rejected that. Re-read the opened evidence and try again.';
+      const answer = (window.EX && EX.lastAct) || {};
+      fb.textContent = answer.message || 'The console rejected that. Re-read the opened evidence and try again.';
       fb.classList.add('bad');
+      if (answer.clock_left != null && clockEl) {
+        clockLeft = Number(answer.clock_left);
+        clockEl.textContent = clockLeft > 0 ? 'Window: ' + clockLeft + 's' : 'The window closed. Close the console and open it again.';
+      }
     }
   });
   const focus = mechanic.focus || mechanic.element.querySelector('button, input, select');

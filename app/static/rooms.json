@@ -249,7 +249,11 @@
      "desk": true
     }
    },
-   "puzzleType": "enter_code"
+   "puzzleType": "enter_code",
+   "rhythm": {
+    "kind": "silent",
+    "seconds": null
+   }
   },
   {
    "id": "002",
@@ -493,7 +497,11 @@
      "desk": true
     }
    },
-   "puzzleType": "submit_order"
+   "puzzleType": "submit_order",
+   "rhythm": {
+    "kind": "oneshot",
+    "seconds": null
+   }
   },
   {
    "id": "003",
@@ -725,7 +733,11 @@
      "desk": true
     }
    },
-   "puzzleType": "submit_order"
+   "puzzleType": "submit_order",
+   "rhythm": {
+    "kind": "chain",
+    "seconds": null
+   }
   },
   {
    "id": "004",
@@ -927,6 +939,10 @@
      "e2"
     ],
     "label": "evidence-supported answer"
+   },
+   "rhythm": {
+    "kind": "inline",
+    "seconds": null
    }
   },
   {
@@ -1186,6 +1202,10 @@
      "e2"
     ],
     "label": "evidence-supported answer"
+   },
+   "rhythm": {
+    "kind": "clock",
+    "seconds": 60
    }
   },
   {
@@ -1405,6 +1425,10 @@
      "e2"
     ],
     "label": "evidence-supported answer"
+   },
+   "rhythm": {
+    "kind": "penalty",
+    "seconds": 90
    }
   },
   {
@@ -1642,6 +1666,10 @@
      "e4"
     ],
     "label": "evidence-supported answer"
+   },
+   "rhythm": {
+    "kind": "order",
+    "seconds": null
    }
   },
   {
@@ -1864,6 +1892,10 @@
      "e4"
     ],
     "label": "evidence-supported answer"
+   },
+   "rhythm": {
+    "kind": "agent",
+    "seconds": null
    }
   }
  ],
